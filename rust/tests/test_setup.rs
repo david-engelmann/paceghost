@@ -1100,9 +1100,8 @@ fn test_contract_carries_the_round_one_repair_amendments() {
 #[test]
 fn test_contract_carries_the_round_two_repair_amendments() {
     let text = read("CONTRACT.md");
-    for label in ["FIX-PG-7"] {
-        assert!(text.contains(label), "the contract carries {}", label);
-    }
+    let label = "FIX-PG-7";
+    assert!(text.contains(label), "the contract carries {}", label);
     let lines: Vec<&str> = text.lines().collect();
     for heading in [
         "## Round 2 repair amendments",
@@ -1194,9 +1193,8 @@ fn test_contract_carries_the_round_four_repair_amendments() {
 #[test]
 fn test_contract_carries_the_round_five_repair_amendments() {
     let text = read("CONTRACT.md");
-    for label in ["FIX-PG-10"] {
-        assert!(text.contains(label), "the contract carries {}", label);
-    }
+    let label = "FIX-PG-10";
+    assert!(text.contains(label), "the contract carries {}", label);
     let lines: Vec<&str> = text.lines().collect();
     for heading in [
         "## Round 5 repair amendment",
@@ -1238,9 +1236,8 @@ fn test_contract_carries_the_round_five_repair_amendments() {
 #[test]
 fn test_contract_carries_the_round_ten_repair_amendments() {
     let text = read("CONTRACT.md");
-    for label in ["FIX-PG-11"] {
-        assert!(text.contains(label), "the contract carries {}", label);
-    }
+    let label = "FIX-PG-11";
+    assert!(text.contains(label), "the contract carries {}", label);
     let lines: Vec<&str> = text.lines().collect();
     for heading in [
         "## Round 10 repair amendment",
@@ -1282,9 +1279,8 @@ fn test_contract_carries_the_round_ten_repair_amendments() {
 #[test]
 fn test_contract_carries_the_round_eleven_repair_amendments() {
     let text = read("CONTRACT.md");
-    for label in ["FIX-PG-12"] {
-        assert!(text.contains(label), "the contract carries {}", label);
-    }
+    let label = "FIX-PG-12";
+    assert!(text.contains(label), "the contract carries {}", label);
     let lines: Vec<&str> = text.lines().collect();
     for heading in [
         "## Round 11 repair amendment",
@@ -1376,9 +1372,8 @@ fn test_contract_carries_the_round_twelve_repair_amendments() {
 #[test]
 fn test_contract_carries_the_round_thirteen_repair_amendments() {
     let text = read("CONTRACT.md");
-    for label in ["FIX-PG-15"] {
-        assert!(text.contains(label), "the contract carries {}", label);
-    }
+    let label = "FIX-PG-15";
+    assert!(text.contains(label), "the contract carries {}", label);
     let lines: Vec<&str> = text.lines().collect();
     for heading in [
         "## Round 13 repair amendment",
@@ -1418,9 +1413,8 @@ fn test_contract_carries_the_round_thirteen_repair_amendments() {
 #[test]
 fn test_contract_carries_the_round_twenty_one_repair_amendments() {
     let text = read("CONTRACT.md");
-    for label in ["FIX-PG-17"] {
-        assert!(text.contains(label), "the contract carries {}", label);
-    }
+    let label = "FIX-PG-17";
+    assert!(text.contains(label), "the contract carries {}", label);
     let lines: Vec<&str> = text.lines().collect();
     for heading in [
         "## Round 21 repair amendment",
@@ -1462,9 +1456,8 @@ fn test_contract_carries_the_round_twenty_one_repair_amendments() {
 #[test]
 fn test_contract_carries_the_round_twenty_three_repair_amendments() {
     let text = read("CONTRACT.md");
-    for label in ["FIX-PG-18"] {
-        assert!(text.contains(label), "the contract carries {}", label);
-    }
+    let label = "FIX-PG-18";
+    assert!(text.contains(label), "the contract carries {}", label);
     let lines: Vec<&str> = text.lines().collect();
     for heading in [
         "## Round 23 repair amendment",
