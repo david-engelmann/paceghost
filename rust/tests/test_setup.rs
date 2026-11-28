@@ -32,7 +32,7 @@ fn test_agents_carries_the_canonical_marker() {
 
 #[test]
 fn test_readme_states_the_closed_round_count() {
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 #[test]
@@ -210,6 +210,11 @@ fn test_readme_reports_the_round_four_status() {
     // in review, so the count stood at one, the slice 35
     // status line, until the Round 34 closure landed slice 35
     // and the count returned to zero.
+    // Adjusted again with the Round 35 slice, as the named
+    // mechanical consequence of slice 36 standing built and
+    // in review, so the count stood at one, the slice 36
+    // status line, until the Round 35 closure landed slice 36
+    // and the count returned to zero.
     assert_eq!(read("README.md").matches("built and in review").count(), 0);
 }
 
@@ -220,7 +225,7 @@ fn test_readme_reports_the_round_five_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 6 has landed. It carries the rematch loader that names every malformed field in a rematch file, the rematch report that reads two field days as one record progression and closes by naming where the record changed hands between the days, and the rematch command, with two synthetic example rematches and their golden reports under examples.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 #[test]
@@ -230,7 +235,7 @@ fn test_readme_reports_the_round_six_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 7 has landed. It carries the meet loader that names every malformed field in a meet file, the meet report that reads three or more field days as one record progression and names the closing holder of each day and the day the standing record was set, and the meet command, with a synthetic example meet and its golden report under examples.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 #[test]
@@ -240,7 +245,7 @@ fn test_readme_reports_the_round_seven_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 8 has landed. It carries the meet table that reads a meet competitor by competitor over the one record progression of the meet report, naming the lowest standing projection of each competitor and the day and mark at which it was set, the count of marks each competitor held the record after, and their standing projection at the close, and the table command, with the golden meet table of the standing example meet under examples.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 #[test]
@@ -250,7 +255,7 @@ fn test_readme_reports_the_round_eight_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 9 has landed. It carries the reign reading that reads a meet spell by spell over the one record progression of the meet report, naming each maximal run of consecutive marks one competitor held the record after with the marks it spans and its length, and the count of marks and spells and the longest spell at the close, and the reign command, with the golden reign reading of the standing example meet under examples.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 #[test]
@@ -260,7 +265,7 @@ fn test_readme_reports_the_round_nine_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 10 has landed. It carries the days reading that reads a meet day by day over the one record progression of the meet report, naming the marks and handovers of each day and the record that stood at its close, and the days command, with the golden days reading of the standing example meet under examples, and the README brought to the fleet README standard, its lede, install, quickstart, and usage sections standing with captured output.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 #[test]
@@ -270,7 +275,7 @@ fn test_readme_reports_the_round_ten_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 11 has landed. It carries the forks reading that reads a meet competitor by competitor over the one record progression of the meet report, naming every standing each competitor set and the record spells it held and the figures of its close, and the forks command, with the golden forks reading of the standing example meet under examples, and the label fencing closure of the meet readings under FIX-PG-11, and the README opening paragraph repaired of its lede restatement.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 #[test]
@@ -280,7 +285,7 @@ fn test_readme_reports_the_round_eleven_status() {
     assert!(lines.iter().any(|found| found == stated));
     let slice_line = "- Slice 12 has landed. It carries the marks reading that reads a meet mark by mark over the one record progression of the meet report, naming the place of each mark in the whole meet and the competitor who held the record after it and the standing the mark took against the state that stood before it, and the marks command, with the golden marks readings of the standing example meet and of a constructed meet under examples, and the label fencing closure of the field day family and the run readings under FIX-PG-12.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 #[test]
@@ -290,7 +295,7 @@ fn test_readme_reports_the_round_twelve_status() {
     assert!(lines.iter().any(|found| found == stated));
     let slice_line = "- Slice 13 has landed. It carries the standings reading that reads a meet at the close of each day over the one record progression of the meet report, naming every competitor's standing at every day's close and closing each section with the closing line of the meet report for that day, and the standings command, with the golden standings readings of the standing example meet and of a constructed meet under examples, and the file carried fencing closure of the loaders and the summary under FIX-PG-14, and the input forms named at version 1 with the guarded closed stream pin under FIX-PG-13, and the seeded generated fixture family pinned by the closing relations the contract states.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 #[test]
@@ -300,7 +305,7 @@ fn test_readme_reports_the_round_thirteen_status() {
     assert!(lines.iter().any(|found| found == stated));
     let slice_line = "- Slice 14 has landed. It carries the traces reading that reads a meet competitor by competitor at the close of each day over the one record progression of the meet report, naming every competitor's standing at the close of each day in one section of its own and the closes at which it held a standing, and the traces command, with the golden traces readings of the standing example meet and of a constructed meet under examples, and the summary guard order pins completed under FIX-PG-15, and the seeded generated fixture family extended to the traces reading.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 #[test]
@@ -1017,6 +1022,531 @@ fn test_contract_carries_the_round_twelve_obligations() {
 
 // Restated under PG-67, the block below asserts its section whole in the guarded form beside the assertions it already carried.
 #[test]
+fn test_contract_carries_the_round_one_repair_amendments() {
+    let text = read("CONTRACT.md");
+    for label in [
+        "FIX-PG-1", "FIX-PG-2", "FIX-PG-3", "FIX-PG-4", "FIX-PG-5", "FIX-PG-6",
+    ] {
+        assert!(text.contains(label), "the contract carries {}", label);
+    }
+    let lines: Vec<&str> = text.lines().collect();
+    for heading in [
+        "## Round 1 repair amendments",
+        "### FIX-PG-1, amending PG-1 in full form, closing red team finding F1 and spec finding M-1",
+        "### FIX-PG-2, amending PG-1 in full form, closing red team finding F3",
+        "### FIX-PG-3, amending PG-3 in full form and the command line surface, closing spec finding M-2",
+        "### FIX-PG-4, amending the recorded run shape, closing red team finding F5 and spec finding m-3",
+        "### FIX-PG-5, amending PG-3 in full form, closing red team finding F6 and spec finding m-1",
+        "### FIX-PG-6, amending SETUP-3, closing red team finding F4 and spec finding m-4",
+    ] {
+        assert!(
+            lines.contains(&heading),
+            "the contract carries the heading {}",
+            heading
+        );
+    }
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "## Round 1 repair amendments")
+            .count(),
+        1
+    );
+    assert_eq!(
+        subsection_span(&lines, "### FIX-PG-1, amending PG-1 in full form, closing red team finding F1 and spec finding M-1").join("\n"),
+        "### FIX-PG-1, amending PG-1 in full form, closing red team finding F1 and spec finding M-1\n\nA number too large to convert to a finite float, such as an integer literal with hundreds of digits, counts as not a finite number under the recorded run shape, and it draws the not a finite number defect for its field at the window, at a split elapsed value, and at a carried total alike. The promise that neither loader entry point ever raises also covers input nested too deeply for the JSON parser to read, and such input draws the defect named input is not valid JSON. Test, tests/test_runs.py.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### FIX-PG-2, amending PG-1 in full form, closing red team finding F3").join("\n"),
+        "### FIX-PG-2, amending PG-1 in full form, closing red team finding F3\n\nA text field holding an unpaired surrogate is malformed, because such a string cannot be printed or written as UTF-8 text. A task or a runner holding an unpaired surrogate draws field and the field name and holds an unpaired surrogate. A split phase holding an unpaired surrogate draws split and the split index and field phase holds an unpaired surrogate. Test, tests/test_runs.py.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### FIX-PG-3, amending PG-3 in full form and the command line surface, closing spec finding M-2").join("\n"),
+        "### FIX-PG-3, amending PG-3 in full form and the command line surface, closing spec finding M-2\n\nThe window clock now carries behaviour. The race report carries one window line for the live run, standing after the split lines and after the split counts line when one is present, and before the finish line. When the live total is at or under the live window, the window line says the live run finished inside its window and names the seconds to spare. When the live total is over the live window, the window line says the live run ran past its window and names the overrun in seconds. The summary printed by the show command carries the same window line for its run as its last line. Test, tests/test_runs.py and tests/test_cli.py.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### FIX-PG-4, amending the recorded run shape, closing red team finding F5 and spec finding m-3").join("\n"),
+        "### FIX-PG-4, amending the recorded run shape, closing red team finding F5 and spec finding m-3\n\nThe recorded_at field accepts only the extended calendar form, four digits for the year, a dash, two digits for the month, a dash, and two digits for the day, and the date it names must be a real date. The compact form without dashes and the ISO week form are not calendar dates under this contract, and each draws the defect named field recorded_at is not an ISO date. Test, tests/test_runs.py.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### FIX-PG-5, amending PG-3 in full form, closing red team finding F6 and spec finding m-1").join("\n"),
+        "### FIX-PG-5, amending PG-3 in full form, closing red team finding F6 and spec finding m-1\n\nA difference in the race report renders exactly at up to six decimal places. A nonzero difference smaller than that rendering precision renders at full precision instead, so a line that reports the live run ahead or behind never prints its difference as zero. Test, tests/test_runs.py.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### FIX-PG-6, amending SETUP-3, closing red team finding F4 and spec finding m-4").join("\n"),
+        "### FIX-PG-6, amending SETUP-3, closing red team finding F4 and spec finding m-4\n\nThe scan counts U+2014 and U+2013 in every file whose suffix is .md, .txt, .py, .json, .toml, .yml, or .yaml, and in every extensionless file, and it skips the files inside the ignored directories the scan names. A test runs the scan against a planted tree and pins a counted file and a skipped file. Test, tests/test_scan.py. The action pins in the CI workflow and the setuptools floor and licence restatement in pyproject.toml, which landed on this branch in the step 0 repair commit, are recorded here as step 0 repairs to the setup gate, and no PG obligation rests on them.\n"
+    );
+    assert_eq!(
+        section_subheadings(&lines, "## Round 1 repair amendments"),
+        [
+            "### FIX-PG-1, amending PG-1 in full form, closing red team finding F1 and spec finding M-1",
+            "### FIX-PG-2, amending PG-1 in full form, closing red team finding F3",
+            "### FIX-PG-3, amending PG-3 in full form and the command line surface, closing spec finding M-2",
+            "### FIX-PG-4, amending the recorded run shape, closing red team finding F5 and spec finding m-3",
+            "### FIX-PG-5, amending PG-3 in full form, closing red team finding F6 and spec finding m-1",
+            "### FIX-PG-6, amending SETUP-3, closing red team finding F4 and spec finding m-4",
+        ]
+        .iter()
+        .map(|line| line.to_string())
+        .collect::<Vec<String>>()
+    );
+    assert_eq!(
+        subsection_span(&lines, "## Round 1 repair amendments").join("\n"),
+        "## Round 1 repair amendments\n\nThis section records the repairs the Round 1 reviews required. Each amendment names the obligation it amends and the finding it closes. Every earlier text stays standing, and where an amendment and an earlier text disagree, the amendment governs.\n"
+    );
+}
+
+#[test]
+fn test_contract_carries_the_round_two_repair_amendments() {
+    let text = read("CONTRACT.md");
+    let label = "FIX-PG-7";
+    assert!(text.contains(label), "the contract carries {}", label);
+    let lines: Vec<&str> = text.lines().collect();
+    for heading in [
+        "## Round 2 repair amendments",
+        "### FIX-PG-7, amending PG-5 and PG-6 in full form, closing red team findings F1 and F2 and discharging standards judgement call J2",
+    ] {
+        assert!(
+            lines.contains(&heading),
+            "the contract carries the heading {}",
+            heading
+        );
+    }
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "## Round 2 repair amendments")
+            .count(),
+        1
+    );
+    assert_eq!(
+        subsection_span(&lines, "### FIX-PG-7, amending PG-5 and PG-6 in full form, closing red team findings F1 and F2 and discharging standards judgement call J2").join("\n"),
+        "### FIX-PG-7, amending PG-5 and PG-6 in full form, closing red team findings F1 and F2 and discharging standards judgement call J2\n\nA usage figure renders from its exact value and never through a float. A figure that needs six or fewer decimal places renders exactly. A figure that needs more than six decimal places renders rounded at six decimal places, with an exact half at the seventh place rounding up on the exact value. A nonzero figure too small to survive six places renders its exact decimal expansion when that expansion terminates, and when the expansion does not terminate the figure renders rounded at twelve decimal places with halves rounding up on the exact value. Every usage figure renders in plain decimal notation and never in scientific notation. Test, tests/test_season.py and tests/test_board.py.\n"
+    );
+    assert_eq!(
+        section_subheadings(&lines, "## Round 2 repair amendments"),
+        [
+            "### FIX-PG-7, amending PG-5 and PG-6 in full form, closing red team findings F1 and F2 and discharging standards judgement call J2",
+        ]
+        .iter()
+        .map(|line| line.to_string())
+        .collect::<Vec<String>>()
+    );
+    assert_eq!(
+        subsection_span(&lines, "## Round 2 repair amendments").join("\n"),
+        "## Round 2 repair amendments\n\nThis section records the repairs the Round 2 reviews required. Each amendment names the obligations it amends and the findings it closes. Every earlier text stays standing, and where an amendment and an earlier text disagree, the amendment governs.\n"
+    );
+}
+
+#[test]
+fn test_contract_carries_the_round_four_repair_amendments() {
+    let text = read("CONTRACT.md");
+    for label in ["FIX-PG-8", "FIX-PG-9"] {
+        assert!(text.contains(label), "the contract carries {}", label);
+    }
+    let lines: Vec<&str> = text.lines().collect();
+    for heading in [
+        "## Round 4 repair amendments",
+        "### FIX-PG-8, amending PG-7 and PG-9 in full form, closing red team finding M-1",
+        "### FIX-PG-9, on the headers of the test files, closing standards finding Minor 1",
+    ] {
+        assert!(
+            lines.contains(&heading),
+            "the contract carries the heading {}",
+            heading
+        );
+    }
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "## Round 4 repair amendments")
+            .count(),
+        1
+    );
+    assert_eq!(
+        subsection_span(&lines, "### FIX-PG-8, amending PG-7 and PG-9 in full form, closing red team finding M-1").join("\n"),
+        "### FIX-PG-8, amending PG-7 and PG-9 in full form, closing red team finding M-1\n\nA report function takes a loaded value, and the loader guarantees the preconditions the reading reads. Handed a value the loader would have refused, the ladder reading read the closing holder of the first window out of an empty windows list and raised a bare IndexError, and the record walk searched the runs for the operator label and raised a bare StopIteration when no run carried it, on the ladder surface and on the field day surface alike, because both readings stand on the one walk. A reading called with a value its loader would refuse now fails with a ValueError naming the broken precondition in plain words, and never with a bare IndexError or a bare StopIteration. The ladder reading raises a ValueError reading the ladder holds no windows when the windows list handed to it is empty. The record walk raises a ValueError reading the operator names no run among the runs when no run carries the operator label, and that one guard covers the field day report and every ladder section, because both stand on the walk. The loaders and the commands keep their behaviour exactly, and no report line changes for any loaded value. Test, tests/test_ladder.py and tests/test_fieldday.py, in the pins that hand the report functions the values the loaders refuse.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### FIX-PG-9, on the headers of the test files, closing standards finding Minor 1").join("\n"),
+        "### FIX-PG-9, on the headers of the test files, closing standards finding Minor 1\n\nA test file carries no unused header constants. A constant stands in a test file only where a test in that file reads it, and an import stands only where a line in the file uses it. The Round 4 command tests defined a module level constant naming the examples directory that no test in the file read, every test writing its ladder under a temporary path instead, and the pathlib import that served only that constant, a vestige of a copied file header rather than a suite convention. The constant and its import stand removed, and no test in the file changes. Test, tests/test_commands_round4.py, whose command tests pass with the constant and its import gone.\n"
+    );
+    assert_eq!(
+        section_subheadings(&lines, "## Round 4 repair amendments"),
+        [
+            "### FIX-PG-8, amending PG-7 and PG-9 in full form, closing red team finding M-1",
+            "### FIX-PG-9, on the headers of the test files, closing standards finding Minor 1",
+        ]
+        .iter()
+        .map(|line| line.to_string())
+        .collect::<Vec<String>>()
+    );
+    assert_eq!(
+        subsection_span(&lines, "## Round 4 repair amendments").join("\n"),
+        "## Round 4 repair amendments\n\nThis section records the repairs the Round 4 reviews required. Each amendment names the obligations it amends and the findings it closes. Every earlier text stays standing, and where an amendment and an earlier text disagree, the amendment governs.\n"
+    );
+}
+
+#[test]
+fn test_contract_carries_the_round_five_repair_amendments() {
+    let text = read("CONTRACT.md");
+    let label = "FIX-PG-10";
+    assert!(text.contains(label), "the contract carries {}", label);
+    let lines: Vec<&str> = text.lines().collect();
+    for heading in [
+        "## Round 5 repair amendment",
+        "### FIX-PG-10, amending PG-7 and PG-11, closing the Round 5 red team Major and Minor findings",
+    ] {
+        assert!(
+            lines.contains(&heading),
+            "the contract carries the heading {}",
+            heading
+        );
+    }
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "## Round 5 repair amendment")
+            .count(),
+        1
+    );
+    assert_eq!(
+        subsection_span(&lines, "### FIX-PG-10, amending PG-7 and PG-11, closing the Round 5 red team Major and Minor findings").join("\n"),
+        "### FIX-PG-10, amending PG-7 and PG-11, closing the Round 5 red team Major and Minor findings\n\nA figure a report reading converts to an exact value must be finite under the finite rule the loaders apply, and a hand built value carrying a figure that is not finite is a value its loader would refuse. The figures a day carries are its window, the usage of each run, and the elapsed value and the usage of each read, and an integer beyond the range of a finite double is not finite under that rule, exactly as FIX-PG-1 states for a number too large to convert to a finite float. The record walk therefore checks every figure of the value handed to it before it converts any of them, and the rematch reading checks every figure of each of its days the same way before its walk, the first day before the second day. A figure that is not finite fails the reading with an error naming the broken precondition, in the form the window is not a finite number for the window, a run usage value is not a finite number for the usage of a run, a read elapsed value is not a finite number for the elapsed value of a read, and a read usage value is not a finite number for the usage of a read, and never with a panic and never with a rendered figure naming a value the input did not hold. The field day report and the ladder report carry this failure on the error channel they already return. The rematch report returns its lines on that same shape of channel from this amendment on, so the totality sentence of PG-11 holds for any pair of field day values built by hand whose figures are finite, and a pair carrying a figure that is not finite draws the named error instead of lines. No report line changes for any loaded value, and no figure a loader accepts renders differently. Test, tests/test_rematch.rs and tests/test_fieldday.rs, in the pins that hand the report functions the figures the loaders refuse.\n"
+    );
+    assert_eq!(
+        section_subheadings(&lines, "## Round 5 repair amendment"),
+        [
+            "### FIX-PG-10, amending PG-7 and PG-11, closing the Round 5 red team Major and Minor findings",
+        ]
+        .iter()
+        .map(|line| line.to_string())
+        .collect::<Vec<String>>()
+    );
+    assert_eq!(
+        subsection_span(&lines, "## Round 5 repair amendment").join("\n"),
+        "## Round 5 repair amendment\n\nThis amendment records the repair the Round 5 red team required. The earlier texts stand as written, and where this amendment and an earlier text disagree, this amendment governs.\n"
+    );
+}
+
+#[test]
+fn test_contract_carries_the_round_ten_repair_amendments() {
+    let text = read("CONTRACT.md");
+    let label = "FIX-PG-11";
+    assert!(text.contains(label), "the contract carries {}", label);
+    let lines: Vec<&str> = text.lines().collect();
+    for heading in [
+        "## Round 10 repair amendment",
+        "### FIX-PG-11, amending PG-13, PG-15, PG-17, and PG-19, closing the Round 9 red team Major finding",
+    ] {
+        assert!(
+            lines.contains(&heading),
+            "the contract carries the heading {}",
+            heading
+        );
+    }
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "## Round 10 repair amendment")
+            .count(),
+        1
+    );
+    assert_eq!(
+        subsection_span(&lines, "### FIX-PG-11, amending PG-13, PG-15, PG-17, and PG-19, closing the Round 9 red team Major finding").join("\n"),
+        "### FIX-PG-11, amending PG-13, PG-15, PG-17, and PG-19, closing the Round 9 red team Major finding\n\nA runner label holding a line break is a value its loader would refuse, because the field day loader refuses a runner label that holds a line break by name, and the meet readings print runner labels inside their lines, so a hand built meet carrying such a label would print the break raw inside a report line and one printed line would stop being one line. The meet readings therefore check every runner label of the value handed to them before the walk, standing in the one guard pass they already share, the check standing after every figure of every day is checked for finiteness under FIX-PG-10 and before any event is collected, the days checked in list order and the runs of a day in list order. A runner label holding a line break fails the reading with an error naming the broken precondition, in the form a runner label holds a line break, and never with a panic and never with a printed line carrying the break. The check consumes the one line break predicate the crate already holds, the predicate the loaders consume, and no print fence stands anywhere in the readings and no second guard pass stands anywhere in the crate. The meet report, the meet table, the reign reading, and the days reading carry this failure on the error channel they already return, and the forks reading of PG-21 and PG-22 is stated inside this closure and carries it the same way. No report line changes for any loaded value, and no rendering of a value the loader accepts moves by a byte. Test, tests/test_meet.rs, in the pins that hand the reading functions the labels the loader refuses, and tests/test_forks.rs.\n"
+    );
+    assert_eq!(
+        section_subheadings(&lines, "## Round 10 repair amendment"),
+        [
+            "### FIX-PG-11, amending PG-13, PG-15, PG-17, and PG-19, closing the Round 9 red team Major finding",
+        ]
+        .iter()
+        .map(|line| line.to_string())
+        .collect::<Vec<String>>()
+    );
+    assert_eq!(
+        subsection_span(&lines, "## Round 10 repair amendment").join("\n"),
+        "## Round 10 repair amendment\n\nThis amendment records the repair the Round 9 red team required. The earlier texts stand as written, and where this amendment and an earlier text disagree, this amendment governs.\n"
+    );
+}
+
+#[test]
+fn test_contract_carries_the_round_eleven_repair_amendments() {
+    let text = read("CONTRACT.md");
+    let label = "FIX-PG-12";
+    assert!(text.contains(label), "the contract carries {}", label);
+    let lines: Vec<&str> = text.lines().collect();
+    for heading in [
+        "## Round 11 repair amendment",
+        "### FIX-PG-12, amending PG-4, PG-8, PG-10, and PG-12, and the Round 1 command line surface, closing the Round 10 red team observation O-1",
+    ] {
+        assert!(
+            lines.contains(&heading),
+            "the contract carries the heading {}",
+            heading
+        );
+    }
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "## Round 11 repair amendment")
+            .count(),
+        1
+    );
+    assert_eq!(
+        subsection_span(&lines, "### FIX-PG-12, amending PG-4, PG-8, PG-10, and PG-12, and the Round 1 command line surface, closing the Round 10 red team observation O-1").join("\n"),
+        "### FIX-PG-12, amending PG-4, PG-8, PG-10, and PG-12, and the Round 1 command line surface, closing the Round 10 red team observation O-1\n\nA runner label holding a line break is a value the field day loader would refuse, because that loader refuses a runner label that holds a line break by name, and FIX-PG-11 closed the meet readings against such a label standing in a hand built value. The readings standing outside that closure print runner labels on their own paths. The field day report of PG-8 and the ladder report of PG-10 print the labels of a handed field day through the one record walk they share, and that walk holds no label check. The rematch report of PG-12 walks the same days beside that walk and prints the labels it collects, and it holds no label check either. The ghost change report of PG-4 names both runners of the pair handed to it in its one line. The show command prints the runner of the run handed to it in its summary lines, and the ghost command prints the runner of the ghost it selects, and the recorded run loader of PG-1 holds a runner to the text field rule alone and states no line break rule for it, so a run file can carry such a label where a field day file cannot. Handed such a value, each of those readings prints the break raw inside a report line, and one printed line stops being one line, exactly as the meet readings would have before FIX-PG-11.\n\nEvery reading named above therefore refuses a runner label holding a line break in the one named error of FIX-PG-11, in the form a runner label holds a line break, and never with a panic and never with a printed line carrying the break. The check consumes the one line break predicate the crate already holds, the predicate the loaders consume, and no print fence stands anywhere in the readings and no second spelling of the predicate stands anywhere in the crate. The check for the field day family stands in the one record walk, after the figures of the day are checked for finiteness under FIX-PG-10 and before the operator is looked up among the runs, so the field day report and the ladder report inherit it from the walk they share, and the state before the walk reads any read is the state FIX-PG-11 states for the meet walk, figures first and labels second. The rematch report consumes the same check through one shared helper standing in fieldday.rs over the runs of a day, called for the runs of the first day and then for the runs of the second day, after the figures of both days are checked in the order the report already checks them. The run readings consume one shared helper standing in runs.rs over the runner of one run. The ghost change report checks both runs handed to it before it compares them, and returns its answer on the error channel the field day readings return on, the pair of the taking and the line standing as the success value of that channel, which is a named mechanical consequence of this closure, its call sites in the test suite moving with it. The summary lines of the show command check the run handed to them and return on the same error channel, and the ghost command checks the ghost it selected before it prints, and where that check fails the show command and the ghost command print the named error as one plain statement line and exit with status one, the form the season and board commands already keep for a loaded value they cannot take, so no command fails bare on a file its loader accepted. No loader gains a defect under this amendment, and no file that loads today loads differently.\n\nThree readings the repair charge named are recorded here as unable to print a handed runner label, and no guard stands on them for a value they cannot print. The race report of PG-3 prints the phase fields of the splits and fixed subjects alone, and no runner of either run stands in any of its lines. The season report prints the task field and the model field of each model block, and no runner stands in any of its lines. The board report prints no text field of the run at all. The task, phase, and model fields those readings and the show and ghost commands print stand under the text field rule of their loaders as they stood, and this amendment is a runner label closure, as FIX-PG-11 was. The line break predicate reads the line feed and the carriage return alone, and the standing acceptance of the other line boundaries under PG-1 stands unmoved by this amendment, as it stood unmoved by FIX-PG-11. On every value the loaders accept whose runner labels hold no line break, every rendering under this amendment is unchanged byte for byte, and no golden moves. Test, tests/test_fieldday.rs and tests/test_ladder.rs, in the pins drawn on the red team's own field day shape, tests/test_rematch.rs, in the pins with the break standing on one day only, and tests/test_runs.rs and tests/test_cli.rs, in the pins handing each run reading the label its loader states no rule against.\n"
+    );
+    assert_eq!(
+        section_subheadings(&lines, "## Round 11 repair amendment"),
+        [
+            "### FIX-PG-12, amending PG-4, PG-8, PG-10, and PG-12, and the Round 1 command line surface, closing the Round 10 red team observation O-1",
+        ]
+        .iter()
+        .map(|line| line.to_string())
+        .collect::<Vec<String>>()
+    );
+    assert_eq!(
+        subsection_span(&lines, "## Round 11 repair amendment").join("\n"),
+        "## Round 11 repair amendment\n\nThis amendment records the repair the Round 10 red team observation required. The earlier texts stand as written, and where this amendment and an earlier text disagree, this amendment governs.\n"
+    );
+}
+
+#[test]
+fn test_contract_carries_the_round_twelve_repair_amendments() {
+    let text = read("CONTRACT.md");
+    for label in ["FIX-PG-13", "FIX-PG-14"] {
+        assert!(text.contains(label), "the contract carries {}", label);
+    }
+    let lines: Vec<&str> = text.lines().collect();
+    for heading in [
+        "## Round 12 repair amendments",
+        "### FIX-PG-13, naming the forms at version 1 and carrying the stranger's documents, closing the standalone audit findings F1, F2, F3, F4, F5, F7, and F10",
+        "### FIX-PG-14, amending PG-1, PG-3, PG-5, and PG-8, closing the Round 11 red team observation O-1",
+    ] {
+        assert!(
+            lines.contains(&heading),
+            "the contract carries the heading {}",
+            heading
+        );
+    }
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "## Round 12 repair amendments")
+            .count(),
+        1
+    );
+    assert_eq!(
+        subsection_span(&lines, "### FIX-PG-13, naming the forms at version 1 and carrying the stranger's documents, closing the standalone audit findings F1, F2, F3, F4, F5, F7, and F10").join("\n"),
+        "### FIX-PG-13, naming the forms at version 1 and carrying the stranger's documents, closing the standalone audit findings F1, F2, F3, F4, F5, F7, and F10\n\nThe six input forms of this repo stand at version 1, the version of each shape as its shape section states it today. The forms are the recorded run of PG-1 with the Round 2 run extension, the field of PG-5, the field day of the Round 3 section, the ladder of the Round 4 section, the rematch of the Round 5 section, and the meet of the Round 6 section. No form gains a version field, no file that loads today loads differently, and no golden moves, because the amendment names the shapes and does not change them. The evolution rule stands here once and in the README Input files section below in its short form. Fields the contract does not name are ignored, as every shape section already states. A new required field, a changed refusal, or a changed defect phrase raises the version of a form, and the defect vocabulary is part of the versioned surface, so a changed defect phrase is a version change and never a silent one. A form at a later version is a later amendment's work, stated as one before any loader changes to meet it.\n\nNo consolidated restatement of the six shapes stands. The shapes stand specified completely in their contract sections, with literal fields and a fixed defect vocabulary, and a second complete restatement would give every shape two homes, and the drift between two statements of one shape is the drift this discipline exists to prevent. The stranger is served instead by an index with one whole example. The README gains an Input files section standing before the Usage section, naming the six forms, showing the shipped run record at examples/operator-run.json whole, stating the version rule in its short form, and pointing at the contract section that specifies each form. The forms keep one home each, in the contract, and the README points at it.\n\nThe Install section of the README gains one sentence naming the cargo install route, so the bare paceghost invocation the Quickstart and Usage sections use stands on the PATH the sentence puts it on. A short Testing section stands beside Install, carrying the local gate line the programme status holds as contributor documentation and naming the suite's one device assumption, stated at the closed stream item below.\n\nThe closed stream pin at rust/tests/test_cli_widths.rs, the pin test_a_closed_output_stream_exits_one, opens /dev/full and expects the write to fail. The pin first reads the state of the path. Where the path is absent or is not a character device the pin stands skipped, the skip named by a line in the test output naming the path and the state it found, and where the path stands as the character device the pin runs exactly as it runs today. PORT-8 is not amended, because its parity claim is the exit status alone and the device is a property of the test and not of the reading, so the device is named where the test's reader meets it, in the pin and in the README Testing section. A gate report over a slice carrying this amendment states the device state it was observed under and whether the closed stream pin ran or stood skipped. Test, rust/tests/test_cli_widths.rs and rust/tests/test_setup.rs.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### FIX-PG-14, amending PG-1, PG-3, PG-5, and PG-8, closing the Round 11 red team observation O-1").join("\n"),
+        "### FIX-PG-14, amending PG-1, PG-3, PG-5, and PG-8, closing the Round 11 red team observation O-1\n\nThe Round 11 red team executed the one remaining file carried line forgery in the crate. Show on a run file whose task holds a break prints the forged task line and exits zero. The ghost command prints the same task in its ghost for line. Race on files whose split phase holds a break prints the forged phase inside its ahead line. Season on a field file whose model holds a break prints the forged model in its block opening. A hand built run's recorded_at prints the forged date inside the summary. The printings stand wider than that charge. The season report's first line prints the field's task in the same form, the summary prints each split's phase in its split lines, and the ghost command prints the ghost's recorded_at under its task and runner lines. The full consumer set is therefore the task in the show summary, the ghost command, and the season report, the phase in the race report and in the show summary's split lines, the model in the season report, and the recorded_at in the show summary and the ghost command. FIX-PG-12 holds these fields outside itself in terms, recording that they stand under the text field rule of their loaders as they stood, and this amendment is that closure, standing where FIX-PG-12 placed it.\n\nThe closure stands at the loaders, in the loaders' own text field rule, and not at the readings. The field day loader already states the line break phrase for its text identity fields through its check_label, which is the shared text checker plus the break phrase. FIX-PG-2 amended the run loader's text field rule once already, adding the unpaired surrogate phrases in exactly this vocabulary, so an amendment widening the same rule to line breaks is the repo's own form for this act. A loader refusal closes every consumer at once, including the printings no charge enumerated, the season report's task line among them, and every reading written later inherits the closure without knowing it exists. The alternative, a guard at each reading, would force an error channel onto the season report and the race report, which return their lines bare, a channel change across every call site out of proportion to the closure. No reading gains a result channel under this amendment, and no call site moves.\n\nThe phrases stand in the standing vocabulary, each standing after the unpaired surrogate phrase in its field's own check order, as the field day loader's check_label states the order, the text checks first, the break phrase last, one defect standing for a text field. A task holding a line break draws field task holds a line break. A split phase holding a line break draws split and its index and field phase holds a line break. A model holding a line break draws field model holds a line break. The break check stands in one wrapped checker in the runs module in the check_label form, the shared text checker plus the break phrase, consumed by the run loader for the task and by the field loader for the model, and the splits check states the phase phrase in the same vocabulary. Inside a field, every defect of PG-1 is named with the run index standing before the phrase, under the prefix rule PG-5 states, so a field file draws run and the index and field task holds a line break, and the same prefixing carries the phase phrase. The model phrase is the field loader's own, drawn at the model's standing check in the season module beside the model's empty and surrogate phrases, and it carries the run index prefix those phrases carry. The one line break predicate the crate holds is the predicate consumed, and no second spelling of it stands anywhere.\n\nThe recorded_at field stands apart from the other three. Its file surface already stands closed, because under FIX-PG-4 the field accepts only the extended calendar form naming a real date, and a string holding a line break is not that form, so it draws field recorded_at is not an ISO date today, and no loader amendment is owed or made for it. What the red team executed against recorded_at was a hand built run handed to the summary, a library surface, and that surface is where its closure stands.\n\nThe hand built surface closes where a guard already stands. The summary lines of the show command return on the error channel FIX-PG-12 gave them and already refuse a handed run whose runner label holds a break, through the one helper home in the runs module. That pass extends to the fields the summary prints. The runner check stands first and unmoved, and after it the task, then the recorded_at, then the split phases in split order, each in a named error in the standing form, a task holds a line break, a recorded_at holds a line break, and a split phase holds a line break. The ghost command reads only loaded values, and every field it prints stands under a loader rule or the check that already stands at its selected ghost, so no new check stands there.\n\nThe season report and the race report gain no guard and no channel. Handed a hand built value, they print its task, model, and phase fields as they stand, the posture the red team's observations O-2 and O-4 record for hand built values beyond the guards FIX-PG-8, FIX-PG-10, FIX-PG-11, and FIX-PG-12 planted, and this amendment records that scope in its own text, as FIX-PG-12 recorded its own. The claim this amendment makes is the exact one. When it closes, no file the loaders accept can put a line break inside a printed line in any reading, and the recorded_at half of the observation stands closed on both its surfaces. The U+2028 posture stands outside the closure, as it stood in Rounds 10 and 11, because the predicate reads U+000A and U+000D only, and this amendment does not move it. On every value whose named fields hold no line break, every rendering is unchanged byte for byte and no golden moves, and the loader widening refuses no shipped file, because the shipped census holds no break in any task, phase, or model, and the suite's clean load of every shipped example is the standing pin of that. Test, rust/tests/test_runs.rs and rust/tests/test_season.rs, in the loader pins for the new phrases, rust/tests/test_commands_round12.rs, in the dispatch pins on the red team's own shapes, and rust/tests/test_cli.rs, in the summary pins handing the summary a break in each printed field beyond the runner.\n"
+    );
+    assert_eq!(
+        section_subheadings(&lines, "## Round 12 repair amendments"),
+        [
+            "### FIX-PG-13, naming the forms at version 1 and carrying the stranger's documents, closing the standalone audit findings F1, F2, F3, F4, F5, F7, and F10",
+            "### FIX-PG-14, amending PG-1, PG-3, PG-5, and PG-8, closing the Round 11 red team observation O-1",
+        ]
+        .iter()
+        .map(|line| line.to_string())
+        .collect::<Vec<String>>()
+    );
+    assert_eq!(
+        subsection_span(&lines, "## Round 12 repair amendments").join("\n"),
+        "## Round 12 repair amendments\n\nThese amendments record the repairs the Round 12 standalone audit and the Round 11 red team observation required. The earlier texts stand as written, and where an amendment and an earlier text disagree, the amendment governs.\n"
+    );
+}
+
+#[test]
+fn test_contract_carries_the_round_thirteen_repair_amendments() {
+    let text = read("CONTRACT.md");
+    let label = "FIX-PG-15";
+    assert!(text.contains(label), "the contract carries {}", label);
+    let lines: Vec<&str> = text.lines().collect();
+    for heading in [
+        "## Round 13 repair amendment",
+        "### FIX-PG-15, amending FIX-PG-14, completing the summary guard order pins",
+    ] {
+        assert!(
+            lines.contains(&heading),
+            "the contract carries the heading {}",
+            heading
+        );
+    }
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "## Round 13 repair amendment")
+            .count(),
+        1
+    );
+    assert_eq!(
+        subsection_span(&lines, "### FIX-PG-15, amending FIX-PG-14, completing the summary guard order pins").join("\n"),
+        "### FIX-PG-15, amending FIX-PG-14, completing the summary guard order pins\n\nThe Round 12 spec review executed the summary guard of FIX-PG-14 and recorded that its check order stands pinned pairwise only for task before phase in the slice, the runner first standing on the Round 11 FIX-PG-12 pins, and no pin pairing recorded_at against a split phase. The behaviour stands verified twice over. The guard in run_summary_lines checks the runner through check_runner_label, then the task, then the recorded_at, then the split phases in split order, returning at the first break, exactly the order FIX-PG-14 states, and the Round 12 red team executed every pair with both fields broken and the earlier error standing. What stands missing is the suite's own pin granularity, the permanent record inside the gate rather than in a review's scratch, and a claim the suite leaves unpinned is a claim a later edit can silently reorder, this guard being the one hand built surface the FIX-PG-14 closure stands on.\n\nThis amendment therefore adds five pins in rust/tests/test_cli.rs beside the Round 12 four, and changes no code, no rendering, no defect phrase, and no golden. Each pin hands the summary a run holding line breaks in both fields of one pair of the stated order and states that the earlier field's named error stands. The pairs are runner before task, runner before recorded_at, and runner before phase, each stating the error a runner label holds a line break, and task before recorded_at, stating a task holds a line break, and recorded_at before phase, stating a recorded_at holds a line break. With the task before phase pin of Round 12 standing unmoved, the six pairs of the four check groups fix the total order, and no triple break pin stands, a triple adding no discrimination a pair lacks.\n\nOne claimed order stands unpinnable at this surface, and this amendment claims nothing for it. The split order among the phases themselves draws the one named error a split phase holds a line break, which carries no split index, so a run holding breaks in two phases draws the identical observable under any phase order and no content pin can discriminate it. The split order at the summary stands on the loop's construction, and at the loader surface the indexed phase phrases carry their own pins in the loader suites.\n\nThe discrimination of the five pins stands stated honestly. All five pass on the tree as it stands, because the guard already checks in the stated order, and their discrimination is against a guard whose named pair stands swapped. The three runner pins pass also on the tree before Round 12, because the runner check of FIX-PG-12 already stood first in the summary pass there. The task before recorded_at pin and the recorded_at before phase pin fail on the tree before Round 12, where no task or recorded_at check stood in the summary pass and the summary printed both breaks raw. Test, rust/tests/test_cli.rs.\n"
+    );
+    assert_eq!(
+        section_subheadings(&lines, "## Round 13 repair amendment"),
+        ["### FIX-PG-15, amending FIX-PG-14, completing the summary guard order pins",]
+            .iter()
+            .map(|line| line.to_string())
+            .collect::<Vec<String>>()
+    );
+    assert_eq!(
+        subsection_span(&lines, "## Round 13 repair amendment").join("\n"),
+        "## Round 13 repair amendment\n\nThis amendment records the repair the Round 12 spec review's observation required. The earlier texts stand as written, and where this amendment and an earlier text disagree, this amendment governs.\n"
+    );
+}
+
+#[test]
+fn test_contract_carries_the_round_twenty_one_repair_amendments() {
+    let text = read("CONTRACT.md");
+    let label = "FIX-PG-17";
+    assert!(text.contains(label), "the contract carries {}", label);
+    let lines: Vec<&str> = text.lines().collect();
+    for heading in [
+        "## Round 21 repair amendment",
+        "### FIX-PG-17, amending PG-44, closing the Round 21 CodeRabbit Minor finding on the range and the spread",
+    ] {
+        assert!(
+            lines.contains(&heading),
+            "the contract carries the heading {}",
+            heading
+        );
+    }
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "## Round 21 repair amendment")
+            .count(),
+        1
+    );
+    assert_eq!(
+        subsection_span(&lines, "### FIX-PG-17, amending PG-44, closing the Round 21 CodeRabbit Minor finding on the range and the spread").join("\n"),
+        "### FIX-PG-17, amending PG-44, closing the Round 21 CodeRabbit Minor finding on the range and the spread\n\nThe closing relations of PG-44 state the equality of the interquartile range and the spread of PG-32 under a condition on the nearest standing figure of PG-29, and that statement is wrong. The spread of PG-32 at a mark is the farthest standing figure of PG-31 at that mark less the record figure after that mark, and every figure of the field behind the holder stands at or above the record figure, so the lower quartile standing of PG-41 never stands below the record figure and the upper quartile standing never stands above the farthest standing figure. The interquartile range at a mark stands equal to the spread exactly where the lower quartile standing stands at the record figure after that mark and the upper quartile standing stands at the farthest standing figure of PG-31 at that mark, the two bounds reaching their limits together, and at no other mark. The condition PG-44 states with the nearest standing figure is the equality condition of a different figure, the field width at a mark, the farthest standing figure less the nearest standing figure, and the interquartile range stands equal to the field width exactly where the lower quartile standing stands at the nearest standing figure and the upper quartile standing stands at the farthest standing figure. A holder at a record figure of 100 with one other competitor standing at 150 carries its nearest standing and its farthest standing both at 150 and both of its quartiles at 150, so its interquartile range stands at 0 while its spread stands at 50, and the condition PG-44 states holds there while the equality it names fails. The example paragraph of PG-44 makes the same error where it says that each figured mark of the shipped meet carries its range as its spread whole, and that claim stands corrected the same way, each figured mark of the shipped meet carrying its range as its field width whole and as its difference of the tails whole, and the shipped figures themselves refute the spread claim, the first day closing at a range of 141.818182 over the closing field of 998.181818 and 1140 against a spread of 300 at that close. No figure, form, or behaviour moves under this amendment, the range the code computes standing already as PG-43 states it, and the helper in the range pins that takes the farthest standing figure less the nearest standing figure computes the field width under that name and not the spread of PG-32. Test, rust/tests/test_range.rs and rust/tests/test_examples_round21.rs, in the pins restated to the field width under this amendment.\n"
+    );
+    assert_eq!(
+        section_subheadings(&lines, "## Round 21 repair amendment"),
+        [
+            "### FIX-PG-17, amending PG-44, closing the Round 21 CodeRabbit Minor finding on the range and the spread",
+        ]
+        .iter()
+        .map(|line| line.to_string())
+        .collect::<Vec<String>>()
+    );
+    assert_eq!(
+        subsection_span(&lines, "## Round 21 repair amendment").join("\n"),
+        "## Round 21 repair amendment\n\nThis amendment records the repair the Round 21 review required. The earlier texts stand as written, and where this amendment and an earlier text disagree, this amendment governs.\n"
+    );
+}
+
+#[test]
+fn test_contract_carries_the_round_twenty_three_repair_amendments() {
+    let text = read("CONTRACT.md");
+    let label = "FIX-PG-18";
+    assert!(text.contains(label), "the contract carries {}", label);
+    let lines: Vec<&str> = text.lines().collect();
+    for heading in [
+        "## Round 23 repair amendment",
+        "### FIX-PG-18, amending PG-47, closing the Round 23 CodeRabbit Minor finding on the midhinge field counts",
+    ] {
+        assert!(
+            lines.contains(&heading),
+            "the contract carries the heading {}",
+            heading
+        );
+    }
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "## Round 23 repair amendment")
+            .count(),
+        1
+    );
+    assert_eq!(
+        subsection_span(&lines, "### FIX-PG-18, amending PG-47, closing the Round 23 CodeRabbit Minor finding on the midhinge field counts").join("\n"),
+        "### FIX-PG-18, amending PG-47, closing the Round 23 CodeRabbit Minor finding on the midhinge field counts\n\nThe field count clauses of PG-47 state the count at which the midhinge first stands apart from the median and the count at which it first stands apart from the mean, and both statements are wrong. The midhinge stands at the median identically where the field counts one figure or two, and at the mean identically where the field counts one, two, or four. It can stand apart from the median and from the mean first where the field counts three, the count at which it can stand apart from both, a field of 110, 120, and 190 carrying its midhinge at 135 against a median of 120 and a mean of 140. At four it stands at the mean whole identically and can stand apart from the median there. It can stand apart from each at every count from five upward. The four figure clause of PG-47 keeps its mean whole limb whole under this amendment and loses only its first, and the five figure clause loses its first the same way, and where the clauses of PG-47 and this amendment disagree this amendment governs. No figure, form, or behaviour moves under this amendment, the midhinge the code computes standing already as PG-47 states it in every clause but the two this amendment corrects. Test, rust/tests/test_midhinge.rs, in pin 1, whose third mark stands apart from the median and from the mean at three figures.\n"
+    );
+    assert_eq!(
+        section_subheadings(&lines, "## Round 23 repair amendment"),
+        [
+            "### FIX-PG-18, amending PG-47, closing the Round 23 CodeRabbit Minor finding on the midhinge field counts",
+        ]
+        .iter()
+        .map(|line| line.to_string())
+        .collect::<Vec<String>>()
+    );
+    assert_eq!(
+        subsection_span(&lines, "## Round 23 repair amendment").join("\n"),
+        "## Round 23 repair amendment\n\nThis amendment records the repair the Round 23 review required. The earlier texts stand as written, and where this amendment and an earlier text disagree, this amendment governs.\n"
+    );
+}
+
+#[test]
+fn test_contract_carries_the_round_twenty_four_repair_amendments() {
+    let text = read("CONTRACT.md");
+    for label in ["FIX-PG-19", "FIX-PG-20"] {
+        assert!(text.contains(label), "the contract carries {}", label);
+    }
+    let lines: Vec<&str> = text.lines().collect();
+    for heading in [
+        "## Round 24 repair amendment",
+        "### FIX-PG-19, amending PG-48, closing the erratum Round 23 left priced standing on the generated day close counts",
+        "### FIX-PG-20, amending FIX-PG-19 and PG-50, closing the miscount and the false equality condition the Round 24 reviews found",
+    ] {
+        assert!(
+            lines.contains(&heading),
+            "the contract carries the heading {}",
+            heading
+        );
+    }
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "## Round 24 repair amendment")
+            .count(),
+        1
+    );
+    assert_eq!(
+        subsection_span(&lines, "### FIX-PG-19, amending PG-48, closing the erratum Round 23 left priced standing on the generated day close counts").join("\n"),
+        "### FIX-PG-19, amending PG-48, closing the erratum Round 23 left priced standing on the generated day close counts\n\nThe day close sentence of the generated fixture family paragraph of PG-48, the day closes standing at counts of five and more in every seed, so the day close relation separates the midhinge from the median and, at every close whose count stands apart from four, from the mean, states the counts compressed and one separation wider than the family's own computation of the same meets counts them out. Sixty seven closes carry a field. Two closes stand at a count of two, the first closes of seeds 1 and 4, and at those two closes the midhinge stands at the median and at the mean identically, separating from neither. Six closes stand at a count of four, the first closes of seeds 0, 2, 3, 5, and 7 and the second close of seed 4, and at those six closes the midhinge separates from the median and stands at the mean identically. Fourteen closes stand at a count of seven, the first close of seed 6, five later closes of seed 1 at its fifth to ninth days, and eight later closes of seed 3 at its second to ninth days, eighteen closes stand at a count of five, twenty closes stand at a count of six, and seven closes stand at a count of nine, and fifty nine closes stand at counts of five and more, the fourteen closes at a count of seven counted inside the fifty nine. The sentence stands corrected to read that the day closes stand so counted out, and that the day close relation separates the midhinge from the median at every close whose count stands apart from two and from the mean at every close whose count stands apart from two and four. No figure, form, or behaviour moves under this amendment, the closes the code computes standing already as this amendment counts them. Test, rust/tests/test_generated.rs.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### FIX-PG-20, amending FIX-PG-19 and PG-50, closing the miscount and the false equality condition the Round 24 reviews found").join("\n"),
+        "### FIX-PG-20, amending FIX-PG-19 and PG-50, closing the miscount and the false equality condition the Round 24 reviews found\n\nThe counted out distribution FIX-PG-19 states, and the generated paragraph of PG-50 repeats, stands false at two numbers, and the second equality condition of PG-50 stands false in both directions. FIX-PG-19 states, One close stands at a count of seven, the first close of seed 6, and fifty eight closes stand at counts of five and more, and the generated paragraph of PG-50 states, one close at a count of seven, the first close of seed 6, and fifty eight closes at counts of five and more. The family's own computation of the same meets, recounted over the generated family from the shipped standings, counts the closes otherwise. Fourteen closes stand at a count of seven, the first close of seed 6, five later closes of seed 1 at its fifth to ninth days, and eight later closes of seed 3 at its second to ninth days, eighteen closes stand at a count of five, twenty closes stand at a count of six, and seven closes stand at a count of nine, and fifty nine closes stand at counts of five and more, the fourteen closes at a count of seven counted inside the fifty nine. The two closes at a count of two and the six closes at a count of four stand as FIX-PG-19 counts them, and the separations FIX-PG-19 states stand untouched, the midhinge standing at the median identically exactly at the closes of count two and at the mean identically exactly at the closes of counts two and four. The distribution stands corrected in both places to read so counted out. PG-50 states the second equality of its chain in these words, the midrange margin equal to the spread exactly where the margin stands at zero there, the nearest standing standing at the record figure. That condition fails in both directions, at a field counting one figure the margin and the spread standing equal above zero, the midrange margin standing equal to the spread with the margin standing apart from zero, and at a field whose nearest standing stands at the record figure with its farthest standing above it the margin standing at zero and the midrange margin standing at half the spread. Because the midrange margin is the mean of the margin and the spread at every mark, both equalities stand under the one condition, the spread standing equal to the margin, and the clause stands corrected to read that the midrange margin stands equal to the spread exactly where the spread equals the margin there, the two equalities standing or falling together at every mark. No figure, form, or behaviour moves under this amendment, the closes and the margins the code computes standing already as this amendment counts and states them. Test, rust/tests/test_generated.rs, and rust/tests/test_midrange.rs.\n"
+    );
+    assert_eq!(
+        section_subheadings(&lines, "## Round 24 repair amendment"),
+        [
+            "### FIX-PG-19, amending PG-48, closing the erratum Round 23 left priced standing on the generated day close counts",
+            "### FIX-PG-20, amending FIX-PG-19 and PG-50, closing the miscount and the false equality condition the Round 24 reviews found",
+        ]
+        .iter()
+        .map(|line| line.to_string())
+        .collect::<Vec<String>>()
+    );
+    assert_eq!(
+        subsection_span(&lines, "## Round 24 repair amendment").join("\n"),
+        "## Round 24 repair amendment\n\nThis amendment records the repair the Round 23 closure left priced standing as a named records item. The earlier texts stand as written, and where this amendment and an earlier text disagree, this amendment governs.\n"
+    );
+}
+
+#[test]
 fn test_contract_carries_the_round_thirteen_obligations() {
     let text = read("CONTRACT.md");
     for label in ["FIX-PG-15", "PG-27", "PG-28"] {
@@ -1071,7 +1601,7 @@ fn test_readme_reports_the_round_fourteen_status() {
     assert!(lines.iter().any(|found| found == stated));
     let slice_line = "- Slice 15 has landed. It carries the margins reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, the nearest standing held after it by a competitor other than its holder, and the margin by which the record stands ahead of that nearest standing, and the margins command, with the golden margins readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the nearest standing after each mark, and the seeded generated fixture family extended to the margins reading.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 // Restated under PG-67, the block below asserts its section whole in the guarded form beside the assertions it already carried.
@@ -1130,7 +1660,7 @@ fn test_readme_reports_the_round_fifteen_status() {
     assert!(lines.iter().any(|found| found == stated));
     let slice_line = "- Slice 16 has landed. It carries the spread reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, the count of competitors holding a standing after it, the farthest standing held after it by a competitor other than its holder, and the spread by which that farthest standing stands behind the record, and the spread command, with the golden spread readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the farthest standing and the field after each mark, and the seeded generated fixture family extended to the spread reading.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 // Restated under PG-67, the block below asserts its section whole in the guarded form beside the assertions it already carried.
@@ -1189,7 +1719,7 @@ fn test_readme_reports_the_round_sixteen_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 17 has landed. It carries the middle reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, the middle standing held after it by a competitor other than its holder, and the middle margin by which the record stands ahead of that middle standing, and the middle command, with the golden middle readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the middle standing after each mark, and the seeded generated fixture family extended to the middle reading.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 // Restated under PG-67, the block below asserts its section whole in the guarded form beside the assertions it already carried.
@@ -1248,7 +1778,7 @@ fn test_readme_reports_the_round_seventeen_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 18 has landed. It carries the tails reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, the lower tail standing and the upper tail standing held after it by the field behind its holder, and the lower tail margin and the upper tail margin by which the record stands ahead of each tail standing, and the tails command, with the golden tails readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the lower tail standing and the upper tail standing after each mark, and the seeded generated fixture family extended to the tails reading.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 // Restated under PG-67, the block below asserts its section whole in the guarded form beside the assertions it already carried.
@@ -1299,6 +1829,10 @@ fn test_contract_carries_the_round_seventeen_obligations() {
         section_span(&lines, "## Round 17 obligations, full form", "### The generated fixture family extended to the tails reading").join("\n"),
         "### The generated fixture family extended to the tails reading\n\nThe generated meet fixtures of the generated-meet shape section grow by one reading. The meet-tails reading is taken over each generated meet, and its closing relations stand. The counts line's marks walked equals the marks walked of the marks reading over the same meet, and the marks with another standing of the counts line plus the mark lines ending in no other standing sum to the marks walked. The holder and the record figure of every mark line are the holder after the mark and the record figure after the mark the marks reading states for the mark at that place. Each tail margin of every mark line is its tail standing figure less the record figure of that line, computed on exact values, and no tail margin is negative. The margin of PG-30 at the same mark over the same meet is never more than the lower tail margin, the lower tail margin is never more than the middle margin of PG-34 at the same mark, the middle margin is never more than the upper tail margin, and the upper tail margin is never more than the spread of PG-32 at the same mark. Where a mark of a generated meet carries a lower tail margin of zero, every figure among the lowest (m + 1) div 2 of its field stands at the record figure, and where every such figure stands at the record figure the lower tail margin is zero, and the same holds of the upper tail margin over the highest (m + 1) div 2 figures of the field, the two directions checked where the generated shapes produce them. At the last mark of each day holding marks, the lower and upper tail standing figures are the tail figures of the standings the standings reading's section for that day states for competitors other than the holder its closing line names, the tails taken in the order and at the count PG-35 states. The closest lower tail margin of the counts line is the smallest lower tail margin among the mark lines, it stands at the earliest mark standing at that margin, and the mark line at the day and the elapsed figure the counts line names states that margin, and the same holds of the closest upper tail margin. Test, rust/tests/test_generated.rs.\n"
     );
+    assert_eq!(
+        section_span(&lines, "## Round 17 obligations, full form", "### FIX-PG-16, amending PG-35, restating one prose sentence to the contract copy bar").join("\n"),
+        "### FIX-PG-16, amending PG-35, restating one prose sentence to the contract copy bar\n\nThe sentence of PG-35 stating that no tie discipline stands in this reading carried a colon between its clauses. The contract copy bar allows no colons in prose sentences, and the sentence stands restated in place with a comma and the word because joining its clauses. No figure, form, or behaviour moves under this amendment, the restated sentence describing the reading the code already takes. This amendment records the fix the Round 17 CodeRabbit disposition sweep ordered, that review having completed on the round's slice pull request after its merge and named the sentence none of the round's three reviews had caught.\n"
+    );
 }
 
 #[test]
@@ -1308,7 +1842,7 @@ fn test_readme_reports_the_round_eighteen_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 19 has landed. It carries the mean reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, the mean standing held after it by the field behind its holder, and the mean margin by which the record stands ahead of the mean standing, and the mean command, with the golden mean readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the mean standing after each mark, and the seeded generated fixture family extended to the mean reading.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 // Restated under PG-67, the block below asserts its section whole in the guarded form beside the assertions it already carried.
@@ -1367,7 +1901,7 @@ fn test_readme_reports_the_round_nineteen_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 20 has landed. It carries the median reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, the median standing held after it by the field behind its holder, and the median margin by which the record stands ahead of the median standing, and the median command, with the golden median readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the median standing after each mark, and the seeded generated fixture family extended to the median reading.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 // Restated under PG-67, the block below asserts its section whole in the guarded form beside the assertions it already carried.
@@ -1564,7 +2098,7 @@ fn test_readme_reports_the_round_twenty_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 21 has landed. It carries the quartiles reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, the lower quartile standing and the upper quartile standing held after it by the field behind its holder, and the lower quartile margin and the upper quartile margin by which the record stands ahead of each, and the quartiles command, with the golden quartiles readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the lower quartile standing and the upper quartile standing after each mark, and the seeded generated fixture family extended to the quartiles reading, and the record prefix repair across the five standing generated pins, and the README Usage sections for the marks, standings, traces, and margins readings and the standing form guard over the Usage block.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 #[test]
@@ -1703,7 +2237,7 @@ fn test_readme_reports_the_round_twenty_one_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 22 has landed. It carries the range reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, and the interquartile range held after it by the field behind its holder, the upper quartile standing less the lower quartile standing of that field, and the range command, with the golden range readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the interquartile range after each mark, and the seeded generated fixture family extended to the range reading, and the README range section, and the README badge set.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 #[test]
@@ -1870,7 +2404,7 @@ fn test_readme_reports_the_round_twenty_two_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 23 has landed. It carries the execution record of the one unexecuted mutation of the Round 21 family and of the census of the opening tree in both shapes, and the probe recompositions of PG-46 over the three probes of the Round 19 record that stood unexecuted as recorded, with no new reading and no new command.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 #[test]
@@ -1995,7 +2529,7 @@ fn test_readme_reports_the_round_twenty_three_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 24 has landed. It carries the midhinge reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, the midhinge standing held after it by the field behind its holder, the mean of the lower quartile standing and the upper quartile standing of that field, and the midhinge margin by which the record stands ahead of that standing, and the midhinge command, with the golden midhinge readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the midhinge standing after each mark, and the seeded generated fixture family extended to the midhinge reading, and the README midhinge section.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 #[test]
@@ -2112,7 +2646,7 @@ fn test_readme_reports_the_round_twenty_four_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 25 has landed. It carries the midrange reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, the midrange standing held after it by the field behind its holder, the mean of the nearest standing and the farthest standing of that field, and the midrange margin by which the record stands ahead of that standing, and the midrange command, with the golden midrange readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the midrange standing after each mark, and the seeded generated fixture family extended to the midrange reading, and the README midrange section.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 #[test]
@@ -2224,7 +2758,7 @@ fn test_readme_reports_the_round_twenty_five_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 26 has landed. It carries the width reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, and the field width held after it by the field behind its holder, the farthest standing less the nearest standing of that field, and the width command, with the golden width readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the field width after each mark, and the seeded generated fixture family extended to the width reading, and the README width section.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 #[test]
@@ -2330,7 +2864,7 @@ fn test_readme_reports_the_round_twenty_six_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 27 has landed. It carries the separating meet of PG-53, a hand built meet whose third mark holds the five figure field that separates the width reading's two partners, the range standing at the field width at every mark of the meet and the difference of the tails standing below it at the third, and the coincidence pin of PG-54 over the generated fixture family, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 // Restated under PG-65, the block below asserts the standing texts of its section whole beside the assertions it already carried.
@@ -2408,7 +2942,7 @@ fn test_readme_reports_the_round_twenty_seven_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 28 has landed. It carries the execution record of PG-55, the four mutations of the Round 25 family standing executed against the width file's pins with the header's stated splits for the separating meet pin and the separation relation pin confirmed whole and no parting standing, and the hunt record of PG-56 over the width reading's neighbourhood, five fresh edits falling and none passing whole, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 // Restated under PG-65, the block below asserts the standing texts of its section whole beside the assertions it already carried.
@@ -2467,7 +3001,7 @@ fn test_readme_reports_the_round_twenty_eight_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 29 has landed. It carries the whole obligation assertion cure of PG-57, the contract pins of Rounds 22 through 26 standing restated to assert the whole text of their two obligations each, and the hunt record of PG-58 over the field selections standing part executed and part carried under the write fault, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 // Restated under PG-65, the block below asserts the standing texts of its section whole beside the assertions it already carried.
@@ -2526,7 +3060,7 @@ fn test_readme_reports_the_round_twenty_nine_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 30 has landed. It carries the whole obligation assertion cure of PG-59, the contract pin of Round 27 standing restated to assert the whole text of its two obligations, and the cut record of PG-60 over the Round 27 cohort standing carried unexecuted under the write fault, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 // Restated under PG-65, the block below asserts the standing texts of its section whole beside the assertions it already carried.
@@ -2597,7 +3131,7 @@ fn test_readme_reports_the_round_thirty_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 31 has landed. It carries the section census cure over the obligations pins of Rounds 22 through 29, each pin asserting the standing census of its round's section beside every assertion it already carried, and the plant record of the guarded sections standing carried under the write fault, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 // Restated under PG-65, the block below asserts the standing texts of its section whole beside the assertions it already carried.
@@ -2674,7 +3208,7 @@ fn test_readme_reports_the_round_thirty_one_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 32 has landed. It carries the earned met forms of PG-63, the standing lines of Rounds 29 and 30 standing restated to the standings their executions earned, and the completion record of PG-64 over the plant family of PG-62 standing executed whole at its corrected construction, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 #[test]
@@ -2744,7 +3278,7 @@ fn test_readme_reports_the_round_thirty_two_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 33 has landed. It carries the paragraph text extension of PG-65, the obligations pins of Rounds 22 through 31 standing restated to assert their sections' standing texts whole, and the extension record of PG-66 over the guarded sections' texts standing executed whole at its computed seats, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 #[test]
@@ -2814,7 +3348,7 @@ fn test_readme_reports_the_round_thirty_three_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 34 has landed. It carries the guarded form cure of PG-67, the obligations pins of Rounds 13 through 21 standing restated to assert their sections whole, and the cure record of PG-68 over those sections standing executed in four of its one hundred and two legs and carried in the rest, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
 
 #[test]
@@ -2873,7 +3407,7 @@ fn test_contract_carries_the_round_thirty_four_obligations() {
     );
     assert_eq!(
         section_span(&lines, "## Round 34 obligations, full form", "### The generated fixture family under the backward cure").join("\n"),
-        "### The generated fixture family under the backward cure\n\nThe Round 34 slice adds no generated fixture. The generated fixture family stands as the Round 33 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 33 section states them.\n"
+        "### The generated fixture family under the backward cure\n\nThe Round 34 slice adds no generated fixture. The generated fixture family stands as the Round 33 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 33 section states them.\n\n"
     );
 }
 
@@ -2884,5 +3418,75 @@ fn test_readme_reports_the_round_thirty_four_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 35 has landed. It carries the guarded form cure of PG-69, the obligations pins of Rounds 1 through 12 standing born to assert their sections whole, and the cure record of PG-70 over those sections standing carried under the write fault, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 34 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
+}
+
+#[test]
+fn test_contract_carries_the_round_thirty_five_obligations() {
+    let text = read("CONTRACT.md");
+    for label in ["PG-71", "PG-72"] {
+        assert!(text.contains(label), "the contract carries {}", label);
+    }
+    let lines: Vec<&str> = text.lines().collect();
+    for heading in [
+        "## Round 35 obligations, full form",
+        "### PG-71 full form, the guarded form cure over the amendment sections",
+        "### PG-72 full form, the cure record of the amendment sections",
+    ] {
+        assert!(
+            lines.contains(&heading),
+            "the contract carries the heading {}",
+            heading
+        );
+    }
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "## Round 35 obligations, full form")
+            .count(),
+        1
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PG-71 full form, the guarded form cure over the amendment sections").join("\n"),
+        "### PG-71 full form, the guarded form cure over the amendment sections\n\nPG-71. The amendment pins stand born in rust/tests/test_setup.rs, no pin standing for any amendment section at this round's base, so that each asserts its own section of this contract whole in the guarded form the pins of the round sections already carry. Eleven pins stand born, one for each of the eleven sections of repair amendments standing in this contract, the sections of Rounds 1, 2, 4, 5, 10, 11, 12, 13, 21, 23, and 24. Each born pin carries the label assertions and the heading assertions of its section beside the section heading count of its section, the whole span of each amendment body of its section taken by the helper subsection_span, the census of its section taken by the helper section_subheadings, and the assertion over the preamble of its section, the lines standing from the section heading down to the section's first subheading, taken by the helper subsection_span at the section heading itself. The subheadings of the amendment bodies stand at one place each in this contract at this round's base, and the whole file helper stands charged at those seats in the guarded pins' standing form so the eleven pins stand uniform with the guarded pins of the round sections, the sharing of the helpers standing priced in the open in this round's design record as the rounds before this one priced it, a defect in a shared helper moving every guarded text at once. The obligations pin of Round 17 stands restated so that it asserts, beside every assertion it already carries, the whole span of the amendment subsection FIX-PG-16 standing inside its section, taken by the helper section_span in the species of subsection_span, the helper taking the lines of this contract, a section heading, and a subheading, asserting as it goes that the section heading stands exactly once among the lines and the subheading exactly once among the lines of that section, and returning the lines standing under the subheading down to the next heading of either level within the section, that subsection standing inside the census of Round 17 already at this round's base and its body standing asserted by no pin before this round. The censuses of the eleven sections assert their subheadings exactly as they stand, at six for the section of Round 1, at two for the sections of Rounds 4, 12, and 24, and at one for the sections of Rounds 2, 5, 10, 11, 13, 21, and 23, nineteen amendment bodies standing under the eleven pins beside FIX-PG-16 under the pin of Round 17, twenty bodies in all, and no text of any of the twenty moves under this obligation. The fixture span of the section of Round 34, standing last in this contract at this round's base, closes at the file's end, and this round's append moves that span's trailing lines alone, its pin's one literal standing refreshed at the tests step of this round as the append's named mechanical consequence. The obligations pin of Round 35 stands born carrying the same assertions for its own section beside its whole text assertions over PG-71 and PG-72 and the census assertion of this section, in the form PG-61 set for the born pin of Round 30 as PG-65 extends it, the guarded sections standing at forty six at this round's close, the thirty five sections of the rounds and the eleven sections of repair amendments. A cut of any sentence of any amendment body or of the preamble of any amendment section fails at that section's amendment pin on the assertion the cut text stands under, a cut of any sentence of FIX-PG-16 fails at the obligations pin of Round 17 on its span assertion, a subsection planted inside an amendment section or removed from it or renamed inside it fails at the same pin on its census, a sentence moved from one guarded body into another fails at the pins of both sections, and no seat outside the amendment sections and the section of Round 17 moves any assertion of this obligation, a cut of one sentence of PORT-1 passing every pin whole as it stands at this round's base. The enumeration that prices this cure stands in this round's design record, taken over the whole contract at the round's base, and it finds the amendment bodies at twenty and 193 sentences and 36,746 characters in the span measure of the shipped helpers standing asserted by their labels and their headings alone, no span of any of the twenty standing among the literals of any pin of the setup file or of the season file, and the preambles of the eleven amendment sections at twenty five sentences and 2,626 characters standing the same way, no span of any of the eleven standing among those literals either, the eleven sections carrying no standing text beyond those seats and their bodies, and every other text of this contract standing asserted whole by its pin's spans or standing in the cohorts the design record prices. This round's design record carries the computed directions of the cure against the whole suite in both directions, the cure's own executions standing charged to the warm up of the build as first executions under the stopping rule PG-72 states. No figure, form, or behaviour of any reading moves under this obligation, and no text of this contract moves under it, the born and restated pins passing over the contract as it stands and failing only where an amendment section or the body of FIX-PG-16 stands moved. Test, rust/tests/test_setup.rs, the amendment pins as born, the obligations pin of Round 17 as restated, the obligations pin of Round 34 on its one refreshed literal, and the obligations pin of Round 35 as born. The fixture span of the section standing last in this contract closes at the file's end, and a later round's append moves that span's trailing lines alone, the pin's one literal standing refreshed by that round as the append's named mechanical consequence.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PG-72 full form, the cure record of the amendment sections").join("\n"),
+        "### PG-72 full form, the cure record of the amendment sections\n\nPG-72. The round carries a cure record over the sections PG-71 cures, seventy four legs of the contract text, each computed seat by seat in this round's design record over every pin that reads the contract, in its own fresh target directory at its execution under the discipline PG-55 states, the failing sets read from assertion failures alone. In the base direction, on the tree the round opens from, a cut of one sentence of each of the twenty amendment bodies and of each of the eleven amendment section preambles passes the whole suite, no pin asserting any of those texts beyond their labels and their headings, and a subsection planted at the end of the amendment section of Round 21, the amendment subsection FIX-PG-7 standing removed from the amendment section of Round 2, and the amendment subsection FIX-PG-8 standing renamed inside the amendment section of Round 4 each pass the whole suite, no census asserting any of the eleven sections. In the form direction, on the tree the slice assembles, every one of those thirty one cuts falls at its own section's amendment pin alone on the assertion the cut text stands under, the cut of FIX-PG-16 falling at the obligations pin of Round 17 alone, the plant falls at the amendment pin of Round 21 alone on its census, the removal falls at the amendment pin of Round 2 alone, and the rename falls at the amendment pin of Round 4 alone. A cut of one sentence of each of the three texts of the Round 35 section standing outside its obligations, its preamble, its command line surface paragraph, and its generated fixture family paragraph, falls at the obligations pin of Round 35 alone, the born pin carrying the assertions of PG-71 for its own section from its birth. A cut of one sentence of PORT-1 and a subsection planted at the end of the port section each pass the whole suite on the form, that section standing outside the guarded cohort, and a cut of one sentence of PG-69 stands as the family's control, falling at the obligations pin of Round 34 alone on its span equality, its census unmoved and the assertions of PG-71 over its section unmoved. The seventy four legs and their directions stand computed in the design record and carried unexecuted under the write fault, and their execution stands charged to the warm up of the build as first executions in the order the design record states beside the carried families of Rounds 33 and 34 and the candidate legs of this round, any cut falling anywhere but its computed seat, any cut inside the amendment sections passing whole on the form, the port legs falling anywhere, or the control cut falling anywhere but the Round 34 pin reopening the round's design before the slice is seated, and the round stands open under the rule of this obligation while that execution stands unexecuted. This paragraph stands restated to the executed form, the legs and their sets standing in it whole, if the build's warm up runs the record whole before the contract commit is assembled, the swap standing named in the build's report. No figure, form, or behaviour of any reading moves under this obligation. Test, the round's records, the executions standing in them.\n"
+    );
+    assert_eq!(
+        section_subheadings(&lines, "## Round 35 obligations, full form"),
+        [
+            "### PG-71 full form, the guarded form cure over the amendment sections",
+            "### PG-72 full form, the cure record of the amendment sections",
+            "### The Round 35 command line surface",
+            "### The generated fixture family under the amendment cure",
+        ]
+        .iter()
+        .map(|line| line.to_string())
+        .collect::<Vec<String>>()
+    );
+    assert_eq!(
+        subsection_span(&lines, "## Round 35 obligations, full form").join("\n"),
+        "## Round 35 obligations, full form\n\nThis section states the Round 35 obligations in full form. PG-71 carries the guarded form cure over the amendment sections and over the amendment body standing inside the section of Round 17, and PG-72 carries the cure record of those sections. The slice that discharges them stands described in the round's design record.\n"
+    );
+    assert_eq!(
+        section_span(&lines, "## Round 35 obligations, full form", "### The Round 35 command line surface").join("\n"),
+        "### The Round 35 command line surface\n\nThe Round 35 slice adds no command. The command line surface stands as the Round 34 section states it, at twenty seven commands with width last in the surface order the usage text and the command surface pins assert, and the binary's name and the forms at version 1 stand as they stood.\n"
+    );
+    assert_eq!(
+        section_span(&lines, "## Round 35 obligations, full form", "### The generated fixture family under the amendment cure").join("\n"),
+        "### The generated fixture family under the amendment cure\n\nThe Round 35 slice adds no generated fixture. The generated fixture family stands as the Round 34 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 34 section states them.\n"
+    );
+}
+
+#[test]
+fn test_readme_reports_the_round_thirty_five_status() {
+    let lines = readme_lines();
+    let standing = "- Contract, PG-71 and PG-72 met, the two standing in full form in CONTRACT.md under the Round 35 obligations, PG-71 standing as the guarded form cure over the amendment sections, its eleven amendment pins standing born in the guarded form at the slice and asserting their sections whole, the obligations pin of Round 17 standing restated over the body of FIX-PG-16 inside its section and the obligations pin of Round 34 standing on its one refreshed fixture literal, and PG-72 as the cure record of those sections beside it, its seventy four legs standing in their split form at this closure, the control leg and the form cut of the first sentence of FIX-PG-1 standing executed at the build at their computed seats, six proof legs of the base direction standing executed at the design desk at theirs, and the remaining sixty six legs standing carried unexecuted under the write fault, beside the inherited ledger of PG-68 standing carried in part again, four of its one hundred and two legs standing executed at the build at their computed seats and its remaining ninety eight standing carried at their counted attempts, and the cure record of PG-70 standing carried whole again, no leg of it standing executed at any seat of the round, no swap of any of the three records standing fired at any seat, the round standing closed on the counted fault evidence with the hosted gate as the verdict of record for every carried leg. The slice standing as pull request 89 merged at 6dd93db3 with main's tree standing verified equal to the reviewed slice tree 58168041 and the census standing at 1,000. The spec review approving the slice at no finding against it, two Minors standing against the design record, the standing and slice lines standing two high in its fifth section's figures against its own persisted forms, and the born pins' label loop form standing unpriced against the crate's lint gate, the parting standing cured on the slice by the one repair commit, and one Observation standing against the build record, its closing summary compressing the design desk's executions of the round's own family. The standards review approving with one Observation against the slice, the eleven born pins standing in two binding forms for the one label assertion, the direct form at the seven single body pins standing forced by the lint and stated in the open, one Observation standing against the design record, and one against the build record. The red team approving with one Observation against the slice, the carried posture itself standing as the design's own carried course followed and disclosed in the open, one Minor standing against the design record on the same two figures, and one Observation standing against the build record, the per attempt refusal lines for the first leg's last three counted attempts standing unbanked on disk, the unbanked gap of the round before standing narrowed to those attempts with no figure standing wrong. The repair standing as one commit on the slice, restating the seven single body amendment pins' label assertions in the direct form the lint prescribes, confined to exactly seven hunks with no assertion, span, or census standing moved, the suite standing green whole over the repaired head and both hosted gates standing at success on it. CodeRabbit returning no inline comment on the slice, its disposition standing empty at the owner's own read. The hunt standing carried on the counted fault evidence of the build record, its state files standing at done empty and deviation null in both phases at this closure's read, the first phase standing at one hundred and sixty four legs with attempts summing to 5,587, its first leg, the surface cut of the Round 13 section on the base, standing at 5,473 counted attempts, and the second phase standing at seventy one legs with five counted attempts over four legs, every refusal standing a fault signature at the materialize seat, no totals standing parted and no set standing deviated at any completed run, and the stopping rules of PG-68, of PG-70, and of PG-72 standing unfired. The candidate leg of the status step standing executed at this closure as a first execution over the base tree the round opens from, at 996 passed and 4 failed, its falls standing at the obligations pin of Round 35 standing born, the status pin of Round 35 standing born, the round four status pin on its restated count, and the obligations pin of Round 34 on its refreshed fixture literal, exactly its computed set, every fall standing by assertion at its pin's own seat and no fault fall standing beside the set, its sibling candidates standing executed at the build, candidate A at 997 passed and one failed at the obligations pin of Round 34 alone and candidate B at 996 passed and four failed at its four computed pins. The paragraphs of PG-72, of PG-70, and of PG-68 standing in their carried forms whole at this closure, no swap standing made, their texts and their whole span literals standing as the slice left them, the executions and the swaps standing charged forward beside the legs themselves. The records items standing carried forward named with no cure charged, the design record's two Minors standing as written, the slice's two binding forms standing as its open record, the narrowed unbanked attempts standing as the hunt's open record, and the carried posture standing as the round's open record. And FIX-PG-22 standing free and unspent through the round.";
+    assert!(lines.iter().any(|found| found == standing));
+    let slice_line = "- Slice 36 has landed. It carries the guarded form cure of PG-71, the amendment pins standing born to assert the amendment sections whole and the pin of Round 17 standing restated over FIX-PG-16, and the cure record of PG-72 over those sections standing carried in part under the write fault, its control leg and the cut of the first sentence of FIX-PG-1 standing executed at their computed seats, with no reading and no command added.";
+    assert!(lines.iter().any(|found| found == slice_line));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
