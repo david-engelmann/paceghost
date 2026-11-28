@@ -2,7 +2,9 @@
 .SH NAME
 paceghost \- offline agent window-pacing projector and exact rational meet statistics reader
 .SH SYNOPSIS
-\fBpaceghost\fR [\fB-h\fR | \fB--help\fR] \fICOMMAND\fR \fIFILE\fR ...
+\fBpaceghost\fR \fB-h\fR | \fB--help\fR
+.br
+\fBpaceghost\fR \fICOMMAND\fR \fIFILE\fR ...
 .SH DESCRIPTION
 \fBpaceghost\fR reads recorded agent task runs, fields, single-window field days, window ladders, two-day rematches, and multi-day meets from local JSON files. All full-window projections and chaser-pack order statistics run over exact arbitrary-precision BigRational arithmetic with zero network calls and zero scheduling.
 .SH COMMANDS
@@ -36,7 +38,7 @@ Run the nineteen multi-day meet progression and chaser-field statistical reading
 .SH EXIT STATUS
 .TP
 \fB0\fR
-Valid JSON loaded, report preconditions met, and report printed cleanly.
+Help text printed cleanly, or valid JSON loaded, report preconditions met, and report printed cleanly.
 .TP
 \fB1\fR
 Malformed JSON refused with defect lines, unmet report precondition, or closed stdout pipe.
@@ -44,6 +46,9 @@ Malformed JSON refused with defect lines, unmet report precondition, or closed s
 \fB2\fR
 Unknown subcommand, unrecognized option, or wrong argument count.
 .SH EXAMPLES
+From a repository checkout containing the shipped synthetic fixtures under
+.I examples/
+.PP
 Display a recorded run
 .nf
 .RS 4

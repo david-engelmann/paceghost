@@ -14,14 +14,24 @@
       "items": {
         "allOf": [
           {
-            "$ref": "run.schema.json"
+            "$ref": "https://raw.githubusercontent.com/david-engelmann/paceghost/main/schemas/run.schema.json"
           },
           {
+            "type": "object",
             "required": [
               "model",
               "usage",
               "budget"
-            ]
+            ],
+            "properties": {
+              "model": {
+                "type": "string",
+                "minLength": 1,
+                "not": {
+                  "pattern": "[\\r\\n]"
+                }
+              }
+            }
           }
         ]
       }

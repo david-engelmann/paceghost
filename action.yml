@@ -71,7 +71,7 @@ runs:
             INSTALLED="${DEST_DIR}/paceghost"
           else
             rc=$?
-            if [ "$INPUT_VERSION" = "latest" ] && ! grep -Eqi '(SHA-256|SHA256SUMS|unsupported)' "$LOG_FILE"; then
+            if [ "$INPUT_VERSION" = "latest" ] && [ "$rc" -eq 4 ]; then
               echo "note latest prebuilt release unavailable; building v${CRATE_VER} from source" >&2
             else
               cat "$LOG_FILE" >&2
@@ -85,12 +85,13 @@ runs:
           fi
         fi
         if [ -z "$INSTALLED" ]; then
-          cargo build --release --locked --manifest-path "${ACT_MIXED}/Cargo.toml" --target-dir "$BUILD_TARGET_DIR" --bin paceghost
+          HOST_TRIPLE="$(rustc -vV | sed -n 's/^host: //p')"
+          cargo build --release --locked --manifest-path "${ACT_MIXED}/Cargo.toml" --target "$HOST_TRIPLE" --target-dir "$BUILD_TARGET_DIR" --bin paceghost
           if [ "${RUNNER_OS}" = "Windows" ]; then
-            cp "${BUILD_TARGET_DIR}/release/paceghost.exe" "${DEST_DIR}/paceghost.exe"
+            cp "${BUILD_TARGET_DIR}/${HOST_TRIPLE}/release/paceghost.exe" "${DEST_DIR}/paceghost.exe"
             INSTALLED="${DEST_DIR}/paceghost.exe"
           else
-            cp "${BUILD_TARGET_DIR}/release/paceghost" "${DEST_DIR}/paceghost"
+            cp "${BUILD_TARGET_DIR}/${HOST_TRIPLE}/release/paceghost" "${DEST_DIR}/paceghost"
             chmod 0755 "${DEST_DIR}/paceghost"
             INSTALLED="${DEST_DIR}/paceghost"
           fi
