@@ -1,6 +1,6 @@
 # Paceghost User Guide
 
-Paceghost reads recorded task runs, timed checkpoint splits, and multi-competitor field days from local JSON files and prints twenty-seven deterministic pacing and statistical reports over them.
+Paceghost is a command line tool that reads recorded task runs and field days from local files and prints reports over them.
 
 ## Installation
 

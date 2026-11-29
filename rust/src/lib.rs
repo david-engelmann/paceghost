@@ -1,7 +1,5 @@
-//! Paceghost scores recorded agent runs against timed budget windows using
-//! exact rational projection math and renders twenty seven deterministic
-//! readings across single runs, seasons, field days, ladders, rematches,
-//! and multi day meets.
+//! Paceghost is a command line tool that reads recorded task runs and field
+//! days from local files and prints reports over them.
 //!
 //! Every input loader in this crate is a pure offline function that
 //! returns structured defect lists rather than panicking on malformed

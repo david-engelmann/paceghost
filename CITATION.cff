@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use Paceghost in research or engineering benchmarks, please cite this software."
 type: software
 title: "Paceghost"
-abstract: "Paceghost is a Rust library and command line tool that scores recorded agent runs against timed budget windows using exact rational projection math."
+abstract: "Paceghost is a command line tool that reads recorded task runs and field days from local files and prints reports over them."
 authors:
   - family-names: "Engelmann"
     given-names: "David"
