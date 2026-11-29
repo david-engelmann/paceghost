@@ -275,6 +275,8 @@ finish, actual usage 18400 against a last projection of 779294.117647, inside th
     target-path: examples/operator-run.json
 ```
 
+The `target-path` names a JSON file in your own checked-out repository, so point it at a run file your workflow workspace already holds.
+
 Leave `command` empty if you want to install `paceghost` once and invoke multiple commands in subsequent workflow steps.
 
 ## Offline Manual Page (`man/paceghost.1`)
