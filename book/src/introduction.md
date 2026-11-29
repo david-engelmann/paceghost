@@ -8,7 +8,7 @@
 
 # Paceghost Documentation
 
-Offline agent window-pacing projections, stolen-record progressions, and exact rational meet statistics.
+Paceghost is a command line tool that reads recorded task runs and field days from local files and prints reports over them.
 
 <p align="center">
   <img alt="paceghost terminal demo" src="media/money-shot.gif" width="840">

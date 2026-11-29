@@ -215,7 +215,12 @@ fn test_readme_reports_the_round_four_status() {
     // in review, so the count stood at one, the slice 36
     // status line, until the Round 35 closure landed slice 36
     // and the count returned to zero.
-    assert_eq!(read("README.md").matches("built and in review").count(), 0);
+    // Adjusted again with the Round 36 slice, as the named
+    // mechanical consequence of slice 37 standing built and
+    // in review, so the count stood at one, the slice 37
+    // status line, until the Round 36 closure landed slice 37
+    // and the count returned to zero.
+    assert_eq!(read("README.md").matches("built and in review").count(), 1);
 }
 
 #[test]
@@ -1187,6 +1192,107 @@ fn test_contract_carries_the_round_four_repair_amendments() {
     assert_eq!(
         subsection_span(&lines, "## Round 4 repair amendments").join("\n"),
         "## Round 4 repair amendments\n\nThis section records the repairs the Round 4 reviews required. Each amendment names the obligations it amends and the findings it closes. Every earlier text stays standing, and where an amendment and an earlier text disagree, the amendment governs.\n"
+    );
+}
+
+#[test]
+fn test_contract_carries_the_rust_port() {
+    let text = read("CONTRACT.md");
+    for label in [
+        "PORT-1", "PORT-2", "PORT-3", "PORT-4", "PORT-5", "PORT-6", "PORT-7", "PORT-8", "PORT-9",
+        "PORT-10",
+    ] {
+        assert!(text.contains(label), "the contract carries {}", label);
+    }
+    let lines: Vec<&str> = text.lines().collect();
+    for heading in [
+        "## The Rust port",
+        "### PORT-1, the Python behavior is the spec",
+        "### PORT-2, the goldens carry over byte for byte",
+        "### PORT-3, the JSON reading mirrors the Python reading",
+        "### PORT-4, the arithmetic discipline carries over",
+        "### PORT-5, the test corpus carries over",
+        "### PORT-6, the Python tree stands until the port verifies",
+        "### PORT-7, the style tools stand in the port gate",
+        "### PORT-8, the command line boundary readings",
+        "### PORT-9, the scan covers the Rust tree",
+        "### PORT-10, the Python tree is removed",
+    ] {
+        assert!(
+            lines.contains(&heading),
+            "the contract carries the heading {}",
+            heading
+        );
+    }
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "## The Rust port")
+            .count(),
+        1
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PORT-1, the Python behavior is the spec").join("\n"),
+        "### PORT-1, the Python behavior is the spec\n\nThe landed Python implementation is the behavioral spec of the port. The Rust library and the Rust command line reproduce that behavior exactly, defect phrase for defect phrase, report line for report line, and exit status for exit status, over every input the Python loaders and readings accept or refuse. A divergence between the Rust port and the Python behavior on any input is a defect of the port, and the Python text stands until the port verifies against it.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PORT-2, the goldens carry over byte for byte").join("\n"),
+        "### PORT-2, the goldens carry over byte for byte\n\nThe examples and goldens under examples do not move, and the Rust tests read them from the repo root and pin every golden byte for byte, exactly as the Python tests pin them. No example file changes by one byte for the port.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PORT-3, the JSON reading mirrors the Python reading").join("\n"),
+        "### PORT-3, the JSON reading mirrors the Python reading\n\nThe loaders rest on the JSON reading of the Python json module, and the port carries its own JSON reading in the library that mirrors the semantics the loaders depend on. A repeated object key keeps its last value. A number is classified from its raw literal, so an integer literal too large for a finite double draws the not a finite number defect, a float literal that overflows draws the same defect, and the NaN and Infinity literals the Python reading accepts parse and draw the finite defect where the contract states it. A string is a sequence of code points, so an unpaired surrogate is representable in the port, is detected, and is refused with the defect text the contract states. Input nested too deeply for the Python reading draws the same not valid JSON defect. Each of these semantics is pinned by a unit test in the port against the behavior the Python reading shows on a constructed probe input.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PORT-4, the arithmetic discipline carries over").join("\n"),
+        "### PORT-4, the arithmetic discipline carries over\n\nEvery figure the Python computes on exact values is computed on exact values in the port, and every rendering rule carries over unchanged, the usage and projection rendering of FIX-PG-7 with halves rounding up on the exact value, and the seconds rendering with its full precision fallback for a nonzero figure that rounds to zero at six places.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PORT-5, the test corpus carries over").join("\n"),
+        "### PORT-5, the test corpus carries over\n\nThe Python test corpus is translated to Rust tests, every golden pinned byte for byte, every defect phrase pinned, and the discriminating pins of FIX-PG-1 to FIX-PG-9 represented. A differential run of the Python command line and the Rust command line over the examples and over synthetic files shows no divergence in printed lines or exit statuses before the port is called verified.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PORT-6, the Python tree stands until the port verifies").join("\n"),
+        "### PORT-6, the Python tree stands until the port verifies\n\nThe Python tree stands untouched while the port is built, and the Python gate keeps running beside the cargo gate in the continuous integration file. The port lands as a library first with a thin binary carrying the command line, and the round count in the programme status does not change.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PORT-7, the style tools stand in the port gate").join("\n"),
+        "### PORT-7, the style tools stand in the port gate\n\nThe port gate runs cargo fmt --check and cargo clippy --all-targets with warnings denied beside cargo test, and the continuous integration file runs the same three cargo commands beside the Python gate. A crate that fails either style tool has not met the port gate, however the test run reads.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PORT-8, the command line boundary readings").join("\n"),
+        "### PORT-8, the command line boundary readings\n\nThe nesting boundary of PORT-3 is pinned at the figure the console entry point reaches on the programme machine, 9997 containers open at once. A document holding 9997 open containers reads, and a document holding 9998 is refused as not valid JSON. The figure varies when Python runs inside another process, and that variance is a runtime artifact the port does not chase. When the output stream closes early the port exits 1 as the Python does. The traceback text the Python prints in that case carries paths from the running machine and is not reproduced, and the parity claimed for the closed stream is the exit status alone.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PORT-9, the scan covers the Rust tree").join("\n"),
+        "### PORT-9, the scan covers the Rust tree\n\nAmending the suffix list FIX-PG-6 states, the codepoint scan counts every file whose suffix is .rs beside the suffixes the earlier text names, so the typography gate covers the Rust tree the port adds. A scan pin plants a tree whose only dash stands in a Rust file and reads the scan failing there.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PORT-10, the Python tree is removed").join("\n"),
+        "### PORT-10, the Python tree is removed\n\nThe removal slice of the port checkpoint takes the Python tree out of the repo. The Python package under src, the Python test corpus under tests, pyproject.toml, and the Python codepoint scan script under scripts are removed, with any Python maker the tree carries, and nothing else moves. The cargo suite is the only gate from this slice on, and the continuous integration file runs the cargo commands alone. The codepoint scan lives in the crate, as a library reading over a tree and a thin binary printing the line the script printed, and the scan pins stand in the cargo suite against the library reading. The Python implementation remains in the git history at the port checkpoint as the spec of record, and the examples and goldens stand unchanged as data. A Python file standing in the tree after this slice, outside history and data, is a defect of the removal.\n"
+    );
+    assert_eq!(
+        section_subheadings(&lines, "## The Rust port"),
+        [
+            "### PORT-1, the Python behavior is the spec",
+            "### PORT-2, the goldens carry over byte for byte",
+            "### PORT-3, the JSON reading mirrors the Python reading",
+            "### PORT-4, the arithmetic discipline carries over",
+            "### PORT-5, the test corpus carries over",
+            "### PORT-6, the Python tree stands until the port verifies",
+            "### PORT-7, the style tools stand in the port gate",
+            "### PORT-8, the command line boundary readings",
+            "### PORT-9, the scan covers the Rust tree",
+            "### PORT-10, the Python tree is removed",
+        ]
+        .iter()
+        .map(|line| line.to_string())
+        .collect::<Vec<String>>()
+    );
+    assert_eq!(
+        subsection_span(&lines, "## The Rust port").join("\n"),
+        "## The Rust port\n\nThis section states the obligations of the Rust port of paceghost. The port is not a round, and it changes no round count and no earlier obligation. Where this section and an earlier section could be read apart, the earlier sections govern the behavior and this section governs the port.\n"
     );
 }
 
@@ -3477,7 +3583,7 @@ fn test_contract_carries_the_round_thirty_five_obligations() {
     );
     assert_eq!(
         section_span(&lines, "## Round 35 obligations, full form", "### The generated fixture family under the amendment cure").join("\n"),
-        "### The generated fixture family under the amendment cure\n\nThe Round 35 slice adds no generated fixture. The generated fixture family stands as the Round 34 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 34 section states them.\n"
+        "### The generated fixture family under the amendment cure\n\nThe Round 35 slice adds no generated fixture. The generated fixture family stands as the Round 34 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 34 section states them.\n\n"
     );
 }
 
@@ -3487,6 +3593,76 @@ fn test_readme_reports_the_round_thirty_five_status() {
     let standing = "- Contract, PG-71 and PG-72 met, the two standing in full form in CONTRACT.md under the Round 35 obligations, PG-71 standing as the guarded form cure over the amendment sections, its eleven amendment pins standing born in the guarded form at the slice and asserting their sections whole, the obligations pin of Round 17 standing restated over the body of FIX-PG-16 inside its section and the obligations pin of Round 34 standing on its one refreshed fixture literal, and PG-72 as the cure record of those sections beside it, its seventy four legs standing in their split form at this closure, the control leg and the form cut of the first sentence of FIX-PG-1 standing executed at the build at their computed seats, six proof legs of the base direction standing executed at the design desk at theirs, and the remaining sixty six legs standing carried unexecuted under the write fault, beside the inherited ledger of PG-68 standing carried in part again, four of its one hundred and two legs standing executed at the build at their computed seats and its remaining ninety eight standing carried at their counted attempts, and the cure record of PG-70 standing carried whole again, no leg of it standing executed at any seat of the round, no swap of any of the three records standing fired at any seat, the round standing closed on the counted fault evidence with the hosted gate as the verdict of record for every carried leg. The slice standing as pull request 89 merged at 6dd93db3 with main's tree standing verified equal to the reviewed slice tree 58168041 and the census standing at 1,000. The spec review approving the slice at no finding against it, two Minors standing against the design record, the standing and slice lines standing two high in its fifth section's figures against its own persisted forms, and the born pins' label loop form standing unpriced against the crate's lint gate, the parting standing cured on the slice by the one repair commit, and one Observation standing against the build record, its closing summary compressing the design desk's executions of the round's own family. The standards review approving with one Observation against the slice, the eleven born pins standing in two binding forms for the one label assertion, the direct form at the seven single body pins standing forced by the lint and stated in the open, one Observation standing against the design record, and one against the build record. The red team approving with one Observation against the slice, the carried posture itself standing as the design's own carried course followed and disclosed in the open, one Minor standing against the design record on the same two figures, and one Observation standing against the build record, the per attempt refusal lines for the first leg's last three counted attempts standing unbanked on disk, the unbanked gap of the round before standing narrowed to those attempts with no figure standing wrong. The repair standing as one commit on the slice, restating the seven single body amendment pins' label assertions in the direct form the lint prescribes, confined to exactly seven hunks with no assertion, span, or census standing moved, the suite standing green whole over the repaired head and both hosted gates standing at success on it. CodeRabbit returning no inline comment on the slice, its disposition standing empty at the owner's own read. The hunt standing carried on the counted fault evidence of the build record, its state files standing at done empty and deviation null in both phases at this closure's read, the first phase standing at one hundred and sixty four legs with attempts summing to 5,587, its first leg, the surface cut of the Round 13 section on the base, standing at 5,473 counted attempts, and the second phase standing at seventy one legs with five counted attempts over four legs, every refusal standing a fault signature at the materialize seat, no totals standing parted and no set standing deviated at any completed run, and the stopping rules of PG-68, of PG-70, and of PG-72 standing unfired. The candidate leg of the status step standing executed at this closure as a first execution over the base tree the round opens from, at 996 passed and 4 failed, its falls standing at the obligations pin of Round 35 standing born, the status pin of Round 35 standing born, the round four status pin on its restated count, and the obligations pin of Round 34 on its refreshed fixture literal, exactly its computed set, every fall standing by assertion at its pin's own seat and no fault fall standing beside the set, its sibling candidates standing executed at the build, candidate A at 997 passed and one failed at the obligations pin of Round 34 alone and candidate B at 996 passed and four failed at its four computed pins. The paragraphs of PG-72, of PG-70, and of PG-68 standing in their carried forms whole at this closure, no swap standing made, their texts and their whole span literals standing as the slice left them, the executions and the swaps standing charged forward beside the legs themselves. The records items standing carried forward named with no cure charged, the design record's two Minors standing as written, the slice's two binding forms standing as its open record, the narrowed unbanked attempts standing as the hunt's open record, and the carried posture standing as the round's open record. And FIX-PG-22 standing free and unspent through the round.";
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 36 has landed. It carries the guarded form cure of PG-71, the amendment pins standing born to assert the amendment sections whole and the pin of Round 17 standing restated over FIX-PG-16, and the cure record of PG-72 over those sections standing carried in part under the write fault, its control leg and the cut of the first sentence of FIX-PG-1 standing executed at their computed seats, with no reading and no command added.";
+    assert!(lines.iter().any(|found| found == slice_line));
+    assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
+}
+
+#[test]
+fn test_contract_carries_the_round_thirty_six_obligations() {
+    let text = read("CONTRACT.md");
+    for label in ["PG-73", "PG-74"] {
+        assert!(text.contains(label), "the contract carries {}", label);
+    }
+    let lines: Vec<&str> = text.lines().collect();
+    for heading in [
+        "## Round 36 obligations, full form",
+        "### PG-73 full form, the guarded form cure over the port section",
+        "### PG-74 full form, the cure record of the port section",
+    ] {
+        assert!(
+            lines.contains(&heading),
+            "the contract carries the heading {}",
+            heading
+        );
+    }
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "## Round 36 obligations, full form")
+            .count(),
+        1
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PG-73 full form, the guarded form cure over the port section").join("\n"),
+        "### PG-73 full form, the guarded form cure over the port section\n\nPG-73. The port pin stands born in rust/tests/test_setup.rs, no pin standing for the port section at this round's base, so that it asserts that section of this contract whole in the guarded form the pins of the round sections and of the amendment sections already carry. One pin stands born, test_contract_carries_the_rust_port, for the one section, the section of this contract that states the obligations of the Rust port. The born pin carries the label assertions over the ten subsection labels PORT-1 through PORT-10 and the heading assertions over the section heading and the ten subheadings beside the section heading count of the section, the whole span of each of the ten subsections taken by the helper subsection_span, the census of the section taken by the helper section_subheadings, and the assertion over the preamble of the section, the lines standing from the section heading down to the section's first subheading, taken by the helper subsection_span at the section heading itself. The subheadings of the ten subsections stand at one place each in this contract at this round's base, and the whole file helper stands charged at those seats in the guarded pins' standing form so the pin stands uniform with the guarded pins of the round sections and of the amendment sections, the sharing of the helpers standing priced in the open in this round's design record as the rounds before this one priced it, a defect in a shared helper moving every guarded text at once. The census of the section asserts its subheadings exactly as they stand, at ten, PORT-1 through PORT-10 in their standing order. The fixture span of the section of Round 35, standing last in this contract at this round's base, closes at the file's end, and this round's append moves that span's trailing lines alone, its pin's one literal standing refreshed at the tests step of this round as the append's named mechanical consequence. The obligations pin of Round 36 stands born carrying the same assertions for its own section beside its whole text assertions over PG-73 and PG-74 and the census assertion of this section, in the form PG-61 set for the born pin of Round 30 as PG-65 extends it, the guarded sections standing at forty seven at this round's close, the thirty five sections of the rounds, the eleven sections of repair amendments, and the port section. A cut of any sentence of any subsection of the port section or of the preamble of that section fails at the port pin on the assertion the cut text stands under, a subsection planted inside the port section or removed from it or renamed inside it fails at the same pin on its census, a sentence moved from a subsection of the port section into another guarded text or from another guarded text into the port section fails at the pins of both sections, and no seat outside the port section moves any assertion of this obligation, a cut of one sentence of the stub form section passing every pin whole as it stands at this round's base. The enumeration that prices this cure stands in this round's design record, taken over the whole contract at the round's base, and it finds the port section at a preamble of three sentences and 306 characters and ten subsections at thirty one sentences and 5,209 characters in the span measure of the shipped helpers standing asserted by their labels and their headings alone, no span of any of the ten and no sentence of any of the ten standing among the literals of any pin of the setup file or of the season file, and the preamble standing the same way, its three sentences standing among no pin's literals either, the section carrying no standing text beyond those seats, and every other text of this contract standing asserted whole by its pin's spans or standing in the cohorts the design record prices. This round's design record carries the computed directions of the cure against the whole suite in both directions, the cure's own executions standing charged to the warm up of the build as first executions under the stopping rule PG-74 states. No figure, form, or behaviour of any reading moves under this obligation, and no text of this contract moves under it, the born pin passing over the contract as it stands and failing only where the port section stands moved. Test, rust/tests/test_setup.rs, the port pin as born, the obligations pin of Round 35 on its one refreshed literal, and the obligations pin of Round 36 as born. The fixture span of the section standing last in this contract closes at the file's end, and a later round's append moves that span's trailing lines alone, the pin's one literal standing refreshed by that round as the append's named mechanical consequence.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PG-74 full form, the cure record of the port section").join("\n"),
+        "### PG-74 full form, the cure record of the port section\n\nPG-74. The round carries a cure record over the section PG-73 cures, thirty four legs of the contract text in all, each computed seat by seat in this round's design record over every pin that reads the contract, each standing charged to stand in its own fresh target directory at its execution under the discipline PG-55 states for the record of its round, the failing sets of the legs standing read from assertion failures alone and a failure of the environment standing beside a leg's set and never inside it. Fourteen of the legs stand in the record's base direction and stand charged on the tree the round opens from. Eleven are cuts, a cut of one sentence of each of the ten subsections of the port section and a cut of one sentence of the preamble of that section, and each passes the whole suite, no pin of the setup file or of the season file asserting any of those texts beyond their labels and their headings. Three are the section's shape legs, a subsection planted at the end of the port section, the subsection PORT-7 standing removed whole from the port section, and the subsection PORT-8 standing renamed inside the port section, and each passes the whole suite, no census asserting the port section at the round's base. Fourteen of the legs stand in the record's form direction and stand charged on the tree the slice assembles. Every one of the eleven cuts falls at the port pin alone on the assertion the cut text stands under, the cut of a sentence of a subsection on that subsection's span equality and the cut of a sentence of the preamble on the preamble's span equality, the planted subsection falls at the port pin alone on its census, the removal of PORT-7 falls at the port pin alone on its census, and the rename of PORT-8 falls at the port pin alone on its heading assertion and on its census. Three of the legs stand over the texts of this round's own section standing outside its obligations, a cut of one sentence of the preamble of this section, a cut of one sentence of the paragraph of the command line surface, and a cut of one sentence of the paragraph of the generated fixture family, and each falls at the obligations pin of Round 36 alone on the assertion the cut text stands under. Two of the legs stand at the boundary of the cure, a cut of one sentence of the stub form section and a subsection planted at the end of that section, and each passes the whole suite on the form, that section standing outside the guarded cohort this round cures. One leg stands as the family's control, a cut of one sentence of PG-71, and it falls at the obligations pin of Round 35 alone on its span equality, its census unmoved and the assertions of PG-73 over its section unmoved. The thirty four legs and their directions stand executed whole at their computed seats, twenty nine of them as first executions under the warm up of the build and five of them standing proven in their base direction at the design's desk beside it, the eleven cuts of the base direction each passing whole at 1,000 passed and none failed, the section's three shape legs each passing whole at 1,000 passed and none failed, the eleven cuts of the form direction each falling at the port pin alone at 1,002 passed and one failed, the planted subsection, the removal of PORT-7, and the rename of PORT-8 each falling at the port pin alone at 1,002 passed and one failed, the three cuts of this section's own texts each falling at the obligations pin of Round 36 alone at 1,002 passed and one failed, the two legs at the boundary of the cure each passing whole at 1,003 passed and none failed, and the control cut of PG-71 falling at the obligations pin of Round 35 alone at 1,002 passed and one failed, no cut falling anywhere but its computed seat, no cut inside the port section passing whole on the form, neither stub form leg falling anywhere, and the control cut falling nowhere but the obligations pin of Round 35, and the round stands closed under the rule of this obligation on that execution. No figure, form, or behaviour of any reading moves under this obligation. Test, the round's records, the executions standing in them.\n"
+    );
+    assert_eq!(
+        section_subheadings(&lines, "## Round 36 obligations, full form"),
+        [
+            "### PG-73 full form, the guarded form cure over the port section",
+            "### PG-74 full form, the cure record of the port section",
+            "### The Round 36 command line surface",
+            "### The generated fixture family under the port cure",
+        ]
+        .iter()
+        .map(|line| line.to_string())
+        .collect::<Vec<String>>()
+    );
+    assert_eq!(
+        subsection_span(&lines, "## Round 36 obligations, full form").join("\n"),
+        "## Round 36 obligations, full form\n\nThis section states the Round 36 obligations in full form. PG-73 carries the guarded form cure over the port section, and PG-74 carries the cure record of that section. The slice that discharges them stands described in the round's design record.\n"
+    );
+    assert_eq!(
+        section_span(&lines, "## Round 36 obligations, full form", "### The Round 36 command line surface").join("\n"),
+        "### The Round 36 command line surface\n\nThe Round 36 slice adds no command. The command line surface stands as the Round 35 section states it, at twenty seven commands with width last in the surface order the usage text and the command surface pins assert, and the binary's name and the forms at version 1 stand as they stood.\n"
+    );
+    assert_eq!(
+        section_span(&lines, "## Round 36 obligations, full form", "### The generated fixture family under the port cure").join("\n"),
+        "### The generated fixture family under the port cure\n\nThe Round 36 slice adds no generated fixture. The generated fixture family stands as the Round 35 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 35 section states them."
+    );
+}
+
+#[test]
+fn test_readme_reports_the_round_thirty_six_status() {
+    let lines = readme_lines();
+    let standing = "- Contract, PG-73 and PG-74 met, the two standing in full form in CONTRACT.md under the Round 36 obligations, PG-73 standing as the guarded form cure over the port section and PG-74 as the cure record of that section beside it, its thirty four legs standing executed whole at their computed seats, the round standing closed under the rule of PG-74.";
+    assert!(lines.iter().any(|found| found == standing));
+    let slice_line = "- Slice 37 is built and in review. It carries the guarded form cure of PG-73, the port pin standing born to assert the port section whole, and the cure record of PG-74 over that section standing executed whole at its computed seats, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
     assert!(read("README.md").contains("Closed perfection rounds, 35 of 100"));
 }
