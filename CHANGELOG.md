@@ -22,6 +22,6 @@ The v0.1.0 tag published on 2026-11-07 is a seed tag without release binaries, a
 
 - Exact arbitrary precision rational pacing projections computing full window token burn rates from recorded run checkpoints without floating point drift.
 - Single run display, standing ghost selector, two run split race, per model season summary, live pace board, field day, window ladder, and two day rematch commands.
-- Nineteen multi day meet readings covering chronological record progressions, competitor tables, reigns, days, forks, marks, standings, traces, margins, spread, middle, tails, mean, median, quartiles, range, midhinge, midrange, and width.
+- Four multi day meet readings covering chronological record progressions, competitor tables, reigns, and days.
 - Whole input validation reporting every reachable JSON schema defect before any report line prints.
 - Deterministic report rendering with terminal width aware help formatting and full line break fencing.
