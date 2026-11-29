@@ -1191,6 +1191,107 @@ fn test_contract_carries_the_round_four_repair_amendments() {
 }
 
 #[test]
+fn test_contract_carries_the_rust_port() {
+    let text = read("CONTRACT.md");
+    for label in [
+        "PORT-1", "PORT-2", "PORT-3", "PORT-4", "PORT-5", "PORT-6", "PORT-7", "PORT-8", "PORT-9",
+        "PORT-10",
+    ] {
+        assert!(text.contains(label), "the contract carries {}", label);
+    }
+    let lines: Vec<&str> = text.lines().collect();
+    for heading in [
+        "## The Rust port",
+        "### PORT-1, the Python behavior is the spec",
+        "### PORT-2, the goldens carry over byte for byte",
+        "### PORT-3, the JSON reading mirrors the Python reading",
+        "### PORT-4, the arithmetic discipline carries over",
+        "### PORT-5, the test corpus carries over",
+        "### PORT-6, the Python tree stands until the port verifies",
+        "### PORT-7, the style tools stand in the port gate",
+        "### PORT-8, the command line boundary readings",
+        "### PORT-9, the scan covers the Rust tree",
+        "### PORT-10, the Python tree is removed",
+    ] {
+        assert!(
+            lines.contains(&heading),
+            "the contract carries the heading {}",
+            heading
+        );
+    }
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "## The Rust port")
+            .count(),
+        1
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PORT-1, the Python behavior is the spec").join("\n"),
+        "### PORT-1, the Python behavior is the spec\n\nThe landed Python implementation is the behavioral spec of the port. The Rust library and the Rust command line reproduce that behavior exactly, defect phrase for defect phrase, report line for report line, and exit status for exit status, over every input the Python loaders and readings accept or refuse. A divergence between the Rust port and the Python behavior on any input is a defect of the port, and the Python text stands until the port verifies against it.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PORT-2, the goldens carry over byte for byte").join("\n"),
+        "### PORT-2, the goldens carry over byte for byte\n\nThe examples and goldens under examples do not move, and the Rust tests read them from the repo root and pin every golden byte for byte, exactly as the Python tests pin them. No example file changes by one byte for the port.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PORT-3, the JSON reading mirrors the Python reading").join("\n"),
+        "### PORT-3, the JSON reading mirrors the Python reading\n\nThe loaders rest on the JSON reading of the Python json module, and the port carries its own JSON reading in the library that mirrors the semantics the loaders depend on. A repeated object key keeps its last value. A number is classified from its raw literal, so an integer literal too large for a finite double draws the not a finite number defect, a float literal that overflows draws the same defect, and the NaN and Infinity literals the Python reading accepts parse and draw the finite defect where the contract states it. A string is a sequence of code points, so an unpaired surrogate is representable in the port, is detected, and is refused with the defect text the contract states. Input nested too deeply for the Python reading draws the same not valid JSON defect. Each of these semantics is pinned by a unit test in the port against the behavior the Python reading shows on a constructed probe input.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PORT-4, the arithmetic discipline carries over").join("\n"),
+        "### PORT-4, the arithmetic discipline carries over\n\nEvery figure the Python computes on exact values is computed on exact values in the port, and every rendering rule carries over unchanged, the usage and projection rendering of FIX-PG-7 with halves rounding up on the exact value, and the seconds rendering with its full precision fallback for a nonzero figure that rounds to zero at six places.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PORT-5, the test corpus carries over").join("\n"),
+        "### PORT-5, the test corpus carries over\n\nThe Python test corpus is translated to Rust tests, every golden pinned byte for byte, every defect phrase pinned, and the discriminating pins of FIX-PG-1 to FIX-PG-9 represented. A differential run of the Python command line and the Rust command line over the examples and over synthetic files shows no divergence in printed lines or exit statuses before the port is called verified.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PORT-6, the Python tree stands until the port verifies").join("\n"),
+        "### PORT-6, the Python tree stands until the port verifies\n\nThe Python tree stands untouched while the port is built, and the Python gate keeps running beside the cargo gate in the continuous integration file. The port lands as a library first with a thin binary carrying the command line, and the round count in the programme status does not change.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PORT-7, the style tools stand in the port gate").join("\n"),
+        "### PORT-7, the style tools stand in the port gate\n\nThe port gate runs cargo fmt --check and cargo clippy --all-targets with warnings denied beside cargo test, and the continuous integration file runs the same three cargo commands beside the Python gate. A crate that fails either style tool has not met the port gate, however the test run reads.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PORT-8, the command line boundary readings").join("\n"),
+        "### PORT-8, the command line boundary readings\n\nThe nesting boundary of PORT-3 is pinned at the figure the console entry point reaches on the programme machine, 9997 containers open at once. A document holding 9997 open containers reads, and a document holding 9998 is refused as not valid JSON. The figure varies when Python runs inside another process, and that variance is a runtime artifact the port does not chase. When the output stream closes early the port exits 1 as the Python does. The traceback text the Python prints in that case carries paths from the running machine and is not reproduced, and the parity claimed for the closed stream is the exit status alone.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PORT-9, the scan covers the Rust tree").join("\n"),
+        "### PORT-9, the scan covers the Rust tree\n\nAmending the suffix list FIX-PG-6 states, the codepoint scan counts every file whose suffix is .rs beside the suffixes the earlier text names, so the typography gate covers the Rust tree the port adds. A scan pin plants a tree whose only dash stands in a Rust file and reads the scan failing there.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PORT-10, the Python tree is removed").join("\n"),
+        "### PORT-10, the Python tree is removed\n\nThe removal slice of the port checkpoint takes the Python tree out of the repo. The Python package under src, the Python test corpus under tests, pyproject.toml, and the Python codepoint scan script under scripts are removed, with any Python maker the tree carries, and nothing else moves. The cargo suite is the only gate from this slice on, and the continuous integration file runs the cargo commands alone. The codepoint scan lives in the crate, as a library reading over a tree and a thin binary printing the line the script printed, and the scan pins stand in the cargo suite against the library reading. The Python implementation remains in the git history at the port checkpoint as the spec of record, and the examples and goldens stand unchanged as data. A Python file standing in the tree after this slice, outside history and data, is a defect of the removal.\n"
+    );
+    assert_eq!(
+        section_subheadings(&lines, "## The Rust port"),
+        [
+            "### PORT-1, the Python behavior is the spec",
+            "### PORT-2, the goldens carry over byte for byte",
+            "### PORT-3, the JSON reading mirrors the Python reading",
+            "### PORT-4, the arithmetic discipline carries over",
+            "### PORT-5, the test corpus carries over",
+            "### PORT-6, the Python tree stands until the port verifies",
+            "### PORT-7, the style tools stand in the port gate",
+            "### PORT-8, the command line boundary readings",
+            "### PORT-9, the scan covers the Rust tree",
+            "### PORT-10, the Python tree is removed",
+        ]
+        .iter()
+        .map(|line| line.to_string())
+        .collect::<Vec<String>>()
+    );
+    assert_eq!(
+        subsection_span(&lines, "## The Rust port").join("\n"),
+        "## The Rust port\n\nThis section states the obligations of the Rust port of paceghost. The port is not a round, and it changes no round count and no earlier obligation. Where this section and an earlier section could be read apart, the earlier sections govern the behavior and this section governs the port.\n"
+    );
+}
+
+#[test]
 fn test_contract_carries_the_round_five_repair_amendments() {
     let text = read("CONTRACT.md");
     let label = "FIX-PG-10";
@@ -3477,7 +3578,7 @@ fn test_contract_carries_the_round_thirty_five_obligations() {
     );
     assert_eq!(
         section_span(&lines, "## Round 35 obligations, full form", "### The generated fixture family under the amendment cure").join("\n"),
-        "### The generated fixture family under the amendment cure\n\nThe Round 35 slice adds no generated fixture. The generated fixture family stands as the Round 34 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 34 section states them.\n"
+        "### The generated fixture family under the amendment cure\n\nThe Round 35 slice adds no generated fixture. The generated fixture family stands as the Round 34 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 34 section states them.\n\n"
     );
 }
 
