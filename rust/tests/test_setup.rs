@@ -314,6 +314,27 @@ fn test_readme_reports_the_round_thirteen_status() {
 }
 
 #[test]
+fn test_contract_carries_the_first_slice_stub_form() {
+    let text = read("CONTRACT.md");
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "## First slice obligations, stub form")
+            .count(),
+        1
+    );
+    assert_eq!(
+        subsection_span(&lines, "## First slice obligations, stub form").join("\n"),
+        "## First slice obligations, stub form\n\nThe full Contract for the first slice is the first build act of this repo. These stubs state the obligations the first slice will be held to, in the form they will be extended.\n\n- PG-1. A recorded run is a JSON object holding a task label, a window length in seconds, and an ordered list of splits, each split holding a phase name and the elapsed seconds at which that phase completed. A loader reads a recorded run from disk and names every malformed field instead of raising. Test, tests/test_setup.py in setup form and the loader tests in the first slice.\n- PG-2. The ghost for a task is the recorded run of that task with the lowest total elapsed time, and ties break toward the earliest recorded run. Test, the first slice tests.\n- PG-3. A race compares a live run against the ghost split by split and reports, at every split, whether the live run is ahead or behind and by how many seconds. Test, the first slice tests.\n- PG-4. When any recorded run beats the standing ghost for its task, that run becomes the ghost, whoever ran it, and the change of ghost is reported with both totals. Test, the first slice tests.\n"
+    );
+    assert_eq!(
+        section_subheadings(&lines, "## First slice obligations, stub form"),
+        Vec::<String>::new()
+    );
+}
+
+#[test]
 fn test_contract_carries_the_round_one_obligations() {
     let text = read("CONTRACT.md");
     for label in ["PG-1", "PG-2", "PG-3", "PG-4"] {
@@ -3653,7 +3674,7 @@ fn test_contract_carries_the_round_thirty_six_obligations() {
     );
     assert_eq!(
         section_span(&lines, "## Round 36 obligations, full form", "### The generated fixture family under the port cure").join("\n"),
-        "### The generated fixture family under the port cure\n\nThe Round 36 slice adds no generated fixture. The generated fixture family stands as the Round 35 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 35 section states them."
+        "### The generated fixture family under the port cure\n\nThe Round 36 slice adds no generated fixture. The generated fixture family stands as the Round 35 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 35 section states them.\n"
     );
 }
 
