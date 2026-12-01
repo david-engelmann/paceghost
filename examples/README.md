@@ -20,9 +20,38 @@ Every file here is a synthetic recording written for this repo. Each `-golden.tx
 
 | Golden | Command that prints it |
 |---|---|
+| `constructed-meet-margins-golden.txt` | `paceghost margins examples/constructed-meet.json` |
+| `constructed-meet-marks-golden.txt` | `paceghost marks examples/constructed-meet.json` |
+| `constructed-meet-mean-golden.txt` | `paceghost mean examples/constructed-meet.json` |
+| `constructed-meet-median-golden.txt` | `paceghost median examples/constructed-meet.json` |
+| `constructed-meet-middle-golden.txt` | `paceghost middle examples/constructed-meet.json` |
+| `constructed-meet-midhinge-golden.txt` | `paceghost midhinge examples/constructed-meet.json` |
+| `constructed-meet-midrange-golden.txt` | `paceghost midrange examples/constructed-meet.json` |
+| `constructed-meet-quartiles-golden.txt` | `paceghost quartiles examples/constructed-meet.json` |
+| `constructed-meet-range-golden.txt` | `paceghost range examples/constructed-meet.json` |
+| `constructed-meet-spread-golden.txt` | `paceghost spread examples/constructed-meet.json` |
+| `constructed-meet-standings-golden.txt` | `paceghost standings examples/constructed-meet-standings.json` |
+| `constructed-meet-tails-golden.txt` | `paceghost tails examples/constructed-meet.json` |
+| `constructed-meet-traces-golden.txt` | `paceghost traces examples/constructed-meet-standings.json` |
+| `constructed-meet-width-golden.txt` | `paceghost width examples/constructed-meet.json` |
+| `meet-days-golden.txt` | `paceghost days examples/meet.json` |
+| `meet-forks-golden.txt` | `paceghost forks examples/meet.json` |
 | `meet-golden.txt` | `paceghost meet examples/meet.json` |
-| `meet-READING-golden.txt` | `paceghost READING examples/meet.json` |
-| `constructed-meet-READING-golden.txt` | `paceghost READING examples/constructed-meet.json` |
-| `constructed-meet-standings-golden.txt` and `constructed-meet-traces-golden.txt` | `paceghost standings` and `paceghost traces` over `examples/constructed-meet-standings.json` |
+| `meet-margins-golden.txt` | `paceghost margins examples/meet.json` |
+| `meet-marks-golden.txt` | `paceghost marks examples/meet.json` |
+| `meet-mean-golden.txt` | `paceghost mean examples/meet.json` |
+| `meet-median-golden.txt` | `paceghost median examples/meet.json` |
+| `meet-middle-golden.txt` | `paceghost middle examples/meet.json` |
+| `meet-midhinge-golden.txt` | `paceghost midhinge examples/meet.json` |
+| `meet-midrange-golden.txt` | `paceghost midrange examples/meet.json` |
+| `meet-quartiles-golden.txt` | `paceghost quartiles examples/meet.json` |
+| `meet-range-golden.txt` | `paceghost range examples/meet.json` |
+| `meet-reign-golden.txt` | `paceghost reign examples/meet.json` |
+| `meet-spread-golden.txt` | `paceghost spread examples/meet.json` |
+| `meet-standings-golden.txt` | `paceghost standings examples/meet.json` |
+| `meet-table-golden.txt` | `paceghost table examples/meet.json` |
+| `meet-tails-golden.txt` | `paceghost tails examples/meet.json` |
+| `meet-traces-golden.txt` | `paceghost traces examples/meet.json` |
+| `meet-width-golden.txt` | `paceghost width examples/meet.json` |
 
-READING is the meet report named in the file, for example `meet-width-golden.txt` is the output of `paceghost width examples/meet.json`. `meet.json` holds three field days. The constructed meets are small meets built to exercise particular readings.
+`meet.json` holds three field days. The constructed meets are small meets built to exercise particular readings.
