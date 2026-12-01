@@ -220,7 +220,12 @@ fn test_readme_reports_the_round_four_status() {
     // in review, so the count stood at one, the slice 37
     // status line, until the Round 36 closure landed slice 37
     // and the count returned to zero.
-    assert_eq!(read("README.md").matches("built and in review").count(), 0);
+    // Adjusted again with the Round 37 slice, as the named
+    // mechanical consequence of slice 38 standing built and
+    // in review, so the count stood at one, the slice 38
+    // status line, until the Round 37 closure landed slice 38
+    // and the count returned to zero.
+    assert_eq!(read("README.md").matches("built and in review").count(), 1);
 }
 
 #[test]
@@ -311,6 +316,27 @@ fn test_readme_reports_the_round_thirteen_status() {
     let slice_line = "- Slice 14 has landed. It carries the traces reading that reads a meet competitor by competitor at the close of each day over the one record progression of the meet report, naming every competitor's standing at the close of each day in one section of its own and the closes at which it held a standing, and the traces command, with the golden traces readings of the standing example meet and of a constructed meet under examples, and the summary guard order pins completed under FIX-PG-15, and the seeded generated fixture family extended to the traces reading.";
     assert!(lines.iter().any(|found| found == slice_line));
     assert!(read("README.md").contains("Closed perfection rounds, 36 of 100"));
+}
+
+#[test]
+fn test_contract_carries_the_first_slice_stub_form() {
+    let text = read("CONTRACT.md");
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "## First slice obligations, stub form")
+            .count(),
+        1
+    );
+    assert_eq!(
+        section_subheadings(&lines, "## First slice obligations, stub form"),
+        Vec::<String>::new()
+    );
+    assert_eq!(
+        subsection_span(&lines, "## First slice obligations, stub form").join("\n"),
+        "## First slice obligations, stub form\n\nThe full Contract for the first slice is the first build act of this repo. These stubs state the obligations the first slice will be held to, in the form they will be extended.\n\n- PG-1. A recorded run is a JSON object holding a task label, a window length in seconds, and an ordered list of splits, each split holding a phase name and the elapsed seconds at which that phase completed. A loader reads a recorded run from disk and names every malformed field instead of raising. Test, tests/test_setup.py in setup form and the loader tests in the first slice.\n- PG-2. The ghost for a task is the recorded run of that task with the lowest total elapsed time, and ties break toward the earliest recorded run. Test, the first slice tests.\n- PG-3. A race compares a live run against the ghost split by split and reports, at every split, whether the live run is ahead or behind and by how many seconds. Test, the first slice tests.\n- PG-4. When any recorded run beats the standing ghost for its task, that run becomes the ghost, whoever ran it, and the change of ghost is reported with both totals. Test, the first slice tests.\n"
+    );
 }
 
 #[test]
@@ -3653,7 +3679,7 @@ fn test_contract_carries_the_round_thirty_six_obligations() {
     );
     assert_eq!(
         section_span(&lines, "## Round 36 obligations, full form", "### The generated fixture family under the port cure").join("\n"),
-        "### The generated fixture family under the port cure\n\nThe Round 36 slice adds no generated fixture. The generated fixture family stands as the Round 35 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 35 section states them."
+        "### The generated fixture family under the port cure\n\nThe Round 36 slice adds no generated fixture. The generated fixture family stands as the Round 35 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 35 section states them.\n"
     );
 }
 
@@ -3663,6 +3689,76 @@ fn test_readme_reports_the_round_thirty_six_status() {
     let standing = "- Contract, PG-73 and PG-74 met, the two standing in full form in CONTRACT.md under the Round 36 obligations, PG-73 standing as the guarded form cure over the port section and PG-74 as the cure record of that section beside it, its thirty four legs standing executed whole at their computed seats, the assembled contract standing at 491,259 characters and parting from the design record's persisted assembly in the paragraph of PG-74 alone, the round standing closed under the rule of PG-74. The owner's dismissal of CodeRabbit finding 4732481805 on pull request 94 stands recorded here, the finding asking the obligations to state forty eight guarded sections, where PG-73's own text states the guarded sections standing at forty seven at this round's close, the thirty five sections of the rounds, the eleven sections of repair amendments, and the port section, the port pin's census assertion agreeing, the suite standing green whole at the slice head on that text, and the finding's forty eight resting on counting thirty six round sections where the contract's census stands at thirty five.";
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 37 has landed. It carries the guarded form cure of PG-73, the port pin standing born to assert the port section whole, and the cure record of PG-74 over that section standing executed whole at its computed seats, with no reading and no command added.";
+    assert!(lines.iter().any(|found| found == slice_line));
+    assert!(read("README.md").contains("Closed perfection rounds, 36 of 100"));
+}
+
+#[test]
+fn test_contract_carries_the_round_thirty_seven_obligations() {
+    let text = read("CONTRACT.md");
+    for label in ["PG-75", "PG-76"] {
+        assert!(text.contains(label), "the contract carries {}", label);
+    }
+    let lines: Vec<&str> = text.lines().collect();
+    for heading in [
+        "## Round 37 obligations, full form",
+        "### PG-75 full form, the guarded form cure over the stub form section",
+        "### PG-76 full form, the cure record of the stub form section",
+    ] {
+        assert!(
+            lines.contains(&heading),
+            "the contract carries the heading {}",
+            heading
+        );
+    }
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "## Round 37 obligations, full form")
+            .count(),
+        1
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PG-75 full form, the guarded form cure over the stub form section").join("\n"),
+        "### PG-75 full form, the guarded form cure over the stub form section\n\nPG-75. The stub pin stands born in rust/tests/test_setup.rs, no pin standing for the stub form section at this round's base, so that it asserts that section of this contract whole in the guarded form the pins of the round sections, of the amendment sections, and of the port section already carry. One pin stands born, test_contract_carries_the_first_slice_stub_form, for the one section, the section of this contract that states the first slice obligations in stub form. The born pin carries the heading assertion over the section heading beside the section heading count of the section at one, the whole span of the section taken by the helper subsection_span at the section heading itself and asserted equal to its standing text, and the census of the section taken by the helper section_subheadings and asserted at its standing form, the section carrying no subheadings at this round's base, so the census asserts the empty standing of the subheadings of the section and a subsection planted inside the section or at its end fails on that census. The four stub bullets of the section carry the labels of PG-1 through PG-4 in their stub form, and no label assertion stands priced over them apart from the span, their labels standing inside the span the pin asserts whole and the full form obligations of the same labels standing guarded by their own pin in the section that follows this one. The whole file helper stands charged at that seat in the guarded pins' standing form so the pin stands uniform with the guarded pins of the round sections, of the amendment sections, and of the port section, the sharing of the helpers standing priced in the open in this round's design record as the rounds before this one priced it, a defect in a shared helper moving every guarded text at once. The fixture span of the section of Round 36, standing last in this contract at this round's base, closes at the file's end, and this round's append moves that span's trailing lines alone, its pin's one literal standing refreshed at the tests step of this round as the append's named mechanical consequence. The obligations pin of Round 37 stands born carrying the same assertions for its own section beside its whole text assertions over PG-75 and PG-76 and the census assertion of this section, in the form PG-61 set for the born pin of Round 30 as PG-65 extends it, the guarded sections standing at forty eight at this round's close, the thirty five sections of the rounds, the eleven sections of repair amendments, the port section, and the stub form section. A cut of any sentence of the preamble of the stub form section or of any of its four stub bullets fails at the stub pin on its span equality, a subsection planted inside the stub form section or at its end fails at the same pin on its census, the section heading of the stub form section standing renamed fails at the same pin on its heading assertion, a stub bullet of the section standing removed whole fails at the same pin on its span equality, a sentence moved from the stub form section into another guarded text or from another guarded text into the stub form section fails at the pins of both sections, and no seat outside the stub form section moves any assertion of this obligation, a cut of one sentence of the reading note passing every pin whole as it stands at this round's base. The enumeration that prices this cure stands in this round's design record, taken over the whole contract at the round's base, and it finds the stub form section at a preamble of two sentences and four stub bullets at ten sentences under the paragraph grain and thirteen under the per-line grain the section's shape carries, fifteen sentences in all under that grain and twelve under the paragraph grain, and 1,161 characters in the span measure of the shipped helpers, standing asserted by no pin at any strength, no span of the section, no sentence of it, and no fragment of any of its sentences at twelve characters or more standing among the literals of any pin of the setup file or of the season file, the section carrying no standing text beyond those seats, and every other text of this contract standing asserted whole by its pin's spans, standing asserted at label strength by its standing pin, or standing in the cohorts the design record prices. This round's design record carries the computed directions of the cure against the whole suite in both directions, the cure's own executions standing charged to the warm up of the build as first executions under the stopping rule PG-76 states. No figure, form, or behaviour of any reading moves under this obligation, and no text of this contract moves under it, the born pin passing over the contract as it stands and failing only where the stub form section stands moved. Test, rust/tests/test_setup.rs, the stub pin as born, the obligations pin of Round 36 on its one refreshed literal, and the obligations pin of Round 37 as born. The fixture span of the section standing last in this contract closes at the file's end, and a later round's append moves that span's trailing lines alone, the pin's one literal standing refreshed by that round as the append's named mechanical consequence.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PG-76 full form, the cure record of the stub form section").join("\n"),
+        "### PG-76 full form, the cure record of the stub form section\n\nPG-76. The round carries a cure record over the section PG-75 cures, twenty two legs of the contract text in all, each computed seat by seat in this round's design record over every pin that reads the contract, each standing charged to stand in its own fresh target directory at its execution under the discipline PG-55 states for the record of its round, the failing sets of the legs standing read from assertion failures alone and a failure of the environment standing beside a leg's set and never inside it. Eight of the legs stand in the record's base direction and stand charged on the tree the round opens from. Five are cuts, a cut of one sentence of the preamble of the stub form section and a cut of one sentence of each of its four stub bullets, and each passes the whole suite, no pin of the setup file or of the season file asserting any of those texts at any strength. Three are the section's shape legs, a subsection planted at the end of the stub form section, the section heading of the stub form section standing renamed, and one stub bullet of the section standing removed whole, and each passes the whole suite, no pin asserting the section or counting its subheadings at the round's base. Eight of the legs stand in the record's form direction and stand charged on the tree the slice assembles. Every one of the five cuts falls at the stub pin alone on its span equality, the planted subsection falls at the stub pin alone on its census, the renamed heading falls at the stub pin alone on its heading assertion, and the removed stub bullet falls at the stub pin alone on its span equality. Three of the legs stand over the texts of this round's own section standing outside its obligations, a cut of one sentence of the preamble of this section, a cut of one sentence of the paragraph of the command line surface, and a cut of one sentence of the paragraph of the generated fixture family, and each falls at the obligations pin of Round 37 alone on the assertion the cut text stands under. Two of the legs stand at the boundary of the cure, a cut of one sentence of the reading note and a subsection planted at the end of that section, and each passes the whole suite on the form, that section standing outside the guarded cohort this round cures. One leg stands as the family's control, a cut of one sentence of PG-73, and it falls at the obligations pin of Round 36 alone on its span equality, its census unmoved and the assertions of PG-75 over its section unmoved. The twenty two legs and their directions stand executed whole at their computed seats, eighteen of them as first executions under the warm up of the build and four of them standing proven in their base direction at the design's desk beside it, the five cuts of the base direction each passing whole at 1,003 passed and none failed, the section's three shape legs each passing whole at 1,003 passed and none failed, the five cuts of the form direction each falling at the stub pin alone at 1,005 passed and one failed, the planted subsection, the stub bullet standing removed whole, and the renamed heading each falling at the stub pin alone at 1,005 passed and one failed, the three cuts of this section's own texts each falling at the obligations pin of Round 37 alone at 1,005 passed and one failed, the two legs at the boundary of the cure each passing whole at 1,006 passed and none failed, and the control cut of PG-73 falling at the obligations pin of Round 36 alone at 1,005 passed and one failed, no cut falling anywhere but its computed seat, no cut inside the stub form section passing whole on the form, neither reading note leg falling anywhere, and the control cut falling nowhere but the obligations pin of Round 36, and the round stands closed under the rule of this obligation on that execution. No figure, form, or behaviour of any reading moves under this obligation. Test, the round's records, the executions standing in them.\n"
+    );
+    assert_eq!(
+        section_subheadings(&lines, "## Round 37 obligations, full form"),
+        [
+            "### PG-75 full form, the guarded form cure over the stub form section",
+            "### PG-76 full form, the cure record of the stub form section",
+            "### The Round 37 command line surface",
+            "### The generated fixture family under the stub cure",
+        ]
+        .iter()
+        .map(|line| line.to_string())
+        .collect::<Vec<String>>()
+    );
+    assert_eq!(
+        subsection_span(&lines, "## Round 37 obligations, full form").join("\n"),
+        "## Round 37 obligations, full form\n\nThis section states the Round 37 obligations in full form. PG-75 carries the guarded form cure over the stub form section, and PG-76 carries the cure record of that section. The slice that discharges them stands described in the round's design record.\n"
+    );
+    assert_eq!(
+        section_span(&lines, "## Round 37 obligations, full form", "### The Round 37 command line surface").join("\n"),
+        "### The Round 37 command line surface\n\nThe Round 37 slice adds no command. The command line surface stands as the Round 36 section states it, at twenty seven commands with width last in the surface order the usage text and the command surface pins assert, and the binary's name and the forms at version 1 stand as they stood.\n"
+    );
+    assert_eq!(
+        section_span(&lines, "## Round 37 obligations, full form", "### The generated fixture family under the stub cure").join("\n"),
+        "### The generated fixture family under the stub cure\n\nThe Round 37 slice adds no generated fixture. The generated fixture family stands as the Round 36 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 36 section states them."
+    );
+}
+
+#[test]
+fn test_readme_reports_the_round_thirty_seven_status() {
+    let lines = readme_lines();
+    let standing = "- Contract, PG-75 and PG-76 met, the two standing in full form in CONTRACT.md under the Round 37 obligations, PG-75 standing as the guarded form cure over the stub form section and PG-76 as the cure record of that section beside it, its twenty two legs standing executed whole at their computed seats, the round standing closed under the rule of PG-76.";
+    assert!(lines.iter().any(|found| found == standing));
+    let slice_line = "- Slice 38 is built and in review. It carries the guarded form cure of PG-75, the stub pin standing born to assert the stub form section whole, and the cure record of PG-76 over that section standing executed whole at its computed seats, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
     assert!(read("README.md").contains("Closed perfection rounds, 36 of 100"));
 }
