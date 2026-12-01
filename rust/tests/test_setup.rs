@@ -340,6 +340,27 @@ fn test_contract_carries_the_first_slice_stub_form() {
 }
 
 #[test]
+fn test_contract_carries_the_setup_obligations_in_full() {
+    let text = read("CONTRACT.md");
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "## Setup obligations")
+            .count(),
+        1
+    );
+    assert_eq!(
+        section_subheadings(&lines, "## Setup obligations"),
+        Vec::<String>::new()
+    );
+    assert_eq!(
+        subsection_span(&lines, "## Setup obligations").join("\n"),
+        "## Setup obligations\n\n- SETUP-1. The repo carries AGENTS.md with the canonical template verbatim\n  above its marked line and the repo annex below it. Test,\n  tests/test_setup.py.\n- SETUP-2. The README programme status states the closed round count out\n  of 100 and reports this Contract as met or not met. Test,\n  tests/test_setup.py.\n- SETUP-3. The codepoint scan at scripts/codepoint_scan.py counts U+2014\n  and U+2013 in every Markdown and text file in the repo and requires\n  zero of each. The scan runs in the local gate and in CI.\n- SETUP-4. Every fixture and example committed to this repo is synthetic\n  and written for this repo. Nothing real is ever committed. Check, a\n  manual sanitization review of every added fixture and example, with\n  its result recorded in the gate report.\n"
+    );
+}
+
+#[test]
 fn test_contract_carries_the_round_one_obligations() {
     let text = read("CONTRACT.md");
     for label in ["PG-1", "PG-2", "PG-3", "PG-4"] {
@@ -3749,7 +3770,7 @@ fn test_contract_carries_the_round_thirty_seven_obligations() {
     );
     assert_eq!(
         section_span(&lines, "## Round 37 obligations, full form", "### The generated fixture family under the stub cure").join("\n"),
-        "### The generated fixture family under the stub cure\n\nThe Round 37 slice adds no generated fixture. The generated fixture family stands as the Round 36 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 36 section states them."
+        "### The generated fixture family under the stub cure\n\nThe Round 37 slice adds no generated fixture. The generated fixture family stands as the Round 36 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 36 section states them.\n"
     );
 }
 
