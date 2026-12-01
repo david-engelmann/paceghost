@@ -330,12 +330,12 @@ fn test_contract_carries_the_first_slice_stub_form() {
         1
     );
     assert_eq!(
-        subsection_span(&lines, "## First slice obligations, stub form").join("\n"),
-        "## First slice obligations, stub form\n\nThe full Contract for the first slice is the first build act of this repo. These stubs state the obligations the first slice will be held to, in the form they will be extended.\n\n- PG-1. A recorded run is a JSON object holding a task label, a window length in seconds, and an ordered list of splits, each split holding a phase name and the elapsed seconds at which that phase completed. A loader reads a recorded run from disk and names every malformed field instead of raising. Test, tests/test_setup.py in setup form and the loader tests in the first slice.\n- PG-2. The ghost for a task is the recorded run of that task with the lowest total elapsed time, and ties break toward the earliest recorded run. Test, the first slice tests.\n- PG-3. A race compares a live run against the ghost split by split and reports, at every split, whether the live run is ahead or behind and by how many seconds. Test, the first slice tests.\n- PG-4. When any recorded run beats the standing ghost for its task, that run becomes the ghost, whoever ran it, and the change of ghost is reported with both totals. Test, the first slice tests.\n"
-    );
-    assert_eq!(
         section_subheadings(&lines, "## First slice obligations, stub form"),
         Vec::<String>::new()
+    );
+    assert_eq!(
+        subsection_span(&lines, "## First slice obligations, stub form").join("\n"),
+        "## First slice obligations, stub form\n\nThe full Contract for the first slice is the first build act of this repo. These stubs state the obligations the first slice will be held to, in the form they will be extended.\n\n- PG-1. A recorded run is a JSON object holding a task label, a window length in seconds, and an ordered list of splits, each split holding a phase name and the elapsed seconds at which that phase completed. A loader reads a recorded run from disk and names every malformed field instead of raising. Test, tests/test_setup.py in setup form and the loader tests in the first slice.\n- PG-2. The ghost for a task is the recorded run of that task with the lowest total elapsed time, and ties break toward the earliest recorded run. Test, the first slice tests.\n- PG-3. A race compares a live run against the ghost split by split and reports, at every split, whether the live run is ahead or behind and by how many seconds. Test, the first slice tests.\n- PG-4. When any recorded run beats the standing ghost for its task, that run becomes the ghost, whoever ran it, and the change of ghost is reported with both totals. Test, the first slice tests.\n"
     );
 }
 
