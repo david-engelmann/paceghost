@@ -26,6 +26,7 @@ reign counts, marks walked 16, spells 5, holders 3, longest spell 7 marks held b
 </p>
 
 <p align="center">
+  <a href="docs/THESIS.md">Thesis</a> ·
   <a href="docs/README.md">Docs</a> ·
   <a href="docs/GUIDE.md">Guide</a> ·
   <a href="docs/COOKBOOK.md">Cookbook</a> ·
@@ -33,6 +34,7 @@ reign counts, marks walked 16, spells 5, holders 3, longest spell 7 marks held b
   <a href="docs/COMPARISON.md">Comparison</a> ·
   <a href="docs/PERFORMANCE.md">Performance</a> ·
   <a href="docs/FAQ.md">FAQ</a> ·
+  <a href="docs/DEMO.md">Demo</a> ·
   <a href="schemas/">Schemas</a>
 </p>
 
@@ -53,92 +55,77 @@ reign counts, marks walked 16, spells 5, holders 3, longest spell 7 marks held b
 </p>
 
 
-## 30-second run
+## Run it
 
-Clone the repository, build it, and ask for the standing ghost of a task over two recorded runs. The ghost is the recorded run with the lowest total, so the night fork run at 1320 seconds stands over the operator run at 1500.
+From a clone on Rust `1.82` or newer, build `paceghost` (`77,640` checkpoint projections per second from an `1162 KiB` binary), project mid-run token burn against a standing ghost and window budget, run the in-memory Rust API example, and verify all 40 golden outputs.
 
 ```sh
 git clone https://github.com/david-engelmann/paceghost.git
 cd paceghost
-cargo build --quiet
-./target/debug/paceghost ghost examples/operator-run.json examples/night-fork-run.json
+cargo run --release --quiet --bin paceghost -- board examples/board-run.json examples/ghost-run.json
+cargo run --quiet --example quickstart
+bash examples/verify.sh
 ```
 
 ```text
-ghost for task draft the weekly summary
-runner night fork
-recorded_at 2026-01-05
-total_seconds 1320
+read 0 at 0 seconds, usage 0, projects no figure
+read 1 at 300 seconds, usage 210, projection 1260, past the ghost usage, past the budget
+read 2 at 700 seconds, usage 430, projection 1105.714286, inside the ghost usage, inside the budget
+read 3 at 1200 seconds, usage 760, projection 1140, inside the ghost usage, inside the budget
+finish, actual usage 1090 against a last projection of 1140, inside the ghost usage, inside the budget, the board called it
 ```
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/paceghost-ghost-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/media/paceghost-ghost-light.svg">
-    <img alt="paceghost ghost of two recorded runs, captured from the command above" src="docs/media/paceghost-ghost-light.svg" width="880">
-  </picture>
+  <img alt="paceghost selecting a standing ghost, racing splits, and projecting window token burn" src="docs/media/money-shot.gif" width="840">
 </p>
 
-The same two recordings can be raced split by split. The night fork run finishes each phase earlier and finishes 180 seconds ahead.
-
-```sh
-./target/debug/paceghost race examples/operator-run.json examples/night-fork-run.json
-```
-
-```text
-plan ahead by 60 seconds
-draft ahead by 120 seconds
-polish ahead by 180 seconds
-window, the live run finished inside its window with 480 seconds to spare
-finish ahead by 180 seconds
-```
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/paceghost-race-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/media/paceghost-race-light.svg">
-    <img alt="paceghost race of two recorded runs, captured from the command above" src="docs/media/paceghost-race-light.svg" width="880">
-  </picture>
-</p>
+The animation is a recorded session of real `paceghost` runs over the files under `examples/`. [docs/DEMO.md](docs/DEMO.md) shows how to record it again.
 
 ## Scope and boundaries
 
-| paceghost does | paceghost does not |
-|---|---|
-| Read recorded runs, fields, field days, ladders, rematches, and meets from local files | Run a task, time a live run, or schedule anything |
-| Name the standing ghost for a task, the recorded run with the lowest total | Keep a ghost between invocations or store results anywhere |
-| Race a recorded run against a ghost split by split and at the finish | Write to any file or reach the network |
-| Print meet reports over three or more field days read as one record progression | Read a meet from fewer than three field days |
-| Print the same report every time for the same input files | Print a report from a file that does not match its recorded shape, which is refused with its defects and exit status one |
+| Paceghost does | Paceghost does not |
+| --- | --- |
+| Select standing ghosts, compare phase splits, and project mid-run window token burn with exact `BigRational` math | Schedule fleet jobs, throttle workers, or run background daemons |
+| Score multi-day field days, ladders, rematches, and meets across twenty-seven deterministic reports | Call model APIs, telemetry collectors, or the network |
+| Refuse any malformed input file whole with structured `invalid <kind>` and `defect` lines on `stdout` | Suffer binary floating-point rounding drift at projection or quartile boundaries |
+| Validate all six version 1 JSON input shapes documented in `CONTRACT.md` and `schemas/*.schema.json` | Mutate any recorded run, field, ladder, rematch, or meet file on disk |
 
-## Related repos
+## Related tools
 
-Paceghost is one tool in the Spectacle line. Each tool reads recorded files offline and answers a different question.
+Paceghost is the window-budget pacekeeper and meet statistician in the five-tool Spectacle Line. Read [docs/THESIS.md](docs/THESIS.md) for how exact rational pacing fits into autonomous agent loops.
 
-- [stickler](https://github.com/david-engelmann/stickler) reviews code against named rules, checks a diff with a built in checker, and prints readings over recorded verdicts.
-- [deadheat](https://github.com/david-engelmann/deadheat) races two attempts at the same task, one attempt per model, and decides the winner from the recorded results.
-- [myriad](https://github.com/david-engelmann/myriad) reads logs of branching investigations of a question and prints readings over them.
-- [grandjury](https://github.com/david-engelmann/grandjury) aggregates recorded answers to a question and prints readings over them.
+| Tool | Role in the Spectacle Line |
+| --- | --- |
+| [myriad](https://github.com/david-engelmann/myriad) | Maps branching open-ended investigations and `dibs` worker claims without ever declaring a winner |
+| [stickler](https://github.com/david-engelmann/stickler) | Checks unified diffs against six built-in Python rules and arbitrates multi-route borderline verdicts |
+| [grandjury](https://github.com/david-engelmann/grandjury) | Aggregates multi-model jury ballots, abstentions, dissent, and wave swings with exact rational math |
+| [deadheat](https://github.com/david-engelmann/deadheat) | Races two competing attempts at one task under an objective pass/fail verification suite |
 
-## Docs
+## Documentation
 
-- [docs/README.md](docs/README.md) is the documentation map, with the guide, cookbook, architecture, comparison, performance, and FAQ pages.
-- [docs/WRITEUP.md](docs/WRITEUP.md) tells the story of the tool, from the problem to results captured from real runs.
-- [examples/](examples/README.md) lists the committed recordings and the output each command prints for them.
-- [docs/media/](docs/media/paceghost-ghost-light.svg) holds captured runs of the ghost and race commands shown above.
-- [CONTRACT.md](CONTRACT.md) specifies every input form and every report.
+The full searchable handbook is published at [david-engelmann.github.io/paceghost](https://david-engelmann.github.io/paceghost/).
+
+| Document | What it covers |
+| --- | --- |
+| [docs/THESIS.md](docs/THESIS.md) | Why exact rational burn telemetry and standing ghosts tame rolling token windows |
+| [docs/README.md](docs/README.md) | The documentation map and design guarantees |
+| [docs/GUIDE.md](docs/GUIDE.md) | Installation, 60-second walkthrough, input schemas, and the 27-command matrix |
+| [docs/COOKBOOK.md](docs/COOKBOOK.md) | Five-tool Spectacle pipeline and the reusable GitHub Action |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Four-stage pipeline, `BigRational` projection math, and module map |
+| [docs/COMPARISON.md](docs/COMPARISON.md) | Spectacle Line 5-tool boundary matrix (`135` commands total) |
+| [docs/PERFORMANCE.md](docs/PERFORMANCE.md) | Measured `1162 KiB` release binary and `77,640` checkpoint reads/s throughput |
+| [docs/DEMO.md](docs/DEMO.md) | How the terminal demo is recorded and rendered |
+| [examples/README.md](examples/README.md) | Fixture tour, 40 golden checks, and `bash examples/verify.sh` |
+| [schemas/](schemas/) | Six Draft 2020-12 JSON Schema definitions (`*.schema.json`) |
+| [CONTRACT.md](CONTRACT.md) | Normative version 1 input forms and numbered round obligations |
+| [CHANGELOG.md](CHANGELOG.md) | Release history |
 
 ## Install
 
-Install a prebuilt release binary on Linux or macOS with SHA-256 verification, install via `cargo binstall`, or build from source on Rust `1.82` or newer.
+Install directly from GitHub or build from a local checkout on Rust `1.82` or newer.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/david-engelmann/paceghost/main/install.sh | sh
-export PATH="$HOME/.local/bin:$PATH"
-```
-
-```sh
-cargo binstall paceghost
+cargo install --git https://github.com/david-engelmann/paceghost --bin paceghost --locked
 ```
 
 ```sh
@@ -148,6 +135,17 @@ cargo build --release
 ```
 
 The build leaves the binary at target/release/paceghost. To install the command on your PATH, run cargo install --path . in the clone.
+
+Prebuilt release binaries on Linux and macOS (`install.sh`) activate when the `v0.2.0` GitHub Release is tagged, and `cargo binstall` activates once `v0.2.0` is also published to crates.io.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/david-engelmann/paceghost/main/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+```sh
+cargo binstall paceghost
+```
 
 ## Testing
 
@@ -868,6 +866,13 @@ Seeded in October 2026. Setup has landed, and Rounds 1 to 38 have closed, with a
 ## Programme status
 
 - Closed perfection rounds, 38 of 100. A round counts only when a full cycle of work, audit, review, red team, and approval has closed. Seeding and setup are not rounds.
+
+- The Rust port has landed. It carries the behavior the Python package carried, checked against the same goldens, and the Python tree stands removed under PORT-10.
+- Local gate, cargo test, cargo fmt --check, and cargo clippy --all-targets -- -D warnings. CI runs the same commands.
+
+<details>
+<summary>Verification and round closure ledger (Rounds 1 to 38)</summary>
+
 - Contract, SETUP-1 to SETUP-4 and PG-1 to PG-8 met. PG-1 to PG-4 stand in full form in CONTRACT.md with the Round 1 repair amendments, and Round 1 closed on the merged slice 2 after three reviews, a repair pass, and an approving re-review. PG-5 and PG-6 stand in full form with the Round 2 repair amendment.
 - Contract, PG-7 and PG-8 met. They stand in full form in CONTRACT.md, and Round 3 closed on the merged slice 4 after three reviews, a repair pass, and an approving re-review.
 - Contract, PG-9 and PG-10 met. They stand in full form in CONTRACT.md with the Round 4 repair amendments, and Round 4 closed on the merged slice 5 after three reviews, a repair pass, and an approving re-review.
@@ -943,8 +948,8 @@ Seeded in October 2026. Setup has landed, and Rounds 1 to 38 have closed, with a
 - Slice 37 has landed. It carries the guarded form cure of PG-73, the port pin standing born to assert the port section whole, and the cure record of PG-74 over that section standing executed whole at its computed seats, with no reading and no command added.
 - Slice 38 has landed. It carries the guarded form cure of PG-75, the stub pin standing born to assert the stub form section whole, and the cure record of PG-76 over that section standing executed whole at its computed seats, with no reading and no command added.
 - Slice 39 has landed. It carries the guarded form cure of PG-77, the setup pin standing born to assert the setup obligations section whole, and the cure record of PG-78 over that section standing executed whole at its computed seats, with no reading and no command added.
-- The Rust port has landed. It carries the behavior the Python package carried, checked against the same goldens, and the Python tree stands removed under PORT-10.
-- Local gate, cargo test, cargo fmt --check, and cargo clippy --all-targets -- -D warnings. CI runs the same commands.
+
+</details>
 
 ## License
 

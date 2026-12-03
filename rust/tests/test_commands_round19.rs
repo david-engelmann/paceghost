@@ -158,41 +158,46 @@ fn test_the_cli_median_command_at_the_wrong_argument_counts_and_against_a_closed
     // healthy tree, so the pin stands skipped in both
     // states, named by the line it prints, and where the
     // path stands as the character device the pin runs.
-    use std::os::unix::fs::FileTypeExt;
-    match std::fs::metadata("/dev/full") {
-        Err(_) => {
-            println!("skipping the closed stream pin, /dev/full is absent on this machine");
-            return;
+    // Scoped to Unix because std::os::unix::fs::FileTypeExt and /dev/full are
+    // Unix-only; portable argument-count assertions above run on all platforms.
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::FileTypeExt;
+        match std::fs::metadata("/dev/full") {
+            Err(_) => {
+                println!("skipping the closed stream pin, /dev/full is absent on this machine");
+                return;
+            }
+            Ok(metadata) if !metadata.file_type().is_char_device() => {
+                let state = if metadata.file_type().is_file() {
+                    "a regular file"
+                } else {
+                    "not a character device"
+                };
+                println!(
+                    "skipping the closed stream pin, /dev/full is {} on this machine",
+                    state
+                );
+                return;
+            }
+            Ok(_) => {}
         }
-        Ok(metadata) if !metadata.file_type().is_char_device() => {
-            let state = if metadata.file_type().is_file() {
-                "a regular file"
-            } else {
-                "not a character device"
-            };
-            println!(
-                "skipping the closed stream pin, /dev/full is {} on this machine",
-                state
-            );
-            return;
-        }
-        Ok(_) => {}
+        let binary = env!("CARGO_BIN_EXE_paceghost");
+        let example = examples_dir().join("meet.json");
+        let full = std::fs::File::create("/dev/full").expect("the full device opens");
+        let status = std::process::Command::new(binary)
+            .arg("median")
+            .arg(&example)
+            .stdout(full)
+            .stderr(std::process::Stdio::null())
+            .status()
+            .expect("the binary runs");
+        assert_eq!(status.code(), Some(1));
+        let output = std::process::Command::new(binary)
+            .arg("median")
+            .arg(&example)
+            .output()
+            .expect("the binary runs");
+        assert_eq!(output.status.code(), Some(0));
     }
-    let binary = env!("CARGO_BIN_EXE_paceghost");
-    let example = examples_dir().join("meet.json");
-    let full = std::fs::File::create("/dev/full").expect("the full device opens");
-    let status = std::process::Command::new(binary)
-        .arg("median")
-        .arg(&example)
-        .stdout(full)
-        .stderr(std::process::Stdio::null())
-        .status()
-        .expect("the binary runs");
-    assert_eq!(status.code(), Some(1));
-    let output = std::process::Command::new(binary)
-        .arg("median")
-        .arg(&example)
-        .output()
-        .expect("the binary runs");
-    assert_eq!(output.status.code(), Some(0));
 }

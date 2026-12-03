@@ -6,7 +6,7 @@ rust-version = "1.82"
 description = "Paceghost is a command line tool that reads recorded task runs and field days from local files and prints reports over them."
 license = "MIT"
 repository = "https://github.com/david-engelmann/paceghost"
-homepage = "https://github.com/david-engelmann/paceghost"
+homepage = "https://david-engelmann.github.io/paceghost/"
 documentation = "https://docs.rs/paceghost"
 readme = "README.md"
 keywords = ["cli", "benchmarking", "telemetry", "pacing", "agents"]
@@ -44,6 +44,10 @@ path = "rust/src/main.rs"
 [[bin]]
 name = "codepoint_scan"
 path = "rust/src/bin/codepoint_scan.rs"
+
+[[example]]
+name = "quickstart"
+path = "rust/examples/quickstart.rs"
 
 # The integration tests live beside the library under rust/tests, so
 # each one is named here with its path rather than discovered from a

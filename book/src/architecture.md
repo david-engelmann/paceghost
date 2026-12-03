@@ -13,7 +13,7 @@ Paceghost evaluates recorded agent runs against wall-clock time windows and toke
 ## Four-Stage Pipeline
 
 1. **Whole-file JSON validation (`runs`, `season`, `fieldday`, `ladder`, `rematch`, `meet`, `json`).** Six dedicated loaders validate single runs, model fields, single-window field days, multi-window ladders, two-day rematches, and multi-day meets (`3` to `10` days). Any defect in any nested run or read aborts the entire load with a complete defect list.
-2. **Exact rational pacing projection (`pynum`, `fieldday`, `ladder`).** At every positive checkpoint read (`elapsed_seconds > 0`), `paceghost` computes the exact full-window burn projection `usage * window_seconds / elapsed_seconds` as a reduced `BigRational` before any decimal formatting occurs (with `ladder` additionally filtering `elapsed_seconds <= horizon` at each evaluated window cutoff).
+2. **Exact rational pacing projection (`pynum`, `season`, `fieldday`, `ladder`).** At every positive checkpoint read (`elapsed_seconds > 0`), `paceghost` computes the exact full-window burn projection `usage * window_seconds / elapsed_seconds` as a reduced `BigRational` before any decimal formatting occurs (with `ladder` additionally filtering `elapsed_seconds <= horizon` at each evaluated window cutoff).
 3. **Single-walk progression engine (`meet`).** Across multi-day meets, `PG-13` walks every projecting mark in chronological `(day, elapsed_seconds, run_order)` sequence once, recording record-holder handovers, per-competitor standing projections, chaser-pack figures (`index != holder`), and day-close snapshots in one shared pass so all nineteen meet readings stay mathematically locked together.
 4. **Twenty-seven deterministic reports (`cli`, `runs`, `season`, `meet`, `pytext`).** Pure renderers format exact figures (`format_usage` to six decimal places, or exact terminating and twelve-place decimals for tiny positive rationals under `FIX-PG-7`, stripping trailing zeros), verify cross-reading invariants, and fence printed labels against line breaks.
 
@@ -22,8 +22,8 @@ Paceghost evaluates recorded agent runs against wall-clock time windows and toke
 | Module | Responsibility |
 | --- | --- |
 | `rust/src/cli.rs` | Twenty-seven command dispatcher and `-h` / `--help` formatting (`COLUMNS` / Unix `TIOCGWINSZ`) |
-| `rust/src/runs.rs` | Single-run loader and `show`, `ghost`, `race`, and `board` report functions |
-| `rust/src/season.rs` | Multi-run `field` loader and per-model `season` aggregation against a standing ghost |
+| `rust/src/runs.rs` | Single-run loader and `show`, `ghost`, and `race` report functions |
+| `rust/src/season.rs` | Multi-run `field` loader, `board` checkpoint projection report, and per-model `season` aggregation |
 | `rust/src/fieldday.rs` | Single-window `fieldday` loader, rational projection engine, and stolen-record progression walk |
 | `rust/src/ladder.rs` | Multi-window `ladder` loader evaluating one field day across a list of distinct positive whole-number window cutoffs |
 | `rust/src/rematch.rs` | Two-day `rematch` loader and cross-day record handover analyzer |

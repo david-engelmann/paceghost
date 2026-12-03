@@ -124,6 +124,8 @@ fn test_the_cli_mean_command_prints_what_meet_prints_for_a_missing_file() {
     );
 }
 
+// Scoped to Unix because std::os::unix::fs::FileTypeExt and /dev/full are Unix-only; Linux CI runs the full pin.
+#[cfg(unix)]
 #[test]
 fn test_the_cli_mean_command_against_a_closed_output_stream_exits_one() {
     // The pin reads the state of /dev/full before it opens
