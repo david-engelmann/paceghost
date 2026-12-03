@@ -4,12 +4,13 @@ All notable product and packaging changes to `paceghost` stand recorded in this 
 
 ## 0.2.0
 
-Unreleased.
+Released on 2026-12-03.
 
 The v0.1.0 tag published on 2026-11-07 is a seed tag without release binaries, and 0.2.0 is the first packaged release.
 
 ### Added
 
+- Narrative [docs/WRITEUP.md](docs/WRITEUP.md), ghost and window walkthrough recordings under [docs/walkthrough/](docs/walkthrough/README.md), and captured ghost and race SVG panels.
 - Added [docs/THESIS.md](docs/THESIS.md), [docs/DEMO.md](docs/DEMO.md) with a real headless `asciinema` and `agg` recording, runnable `cargo run --example quickstart`, and [examples/verify.sh](examples/verify.sh) golden verification.
 - Prebuilt five-target release workflow (`release.yml`) bundling shell completions, JSON Schemas, and manual pages into Linux, macOS, and Windows archives alongside a `SHA256SUMS` verification installer (`install.sh`).
 - Crate packaging and `cargo-binstall` metadata in `Cargo.toml`, excluding internal gate binaries and handbook build sources so published `.crate` archives stay compact, plus `deny.toml` license and advisory checks.

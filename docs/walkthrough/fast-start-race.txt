@@ -1,0 +1,5 @@
+plan ahead by 60 seconds
+draft behind by 60 seconds
+polish behind by 180 seconds
+window, the live run finished inside its window with 300 seconds to spare
+finish behind by 180 seconds

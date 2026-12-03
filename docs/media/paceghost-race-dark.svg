@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="164" viewBox="0 0 880 164" role="img" aria-label="paceghost race of two recorded runs, captured from the documented command">
+<title>paceghost race of two recorded runs, captured from the documented command</title>
+<rect width="880" height="164" rx="8" fill="#161616" stroke="#3a3a3a" stroke-width="1"/>
+<rect width="880" height="8" rx="8" fill="#2a2a2a"/>
+<text font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" xml:space="preserve">
+<tspan x="16" y="32" fill="#7dce8a">$ ./target/debug/paceghost race examples/operator-run.json examples/night-fork-run.json</tspan>
+<tspan x="16" y="52" fill="#e8e8e8">plan ahead by 60 seconds</tspan>
+<tspan x="16" y="72" fill="#e8e8e8">draft ahead by 120 seconds</tspan>
+<tspan x="16" y="92" fill="#e8e8e8">polish ahead by 180 seconds</tspan>
+<tspan x="16" y="112" fill="#e8e8e8">window, the live run finished inside its window with 480 seconds to spare</tspan>
+<tspan x="16" y="132" fill="#e8e8e8">finish ahead by 180 seconds</tspan>
+</text>
+</svg>
