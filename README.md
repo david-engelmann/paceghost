@@ -26,6 +26,7 @@ reign counts, marks walked 16, spells 5, holders 3, longest spell 7 marks held b
 </p>
 
 <p align="center">
+  <a href="docs/THESIS.md">Thesis</a> ·
   <a href="docs/README.md">Docs</a> ·
   <a href="docs/GUIDE.md">Guide</a> ·
   <a href="docs/COOKBOOK.md">Cookbook</a> ·
@@ -33,6 +34,7 @@ reign counts, marks walked 16, spells 5, holders 3, longest spell 7 marks held b
   <a href="docs/COMPARISON.md">Comparison</a> ·
   <a href="docs/PERFORMANCE.md">Performance</a> ·
   <a href="docs/FAQ.md">FAQ</a> ·
+  <a href="docs/DEMO.md">Demo</a> ·
   <a href="schemas/">Schemas</a>
 </p>
 
@@ -53,17 +55,77 @@ reign counts, marks walked 16, spells 5, holders 3, longest spell 7 marks held b
 </p>
 
 
-## Install
+## Run it
 
-Install a prebuilt release binary on Linux or macOS with SHA-256 verification, install via `cargo binstall`, or build from source on Rust `1.82` or newer.
+From a clone on Rust `1.82` or newer, build `paceghost` (`77,640` checkpoint projections per second from an `1162 KiB` binary), project mid-run token burn against a standing ghost and window budget, run the in-memory Rust API example, and verify all 40 golden outputs.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/david-engelmann/paceghost/main/install.sh | sh
-export PATH="$HOME/.local/bin:$PATH"
+git clone https://github.com/david-engelmann/paceghost.git
+cd paceghost
+cargo run --release --quiet --bin paceghost -- board examples/board-run.json examples/ghost-run.json
+cargo run --quiet --example quickstart
+bash examples/verify.sh
 ```
 
+```text
+read 0 at 0 seconds, usage 0, projects no figure
+read 1 at 300 seconds, usage 210, projection 1260, past the ghost usage, past the budget
+read 2 at 700 seconds, usage 430, projection 1105.714286, inside the ghost usage, inside the budget
+read 3 at 1200 seconds, usage 760, projection 1140, inside the ghost usage, inside the budget
+finish, actual usage 1090 against a last projection of 1140, inside the ghost usage, inside the budget, the board called it
+```
+
+<p align="center">
+  <img alt="paceghost selecting a standing ghost, racing splits, and projecting window token burn" src="docs/media/money-shot.gif" width="840">
+</p>
+
+The animation is a recorded session of real `paceghost` runs over the files under `examples/`. [docs/DEMO.md](docs/DEMO.md) shows how to record it again.
+
+## Scope and boundaries
+
+| Paceghost does | Paceghost does not |
+| --- | --- |
+| Select standing ghosts, compare phase splits, and project mid-run window token burn with exact `BigRational` math | Schedule fleet jobs, throttle workers, or run background daemons |
+| Score multi-day field days, ladders, rematches, and meets across twenty-seven deterministic reports | Call model APIs, telemetry collectors, or the network |
+| Refuse any malformed input file whole with structured `invalid <kind>` and `defect` lines on `stdout` | Suffer binary floating-point rounding drift at projection or quartile boundaries |
+| Validate all six version 1 JSON input shapes documented in `CONTRACT.md` and `schemas/*.schema.json` | Mutate any recorded run, field, ladder, rematch, or meet file on disk |
+
+## Related tools
+
+Paceghost is the window-budget pacekeeper and meet statistician in the five-tool Spectacle Line. Read [docs/THESIS.md](docs/THESIS.md) for how exact rational pacing fits into autonomous agent loops.
+
+| Tool | Role in the Spectacle Line |
+| --- | --- |
+| [myriad](https://github.com/david-engelmann/myriad) | Maps branching open-ended investigations and `dibs` worker claims without ever declaring a winner |
+| [stickler](https://github.com/david-engelmann/stickler) | Checks unified diffs against six built-in Python rules and arbitrates multi-route borderline verdicts |
+| [grandjury](https://github.com/david-engelmann/grandjury) | Aggregates multi-model jury ballots, abstentions, dissent, and wave swings with exact rational math |
+| [deadheat](https://github.com/david-engelmann/deadheat) | Races two competing attempts at one task under an objective pass/fail verification suite |
+
+## Documentation
+
+The full searchable handbook is published at [david-engelmann.github.io/paceghost](https://david-engelmann.github.io/paceghost/).
+
+| Document | What it covers |
+| --- | --- |
+| [docs/THESIS.md](docs/THESIS.md) | Why exact rational burn telemetry and standing ghosts tame rolling token windows |
+| [docs/README.md](docs/README.md) | The documentation map and design guarantees |
+| [docs/GUIDE.md](docs/GUIDE.md) | Installation, 60-second walkthrough, input schemas, and the 27-command matrix |
+| [docs/COOKBOOK.md](docs/COOKBOOK.md) | Five-tool Spectacle pipeline and the reusable GitHub Action |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Four-stage pipeline, `BigRational` projection math, and module map |
+| [docs/COMPARISON.md](docs/COMPARISON.md) | Spectacle Line 5-tool boundary matrix (`135` commands total) |
+| [docs/PERFORMANCE.md](docs/PERFORMANCE.md) | Measured `1162 KiB` release binary and `77,640` checkpoint reads/s throughput |
+| [docs/DEMO.md](docs/DEMO.md) | How the terminal demo is recorded and rendered |
+| [examples/README.md](examples/README.md) | Fixture tour, 40 golden checks, and `bash examples/verify.sh` |
+| [schemas/](schemas/) | Six Draft 2020-12 JSON Schema definitions (`*.schema.json`) |
+| [CONTRACT.md](CONTRACT.md) | Normative version 1 input forms and numbered round obligations |
+| [CHANGELOG.md](CHANGELOG.md) | Release history |
+
+## Install
+
+Install directly from GitHub or build from a local checkout on Rust `1.82` or newer.
+
 ```sh
-cargo binstall paceghost
+cargo install --git https://github.com/david-engelmann/paceghost --bin paceghost --locked
 ```
 
 ```sh
@@ -73,6 +135,17 @@ cargo build --release
 ```
 
 The build leaves the binary at target/release/paceghost. To install the command on your PATH, run cargo install --path . in the clone.
+
+Prebuilt release binaries on Linux and macOS (`install.sh` with SHA-256 verification) and `cargo binstall` activate when the `v0.2.0` GitHub Release is tagged.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/david-engelmann/paceghost/main/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+```sh
+cargo binstall paceghost
+```
 
 ## Testing
 
@@ -793,6 +866,13 @@ Seeded in October 2026. Setup has landed, and Rounds 1 to 38 have closed, with a
 ## Programme status
 
 - Closed perfection rounds, 38 of 100. A round counts only when a full cycle of work, audit, review, red team, and approval has closed. Seeding and setup are not rounds.
+
+- The Rust port has landed. It carries the behavior the Python package carried, checked against the same goldens, and the Python tree stands removed under PORT-10.
+- Local gate, cargo test, cargo fmt --check, and cargo clippy --all-targets -- -D warnings. CI runs the same commands.
+
+<details>
+<summary>Verification and round closure ledger (Rounds 1 to 38)</summary>
+
 - Contract, SETUP-1 to SETUP-4 and PG-1 to PG-8 met. PG-1 to PG-4 stand in full form in CONTRACT.md with the Round 1 repair amendments, and Round 1 closed on the merged slice 2 after three reviews, a repair pass, and an approving re-review. PG-5 and PG-6 stand in full form with the Round 2 repair amendment.
 - Contract, PG-7 and PG-8 met. They stand in full form in CONTRACT.md, and Round 3 closed on the merged slice 4 after three reviews, a repair pass, and an approving re-review.
 - Contract, PG-9 and PG-10 met. They stand in full form in CONTRACT.md with the Round 4 repair amendments, and Round 4 closed on the merged slice 5 after three reviews, a repair pass, and an approving re-review.
@@ -868,8 +948,8 @@ Seeded in October 2026. Setup has landed, and Rounds 1 to 38 have closed, with a
 - Slice 37 has landed. It carries the guarded form cure of PG-73, the port pin standing born to assert the port section whole, and the cure record of PG-74 over that section standing executed whole at its computed seats, with no reading and no command added.
 - Slice 38 has landed. It carries the guarded form cure of PG-75, the stub pin standing born to assert the stub form section whole, and the cure record of PG-76 over that section standing executed whole at its computed seats, with no reading and no command added.
 - Slice 39 has landed. It carries the guarded form cure of PG-77, the setup pin standing born to assert the setup obligations section whole, and the cure record of PG-78 over that section standing executed whole at its computed seats, with no reading and no command added.
-- The Rust port has landed. It carries the behavior the Python package carried, checked against the same goldens, and the Python tree stands removed under PORT-10.
-- Local gate, cargo test, cargo fmt --check, and cargo clippy --all-targets -- -D warnings. CI runs the same commands.
+
+</details>
 
 ## License
 

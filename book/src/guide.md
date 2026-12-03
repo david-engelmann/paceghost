@@ -4,7 +4,25 @@ Paceghost is a command line tool that reads recorded task runs and field days fr
 
 ## Installation
 
-### Prebuilt binary (Linux and macOS)
+### Install or build from source (works today on Rust `1.82` or newer)
+
+Install directly from GitHub with Cargo, or clone the repository to run the bundled fixtures, golden verifier, and Rust library quickstart.
+
+```sh
+cargo install --git https://github.com/david-engelmann/paceghost --bin paceghost --locked
+```
+
+```sh
+git clone https://github.com/david-engelmann/paceghost.git
+cd paceghost
+cargo install --path . --bin paceghost --locked
+cargo run --quiet --example quickstart
+bash examples/verify.sh
+```
+
+### Prebuilt binary and Cargo Binstall (`v0.2.0` release channel)
+
+By default `cargo install` places the binary in `~/.cargo/bin` (or `$CARGO_HOME/bin`, or `<DIR>/bin` when `--root` or `CARGO_INSTALL_ROOT` is set). The `install.sh` script activates once the `v0.2.0` GitHub Release is published with its binary archives, and `cargo binstall` activates once `v0.2.0` is released and published to crates.io.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/david-engelmann/paceghost/main/install.sh | sh
@@ -13,20 +31,8 @@ export PATH="$HOME/.local/bin:$PATH"
 
 Pass `--to <DIR>` to install somewhere other than `$HOME/.local/bin`, and ensure the destination directory stands on `PATH`.
 
-### Cargo Binstall
-
 ```sh
 cargo binstall paceghost
-```
-
-### Build from source
-
-Note that `paceghost` requires **Rust `1.82` or newer** (CI runs on `1.91.1`).
-
-```sh
-git clone https://github.com/david-engelmann/paceghost.git
-cd paceghost
-cargo install --path . --bin paceghost --locked
 ```
 
 ## 60-Second Walkthrough
@@ -122,18 +128,18 @@ An object `{"days": [<field-day-1>, <field-day-2>, <field-day-3>, ...]}` holding
 
 ## Six-Competitor Mark Example Separating Every Summary Statistic
 
-In `paceghost`, every mark-level distribution reading (`mean`, `median`, `quartiles`, `range`, `midhinge`, `midrange`, `width`, `middle`, and `tails`) measures **the field behind the record holder** (`m = active - 1` chasers, excluding the holder `h` under `PG-35` through `PG-52`). With only two or three active competitors (`m = 1` or `2` chasers), symmetric location figures coincide. At a mark where `6` active competitors hold projections `[100, 120, 150, 210, 400, 900]` (record holder `h = 100` and `m = 5` sorted chasers `[120, 150, 210, 400, 900]`), `middle` and `median` both select the odd middle chaser `c_3 = 210` (whereas for `m = 2` chasers `middle` picks `c_1` and `median` averages `(c_1 + c_2) / 2`) while `mean`, `median`, `quartiles`, `range`, `midhinge`, `midrange`, `margins`, `spread`, `width`, and `tails` all separate cleanly.
+In `paceghost`, every mark-level distribution reading (`mean`, `median`, `quartiles`, `range`, `midhinge`, `midrange`, `width`, `middle`, and `tails`) measures **the field behind the record holder** (`m = active - 1` chasers, excluding the holder `h` under `PG-29` through `PG-52`). With only two or three active competitors (`m = 1` or `2` chasers), symmetric location figures coincide. At a mark where `6` active competitors hold projections `[100, 120, 150, 210, 400, 900]` (record holder `h = 100` and `m = 5` sorted chasers `[120, 150, 210, 400, 900]`), `middle` and `median` both select the odd middle chaser `c_3 = 210` (whereas for `m = 2` chasers `middle` picks `c_1` and `median` averages `(c_1 + c_2) / 2`) while `mean`, `median`, `quartiles`, `range`, `midhinge`, `midrange`, `margins`, `spread`, `width`, and `tails` all separate cleanly.
 
 | Command | Exact `paceghost` definition at the mark (`h = 100`, chasers `c = [120, 150, 210, 400, 900]`) | Standing / figure printed |
 | --- | --- | --- |
 | `margins` | Nearest chaser less record holder (`c_1 - h = 120 - 100`) | `margin 20` |
 | `spread` | Farthest chaser less record holder (`c_5 - h = 900 - 100`) | `spread 800` |
-| `middle` | Single chaser at 1-based rank `(m + 1) div 2` (`c_3` for `m = 5`, and the lower chaser `c_1` for `m = 2`, distinguishing it from `median`, `PG-35`) | `middle standing 210` |
-| `tails` | Arithmetic means of lowest `ceil(m / 2)` chasers `[120, 150, 210]` and highest `ceil(m / 2)` chasers `[210, 400, 900]` (`PG-37`) | `lower tail standing 160`, `upper tail standing 503.333333` |
+| `middle` | Single chaser at 1-based rank `(m + 1) div 2` (`c_3` for `m = 5`, and the lower chaser `c_1` for `m = 2`, distinguishing it from `median`, `PG-33`) | `middle standing 210` |
+| `tails` | Arithmetic means of lowest `ceil(m / 2)` chasers `[120, 150, 210]` and highest `ceil(m / 2)` chasers `[210, 400, 900]` (`PG-35`) | `lower tail standing 160`, `upper tail standing 503.333333` |
 | `width` | Span across the chaser pack behind the holder (`c_5 - c_1 = 900 - 120`, `PG-51`) | `field width 780` |
 | `mean` | Arithmetic mean of the `5` chasers `(120 + 150 + 210 + 400 + 900) / 5` (`PG-39`) | `mean standing 356`, `mean margin 256` |
-| `median` | Middle value of the `5` chasers (`c_3`, `PG-41`) | `median standing 210`, `median margin 110` |
-| `quartiles` | Medians of lower half `[120, 150, 210]` (`Q1`) and upper half `[210, 400, 900]` (`Q3`, `PG-45`) | `lower quartile standing 150`, `upper quartile standing 400` |
+| `median` | Middle value of the `5` chasers (`c_3`, `PG-39`) | `median standing 210`, `median margin 110` |
+| `quartiles` | Medians of lower half `[120, 150, 210]` (`Q1`) and upper half `[210, 400, 900]` (`Q3`, `PG-41`) | `lower quartile standing 150`, `upper quartile standing 400` |
 | `range` | Interquartile range of the chaser pack (`Q3 - Q1 = 400 - 150`, `PG-43`) | `interquartile range 250` |
 | `midhinge` | Midpoint of the chaser quartiles `(Q1 + Q3) / 2 = (150 + 400) / 2` (`PG-47`) | `midhinge standing 275`, `midhinge margin 175` |
 | `midrange` | Midpoint of nearest and farthest chasers `(c_1 + c_5) / 2 = (120 + 900) / 2` (`PG-49`) | `midrange standing 510`, `midrange margin 410` |

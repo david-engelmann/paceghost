@@ -275,6 +275,9 @@ fn test_an_explicit_help_argument_echoes_bytes_as_escape_text() {
     );
 }
 
+// Scoped to Linux because macOS APFS rejects non-UTF-8 byte 0xFF filenames
+// with EILSEQ and Windows lacks OsStringExt; Linux runs this pin unchanged.
+#[cfg(target_os = "linux")]
 #[test]
 fn test_a_file_name_carrying_a_raw_byte_opens() {
     use std::os::unix::ffi::OsStringExt;
@@ -305,6 +308,8 @@ fn test_a_file_name_carrying_a_raw_byte_opens() {
     std::fs::remove_dir_all(&dir).expect("the scratch dir is removed");
 }
 
+// Scoped to Unix because std::os::unix::fs::FileTypeExt and /dev/full are Unix-only; Linux CI runs the full pin.
+#[cfg(unix)]
 #[test]
 fn test_a_closed_output_stream_exits_one() {
     // The pin reads the state of /dev/full before it opens it,

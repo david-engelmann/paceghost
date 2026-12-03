@@ -1,37 +1,10 @@
 # paceghost
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/paceghost-lockup-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/media/paceghost-lockup-light.svg">
-    <img alt="paceghost" src="docs/media/paceghost-lockup-light.svg" width="360">
-  </picture>
-</p>
-
-<p align="center">
-  <a href="docs/README.md">Docs</a> ·
-  <a href="docs/GUIDE.md">Guide</a> ·
-  <a href="docs/COOKBOOK.md">Cookbook</a> ·
-  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
-  <a href="docs/COMPARISON.md">Comparison</a> ·
-  <a href="docs/PERFORMANCE.md">Performance</a> ·
-  <a href="docs/FAQ.md">FAQ</a> ·
-  <a href="schemas/">Schemas</a>
-</p>
-
 Paceghost is a command line tool that reads recorded task runs and field days from local files and prints reports over them.
 
 A recorded run names a task and a runner and carries a usage window, a total time, and timed splits for its phases. A field day is a set of recorded runs inside one window, and a meet is three or more field days read as one record progression. The tool runs nothing and schedules nothing. Every report is computed from recordings that already exist on disk, and the same input files always print the same reports.
 
 [![ci](https://github.com/david-engelmann/paceghost/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/paceghost/actions/workflows/ci.yml)
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/paceghost-hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/media/paceghost-hero-light.svg">
-    <img alt="paceghost hero overview" src="docs/media/paceghost-hero-light.svg" width="880">
-  </picture>
-</p>
 
 ```text
 $ paceghost reign examples/meet.json
@@ -46,23 +19,113 @@ reign counts, marks walked 16, spells 5, holders 3, longest spell 7 marks held b
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/spectacle-arc-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/media/spectacle-arc-light.svg">
-    <img alt="Spectacle Line ecosystem map" src="docs/media/spectacle-arc-light.svg" width="880">
+    <source media="(prefers-color-scheme: dark)" srcset="media/paceghost-lockup-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="media/paceghost-lockup-light.svg">
+    <img alt="paceghost" src="media/paceghost-lockup-light.svg" width="360">
   </picture>
 </p>
 
-## Install
+<p align="center">
+  <a href="THESIS.md">Thesis</a> ·
+  <a href="README.md">Docs</a> ·
+  <a href="GUIDE.md">Guide</a> ·
+  <a href="COOKBOOK.md">Cookbook</a> ·
+  <a href="ARCHITECTURE.md">Architecture</a> ·
+  <a href="COMPARISON.md">Comparison</a> ·
+  <a href="PERFORMANCE.md">Performance</a> ·
+  <a href="FAQ.md">FAQ</a> ·
+  <a href="DEMO.md">Demo</a> ·
+  <a href="../schemas/">Schemas</a>
+</p>
 
-Install a prebuilt release binary on Linux or macOS with SHA-256 verification, install via `cargo binstall`, or build from source on Rust `1.82` or newer.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/paceghost-hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="media/paceghost-hero-light.svg">
+    <img alt="paceghost hero overview" src="media/paceghost-hero-light.svg" width="880">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/spectacle-arc-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="media/spectacle-arc-light.svg">
+    <img alt="Spectacle Line ecosystem map" src="media/spectacle-arc-light.svg" width="880">
+  </picture>
+</p>
+
+
+## Run it
+
+From a clone on Rust `1.82` or newer, build `paceghost` (`77,640` checkpoint projections per second from an `1162 KiB` binary), project mid-run token burn against a standing ghost and window budget, run the in-memory Rust API example, and verify all 40 golden outputs.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/david-engelmann/paceghost/main/install.sh | sh
-export PATH="$HOME/.local/bin:$PATH"
+git clone https://github.com/david-engelmann/paceghost.git
+cd paceghost
+cargo run --release --quiet --bin paceghost -- board examples/board-run.json examples/ghost-run.json
+cargo run --quiet --example quickstart
+bash examples/verify.sh
 ```
 
+```text
+read 0 at 0 seconds, usage 0, projects no figure
+read 1 at 300 seconds, usage 210, projection 1260, past the ghost usage, past the budget
+read 2 at 700 seconds, usage 430, projection 1105.714286, inside the ghost usage, inside the budget
+read 3 at 1200 seconds, usage 760, projection 1140, inside the ghost usage, inside the budget
+finish, actual usage 1090 against a last projection of 1140, inside the ghost usage, inside the budget, the board called it
+```
+
+<p align="center">
+  <img alt="paceghost selecting a standing ghost, racing splits, and projecting window token burn" src="media/money-shot.gif" width="840">
+</p>
+
+The animation is a recorded session of real `paceghost` runs over the files under `examples/`. [docs/DEMO.md](DEMO.md) shows how to record it again.
+
+## Scope and boundaries
+
+| Paceghost does | Paceghost does not |
+| --- | --- |
+| Select standing ghosts, compare phase splits, and project mid-run window token burn with exact `BigRational` math | Schedule fleet jobs, throttle workers, or run background daemons |
+| Score multi-day field days, ladders, rematches, and meets across twenty-seven deterministic reports | Call model APIs, telemetry collectors, or the network |
+| Refuse any malformed input file whole with structured `invalid <kind>` and `defect` lines on `stdout` | Suffer binary floating-point rounding drift at projection or quartile boundaries |
+| Validate all six version 1 JSON input shapes documented in `CONTRACT.md` and `schemas/*.schema.json` | Mutate any recorded run, field, ladder, rematch, or meet file on disk |
+
+## Related tools
+
+Paceghost is the window-budget pacekeeper and meet statistician in the five-tool Spectacle Line. Read [docs/THESIS.md](THESIS.md) for how exact rational pacing fits into autonomous agent loops.
+
+| Tool | Role in the Spectacle Line |
+| --- | --- |
+| [myriad](https://github.com/david-engelmann/myriad) | Maps branching open-ended investigations and `dibs` worker claims without ever declaring a winner |
+| [stickler](https://github.com/david-engelmann/stickler) | Checks unified diffs against six built-in Python rules and arbitrates multi-route borderline verdicts |
+| [grandjury](https://github.com/david-engelmann/grandjury) | Aggregates multi-model jury ballots, abstentions, dissent, and wave swings with exact rational math |
+| [deadheat](https://github.com/david-engelmann/deadheat) | Races two competing attempts at one task under an objective pass/fail verification suite |
+
+## Documentation
+
+The full searchable handbook is published at [david-engelmann.github.io/paceghost](https://david-engelmann.github.io/paceghost/).
+
+| Document | What it covers |
+| --- | --- |
+| [docs/THESIS.md](THESIS.md) | Why exact rational burn telemetry and standing ghosts tame rolling token windows |
+| [docs/README.md](README.md) | The documentation map and design guarantees |
+| [docs/GUIDE.md](GUIDE.md) | Installation, 60-second walkthrough, input schemas, and the 27-command matrix |
+| [docs/COOKBOOK.md](COOKBOOK.md) | Five-tool Spectacle pipeline and the reusable GitHub Action |
+| [docs/ARCHITECTURE.md](ARCHITECTURE.md) | Four-stage pipeline, `BigRational` projection math, and module map |
+| [docs/COMPARISON.md](COMPARISON.md) | Spectacle Line 5-tool boundary matrix (`135` commands total) |
+| [docs/PERFORMANCE.md](PERFORMANCE.md) | Measured `1162 KiB` release binary and `77,640` checkpoint reads/s throughput |
+| [docs/DEMO.md](DEMO.md) | How the terminal demo is recorded and rendered |
+| [examples/README.md](../examples/README.md) | Fixture tour, 40 golden checks, and `bash examples/verify.sh` |
+| [schemas/](../schemas/) | Six Draft 2020-12 JSON Schema definitions (`*.schema.json`) |
+| [CONTRACT.md](../CONTRACT.md) | Normative version 1 input forms and numbered round obligations |
+| [CHANGELOG.md](../CHANGELOG.md) | Release history |
+
+## Install
+
+Install directly from GitHub or build from a local checkout on Rust `1.82` or newer.
+
 ```sh
-cargo binstall paceghost
+cargo install --git https://github.com/david-engelmann/paceghost --bin paceghost --locked
 ```
 
 ```sh
@@ -73,6 +136,17 @@ cargo build --release
 
 The build leaves the binary at target/release/paceghost. To install the command on your PATH, run cargo install --path . in the clone.
 
+Prebuilt release binaries on Linux and macOS (`install.sh` with SHA-256 verification) and `cargo binstall` activate when the `v0.2.0` GitHub Release is tagged.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/david-engelmann/paceghost/main/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+```sh
+cargo binstall paceghost
+```
+
 ## Testing
 
 The local gate is cargo test, cargo fmt --check, and cargo clippy --all-targets -- -D warnings, run from the repo root. CI runs the same commands.
@@ -81,7 +155,7 @@ One pin in the suite, the closed stream pin in rust/tests/test_cli_widths.rs, op
 
 ## Quickstart
 
-Run the reign command over the example meet that stands in the repo.
+From a repository checkout, run the reign command over the example meet that stands in the repo.
 
 ```text
 $ paceghost reign examples/meet.json
@@ -118,9 +192,9 @@ A recorded run file holds one run, as the shipped example at examples/operator-r
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/paceghost-architecture-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/media/paceghost-architecture-light.svg">
-    <img alt="paceghost architecture" src="docs/media/paceghost-architecture-light.svg" width="880">
+    <source media="(prefers-color-scheme: dark)" srcset="media/paceghost-architecture-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="media/paceghost-architecture-light.svg">
+    <img alt="paceghost architecture" src="media/paceghost-architecture-light.svg" width="880">
   </picture>
 </p>
 
@@ -787,11 +861,18 @@ width counts, marks walked 16, marks with another standing 15, days 3, narrowest
 
 ## Status
 
-Seeded in October 2026. Setup has landed, and Rounds 1 to 34 have closed, with all slices merged on main. Part of the Spectacle line in the 39 repo storefront perfection programme.
+Seeded in October 2026. Setup has landed, and Rounds 1 to 38 have closed, with all slices merged on main. Part of the Spectacle line in the 39 repo storefront perfection programme.
 
 ## Programme status
 
-- Closed perfection rounds, 34 of 100. A round counts only when a full cycle of work, audit, review, red team, and approval has closed. Seeding and setup are not rounds.
+- Closed perfection rounds, 38 of 100. A round counts only when a full cycle of work, audit, review, red team, and approval has closed. Seeding and setup are not rounds.
+
+- The Rust port has landed. It carries the behavior the Python package carried, checked against the same goldens, and the Python tree stands removed under PORT-10.
+- Local gate, cargo test, cargo fmt --check, and cargo clippy --all-targets -- -D warnings. CI runs the same commands.
+
+<details>
+<summary>Verification and round closure ledger (Rounds 1 to 38)</summary>
+
 - Contract, SETUP-1 to SETUP-4 and PG-1 to PG-8 met. PG-1 to PG-4 stand in full form in CONTRACT.md with the Round 1 repair amendments, and Round 1 closed on the merged slice 2 after three reviews, a repair pass, and an approving re-review. PG-5 and PG-6 stand in full form with the Round 2 repair amendment.
 - Contract, PG-7 and PG-8 met. They stand in full form in CONTRACT.md, and Round 3 closed on the merged slice 4 after three reviews, a repair pass, and an approving re-review.
 - Contract, PG-9 and PG-10 met. They stand in full form in CONTRACT.md with the Round 4 repair amendments, and Round 4 closed on the merged slice 5 after three reviews, a repair pass, and an approving re-review.
@@ -847,6 +928,10 @@ Seeded in October 2026. Setup has landed, and Rounds 1 to 34 have closed, with a
 - Contract, PG-65 and PG-66 met, the two standing in full form in CONTRACT.md under the Round 32 obligations, PG-65 standing as the paragraph text extension over the guarded sections and PG-66 as the extension record of the guarded sections' texts beside it, its sixty five legs standing executed whole at their computed seats under the red team's execution after the slice landed, no cut of a guarded section's standing texts passing whole on the form anywhere, the round standing closed under the rule of PG-66 on that execution. The slice standing as pull request 76 merged at 8123f189 with main's tree standing verified equal to the slice tree a0c67f95 and the census standing at 971. The spec review approving the slice whole at no finding against it, one Minor standing against the design record, the note and its report stating the base commit at a hash that stands nowhere on the remote with two parents where the remote's main stands at the true base commit single parented on the Round 31 closure, the tree the note charges standing byte identical to the tree that main carries, with nothing standing against the build record. The standards review approving with findings at one Observation, the Observation standing priced in the open and not charged, the helper section_span repeating the opening shape of the standing helper subsection_span, the shared head standing as the seat PG-65's own text prices and the two helpers parting at the seat the extension exists for, one Minor standing against the design record at the same base commit seat the spec review records, with nothing standing against the build record. The red team approving the slice whole at no finding against it across its three seatings, its verdict standing seated at the third, the sixty five legs standing executed whole at their computed seats as the opening movement states, three Minors standing against the design record, the base commit's stated identity at the seat the other axes record, the thirty texts standing measured at 24,096 characters under the join measure at the base against the note's printed 24,097 with the fixture paragraph of Round 27 at 9,591 against its printed 9,592, the whole parting standing at the Round 31 fixture span at the file's end, and candidate leg B standing computed at 968 passed and 3 failed against its executed 967 passed and 4 failed, the fourth fall standing at the obligations pin of Round 31, the design's own priced position seat standing omitted from the computation, and one Minor standing against the build record, its fourth section claiming the join measure's exactness in sum at the base against its own fifth section's measure of 338 characters at that seat. CodeRabbit returning a summary comment on the slice stating no actionable comments, no inline comment standing on the pull request and no finding standing from it. The cure's tightness standing verified at the red team's desk, the thirty texts standing re-derived over the head contract seat by seat under the helper's join measure, the spans of the guarded sections standing re-derived under both measures, the discrimination standing re-summed at 65 legs with no dud, and the census standing recounted at 971 over the head tree. PG-66's paragraph standing restated to its executed form at this closure under the swap its own text states, the swap standing named in the closure's report, its whole span literal standing restated beside it in the born obligations pin. The two executions the verdict lane left carried standing carried again at this closure on the write fault, the whole run of the Round 27 fixture leg standing attempted four times at this seating in its own fresh target directories, every attempt standing refused at the build on the fault's signatures with no test standing executed and no assertion standing fallen, and its staging standing refused whole across this seating's copy passes, the hosted gate on the closure head standing as the verdict of record in their place. The records items standing carried forward named with no cure charged, the design note's eighth section carrying the setup obligations preamble standing read at 13 sentences under the design desk's grain against the 22 the Round 30 note states for that section's body, and the design record's and the build record's Minors standing as their reviews record them for the errata queue. And FIX-PG-21 standing free and unspent through the round.
 - Contract, PG-67 and PG-68 met, the two standing in full form in CONTRACT.md under the Round 33 obligations, PG-67 standing as the guarded form cure over the sections of Rounds 13 through 21 and PG-68 as the cure record of those sections beside it, its one hundred and two legs standing executed in four of their seats at this closure and carried in the remaining ninety eight under the write fault, the carrying standing charged forward from this close exactly as the evidence leaves it, the round standing closed on the counted fault evidence with the hosted gate as the verdict of record for every carried leg. The slice standing as pull request 80 merged at a76ecf92 with main's tree standing verified equal to the repaired slice tree 8abe17cd and the census standing at 973. The spec review approving the slice whole at no finding against it, one Minor standing against the design record, the guarded cohort figure standing at twenty in the note's first and third sections against the twenty one the contract's own precedent seats fix, and one Minor standing against the build record, the warm up's carrying standing honestly named at every place it touches and discharged on the build report's counted fault evidence with the hosted gate as verdict of record. The standards review approving at no finding against the slice, the design record, or the build record, its reading of the CodeRabbit comment standing as its one dispute, the comment's proposed figure standing at no place in the slice's texts at its seat. The red team approving with one Major standing against the slice and the design record at the same seat, PG-67's closing sentence and the born pin's matching literal stating the cohort at twenty sections where PG-63 states ten at Round 31's close and PG-65 eleven at Round 32's close in the identical sentence form, the stating round's own section standing inside the count at both seats, so the figure stands checkable false from the contract's own text alone, the Major standing cured in the slice by the repair commit c7ab2b83 restating the one word in the contract and in the pin's literal together, and the cure standing re-verified entire at no residual finding, the figure standing at twenty one in both texts at the repaired head. CodeRabbit returning one inline comment on the slice, standing valid as the same figure at its seat and cured in the same repair, its style notes standing as no defect under the family's standing prose form and dismissed silently. The cure's tightness standing verified at the red team's desk, the witness form standing verified pin by pin over the nine restated pins and the born pin, the enumeration's figures standing re-derived whole, the eighteen obligations at 433 sentences and the twenty seven standing texts at 162 sentences and 37,070 characters, the position seat standing at its exact measure, and the discrimination standing re-derived by an independent mirror over the slice's own pins at one hundred and eight evaluations with no deviation. PG-68's paragraph standing in its carried form whole at this closure, no swap standing made, its text and its whole span literal standing as the slice left them, the execution and the swap standing charged forward beside the legs themselves. The executions standing run at this closure in the design record's order, the fault free whole run of the Round 27 fixture leg standing executed at its computed seat of 970 passed and one failed after its carrying across two closures, the fresh extraction gate standing at 971 passed and none failed over the base tree, the base gate and the form gate standing whole at 971 passed and none failed and at 973 passed and none failed, the cuts of PG-27, of PG-28, and of the preamble in the Round 13 section standing executed whole on the base at 971 passed and none failed each, and the cut of PG-27 in the Round 13 section standing executed on the form at 972 passed and one failed at the obligations pin of Round 13 alone, the remaining ninety eight legs of the record standing carried named at their counted attempts in the closure's report beside the two candidate legs and the fresh extraction gate over the slice head standing carried at five counted attempts each, no leg standing fallen anywhere but its computed seat at any execution of this closure and the stopping rule of PG-68 standing unfired. The records items standing carried forward named with no cure charged, the design note's first and third sections and the design report's fourth section carrying the cohort figure of twenty as written, the shipped seats standing cured by the repair, and the Round 32 design record's and build record's items standing in the errata queue as their reviews record them. And FIX-PG-21 standing free and unspent through the round.
 - Contract, PG-69 and PG-70 met, the two standing in full form in CONTRACT.md under the Round 34 obligations, PG-69 standing as the guarded form cure over the sections of Rounds 1 through 12, its twelve obligations pins standing born in the guarded form at the slice and asserting their sections whole, and PG-70 as the cure record of those sections beside it, its one hundred and twenty eight legs standing carried unexecuted whole under the write fault beside the inherited ledger of PG-68 standing carried whole again, no leg of either record standing executed at the build or at this closure, the round standing closed on the counted fault evidence with the hosted gate as the verdict of record for every carried leg. The slice standing as pull request 85 merged at 1074dba6 with main's tree standing verified equal to the repaired slice tree 8ff682c6 and the census standing at 987. The spec review approving the slice with two Minors, each a form parting against an express charge of the design, the born block standing seated between the Round 13 pin and its standing head comment so the comment headed the round one born pin and the Round 13 pin stood bare, and the standing line standing appended after the slice line in place of its charged seat at the standing run's end, both Minors standing cured entire in the slice by the two repair commits, each a pure line move proven at its seat, and the cure standing re-verified entire at no residual finding, one Minor standing against the design record, its sixth section's summary sentence stating the inherited ledger's per leg attempts at one hundred and twenty eight where its own itemization sums to one hundred and sixteen, and one Observation standing against the build record, the fresh extraction gate standing executed in place over the verified extraction in place of a materialized copy, its substance standing verified whole at the reviews' hands. The standards review approving at no finding against the slice or the design record and one Observation against the build record, its corrections standing in later sections in the family's append only form. The red team approving with one Observation against the slice, the cure record standing unexecuted in its carried form under the design's own carried course, and two Observations against the build record, the per attempt refusal evidence standing unbanked on disk with the discharge resting on the state files' structure and the lanes' narrated probes, and the inherited figure of one hundred and sixteen standing reconciled only beside the Round 33 closure ledger's itemization. CodeRabbit returning four inline comments on the slice, each a Minor quick win in the setup file, each standing dismissed in the build record under the owner's standing disposition, the born pins standing in the design's charged witness form, priced and executed at the reviews' hands, and no argument standing posted. The hunt standing carried on the counted fault evidence of the build record, the driver standing under supervision with its state files standing at done empty and deviation null in both phases at this closure's read, the first leg of the first phase, the surface cut of the Round 13 section on the base, standing at 5,471 counted attempts with the phase's attempts standing at 5,585 in sum and the second phase standing at five counted attempts over four legs with its remaining legs at none, every refusal standing a fault signature at the materialize seat, no totals standing parted and no set standing deviated at any completed run, there standing none, and the stopping rules of PG-68 and PG-70 standing unfired. The candidate leg of the status step standing executed at this closure as a first execution over the base tree the round opens from, at 983 passed and 4 failed, its falls standing at the obligations pin of Round 34 as born, the status pin of Round 34 as born, the round four status pin on its restated count, and the obligations pin of Round 33 on its refreshed fixture literal, exactly its computed set, every fall standing by assertion at its pin's own seat and no fault fall standing beside the set, its sibling candidate leg of the tests step standing carried at one counted attempt. The paragraphs of PG-70 and of PG-68 standing in their carried forms whole at this closure, no swap standing made, their texts and their whole span literals standing as the slice left them, the executions and the swaps standing charged forward beside the legs themselves. The records items standing carried forward named with no cure charged, the design record's sixth section figure standing as written, the build record's Observations standing as their reviews record them, and the slice's carried posture standing as the round's open record. And FIX-PG-22 standing free and unspent through the round.
+- Contract, PG-71 and PG-72 met, the two standing in full form in CONTRACT.md under the Round 35 obligations, PG-71 standing as the guarded form cure over the amendment sections, its eleven amendment pins standing born in the guarded form at the slice and asserting their sections whole, the obligations pin of Round 17 standing restated over the body of FIX-PG-16 inside its section and the obligations pin of Round 34 standing on its one refreshed fixture literal, and PG-72 as the cure record of those sections beside it, its seventy four legs standing in their split form at this closure, the control leg and the form cut of the first sentence of FIX-PG-1 standing executed at the build at their computed seats, six proof legs of the base direction standing executed at the design desk at theirs, and the remaining sixty six legs standing carried unexecuted under the write fault, beside the inherited ledger of PG-68 standing carried in part again, four of its one hundred and two legs standing executed at the build at their computed seats and its remaining ninety eight standing carried at their counted attempts, and the cure record of PG-70 standing carried whole again, no leg of it standing executed at any seat of the round, no swap of any of the three records standing fired at any seat, the round standing closed on the counted fault evidence with the hosted gate as the verdict of record for every carried leg. The slice standing as pull request 89 merged at 6dd93db3 with main's tree standing verified equal to the reviewed slice tree 58168041 and the census standing at 1,000. The spec review approving the slice at no finding against it, two Minors standing against the design record, the standing and slice lines standing two high in its fifth section's figures against its own persisted forms, and the born pins' label loop form standing unpriced against the crate's lint gate, the parting standing cured on the slice by the one repair commit, and one Observation standing against the build record, its closing summary compressing the design desk's executions of the round's own family. The standards review approving with one Observation against the slice, the eleven born pins standing in two binding forms for the one label assertion, the direct form at the seven single body pins standing forced by the lint and stated in the open, one Observation standing against the design record, and one against the build record. The red team approving with one Observation against the slice, the carried posture itself standing as the design's own carried course followed and disclosed in the open, one Minor standing against the design record on the same two figures, and one Observation standing against the build record, the per attempt refusal lines for the first leg's last three counted attempts standing unbanked on disk, the unbanked gap of the round before standing narrowed to those attempts with no figure standing wrong. The repair standing as one commit on the slice, restating the seven single body amendment pins' label assertions in the direct form the lint prescribes, confined to exactly seven hunks with no assertion, span, or census standing moved, the suite standing green whole over the repaired head and both hosted gates standing at success on it. CodeRabbit returning no inline comment on the slice, its disposition standing empty at the owner's own read. The hunt standing carried on the counted fault evidence of the build record, its state files standing at done empty and deviation null in both phases at this closure's read, the first phase standing at one hundred and sixty four legs with attempts summing to 5,587, its first leg, the surface cut of the Round 13 section on the base, standing at 5,473 counted attempts, and the second phase standing at seventy one legs with five counted attempts over four legs, every refusal standing a fault signature at the materialize seat, no totals standing parted and no set standing deviated at any completed run, and the stopping rules of PG-68, of PG-70, and of PG-72 standing unfired. The candidate leg of the status step standing executed at this closure as a first execution over the base tree the round opens from, at 996 passed and 4 failed, its falls standing at the obligations pin of Round 35 standing born, the status pin of Round 35 standing born, the round four status pin on its restated count, and the obligations pin of Round 34 on its refreshed fixture literal, exactly its computed set, every fall standing by assertion at its pin's own seat and no fault fall standing beside the set, its sibling candidates standing executed at the build, candidate A at 997 passed and one failed at the obligations pin of Round 34 alone and candidate B at 996 passed and four failed at its four computed pins. The paragraphs of PG-72, of PG-70, and of PG-68 standing in their carried forms whole at this closure, no swap standing made, their texts and their whole span literals standing as the slice left them, the executions and the swaps standing charged forward beside the legs themselves. The records items standing carried forward named with no cure charged, the design record's two Minors standing as written, the slice's two binding forms standing as its open record, the narrowed unbanked attempts standing as the hunt's open record, and the carried posture standing as the round's open record. And FIX-PG-22 standing free and unspent through the round.
+- Contract, PG-73 and PG-74 met, the two standing in full form in CONTRACT.md under the Round 36 obligations, PG-73 standing as the guarded form cure over the port section and PG-74 as the cure record of that section beside it, its thirty four legs standing executed whole at their computed seats, the assembled contract standing at 491,259 characters and parting from the design record's persisted assembly in the paragraph of PG-74 alone, the round standing closed under the rule of PG-74. The owner's dismissal of CodeRabbit finding 4732481805 on pull request 94 stands recorded here, the finding asking the obligations to state forty eight guarded sections, where PG-73's own text states the guarded sections standing at forty seven at this round's close, the thirty five sections of the rounds, the eleven sections of repair amendments, and the port section, the port pin's census assertion agreeing, the suite standing green whole at the slice head on that text, and the finding's forty eight resting on counting thirty six round sections where the contract's census stands at thirty five.
+- Contract, PG-75 and PG-76 met, the two standing in full form in CONTRACT.md under the Round 37 obligations, PG-75 standing as the guarded form cure over the stub form section and PG-76 as the cure record of that section beside it, its twenty two legs standing executed whole at their computed seats, four of them standing proven in their base direction at the design desk and eighteen of them standing as first executions at the warm up of the build beside candidate A, the assembled contract standing at 501,475 characters and parting from the design record's persisted assembly at 501,113 characters in the paragraph of PG-76 alone, that paragraph standing at 3,998 characters against the 3,636 of its carried form, the round standing closed under the rule of PG-76. The three reviews of the slice stand approving whole, the spec fidelity review approving the slice diff at no finding and the build record with two Observations, the first seating's parted setup figure and the hosted sentence naming fewer runs than the head's full list, the standards review approving the slice diff at no finding and the build record with one Observation on the same hosted sentence, and the red team approving the slice diff at no finding and the build record with one Observation on the parted setup figure. CodeRabbit finding 4746742162 on pull request 98 stands cured inside the slice, the finding claiming that a subsection planted inside the stub form section fails on the span equality of the stub pin and never reaches its census, against the failure seat PG-75 states for it, the owner's verification lane confirming the finding at the interior seat it names, the cure standing as one added commit seating the pin's census assertion before its span equality, and the cure re-verification grading the cure CURED ENTIRE at no finding, the interior plant now failing on the census as PG-75 states, a sentence cut still failing on the span equality, and the end seat standing unmoved. The owner's dismissal of CodeRabbit finding 4733679279 on pull request 96 stands recorded here, the finding attacking the release installer form the storefront fold carried in from the launch draft, that installer resolving to a v0.1.0 release carrying no assets, the form failing today only because the v0.2.0 tags and cargo publish stand held for David's explicit sign-off with the release workflow standing ready and dry-run verified, the same form standing in the other four repos' READMEs. The owner's dismissal of CodeRabbit finding 4733679281 on pull request 96 stands recorded here, the finding attacking the cargo binstall form the fold carried in from the launch draft, that form naming the paceghost crate standing unpublished today for the same held reason, with the release workflow standing ready and dry-run verified.
+- Contract, PG-77 and PG-78 met, the two standing in full form in CONTRACT.md under the Round 38 obligations, PG-77 standing as the guarded form cure over the setup obligations section and PG-78 as the cure record of that section beside it, its twenty legs standing executed whole at their computed seats, seven of them standing proven in their base direction at the design desk, the four cuts of the descriptive sentences of the bullets of SETUP-1 through SETUP-4 passing the whole suite whole, the subsection planted at the end of the setup obligations section passing whole, the section heading standing renamed passing whole, and the bullet of SETUP-1 standing removed whole falling at the standing setup pin alone on its label check, and thirteen of them standing as first executions at the warm up of the build beside candidate A, the four cuts of the same sentences falling at the setup pin born under PG-77 alone on its span equality, the subsection planted at the end of the section falling at that pin alone on its census, the section heading standing renamed falling at that pin alone on its heading assertion, the bullet of SETUP-1 standing removed whole falling at that pin alone on its span equality, the removal standing at its executed seat against the two pins its first pricing carried, the label of SETUP-1 standing at four places in the assembled contract with three standing once the bullet stands removed, so the standing pin's label check passes over the form, the three cuts of the Round 38 section's own texts, its preamble, its command line surface paragraph, and its generated fixture family paragraph, falling at the obligations pin of Round 38 alone, the two boundary legs over the reading note, a cut of its first sentence and a subsection planted at its end, passing the whole suite whole, and the control cut of PG-75 falling at the obligations pin of Round 37 alone, the assembled contract standing at 512,129 characters and parting from the design record's persisted assembly at 511,659 characters in the paragraph of PG-78 alone, that paragraph standing at 4,040 characters against the 3,570 of its carried form, the round standing closed under the rule of PG-78. cand38-status stands executed whole as a first execution at exactly its computed set of four, the obligations pin of Round 38 falling on its absent section, the obligations pin of Round 37 falling on its refreshed fixture literal, the fixture span of the Round 37 section standing at 329 characters in the contract the round opened from against the 330 the slice seats, the status pin of Round 38 falling on its absent standing and slice lines, and the status pin of round four falling on its restated count alone. The three reviews of the slice stand approving, the spec fidelity review approving the slice diff at no finding and the build record with one Observation on the hosted sentence naming fewer runs than the head's full list, the standards review approving the slice diff at no finding and the build record with one Observation on the same hosted sentence, and the red team approving the slice diff with one Minor and the build record with one Minor and one Observation on the same hosted sentence, the Minor standing at the parted figure of the label of SETUP-1, the form direction sentence of PG-78 as swapped stating the label at three further places in the section's own texts beside the bullet and the fourth section of the build record stating the label at four places in the assembled contract with three standing after the removal, where the executed contract the slice ships carries the label at five further places beside the bullet, six places in the contract in all, with five standing after the removal, the correction the record adopts standing confirmed by re-execution over the shipped tree at exactly its corrected seat, the born pin alone, the parted figures moving no pin, no leg, and no gate, and the cure of the figure standing charged to the desk of Round 39, this closure's diff standing at README.md and the setup file alone. The owner's dismissal of CodeRabbit finding 4760976353 on pull request 103 stands recorded here, the finding standing as a Minor at the Round 38 standing line and attacking that line's open form for stating the twenty legs of PG-78 standing carried unexecuted under the write fault beside the slice line below it stating the record executed whole, the standing line seating the persisted open form of the design verbatim, the family's charged slice-head posture, asserted whole by the status pin, the identical posture standing clean at the Round 37 slice head and the identical species standing dismissed by the owner on stickler finding 4750300235 on pull request 148 of that repo, and restating the line inside the slice breaking the pin that asserts it whole and the priced restatement of this closure, so the finding stands dismissed.
 - Slice 24 has landed. It carries the midhinge reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, the midhinge standing held after it by the field behind its holder, the mean of the lower quartile standing and the upper quartile standing of that field, and the midhinge margin by which the record stands ahead of that standing, and the midhinge command, with the golden midhinge readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the midhinge standing after each mark, and the seeded generated fixture family extended to the midhinge reading, and the README midhinge section.
 - Slice 25 has landed. It carries the midrange reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, the midrange standing held after it by the field behind its holder, the mean of the nearest standing and the farthest standing of that field, and the midrange margin by which the record stands ahead of that standing, and the midrange command, with the golden midrange readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the midrange standing after each mark, and the seeded generated fixture family extended to the midrange reading, and the README midrange section.
 - Slice 26 has landed. It carries the width reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, and the field width held after it by the field behind its holder, the farthest standing less the nearest standing of that field, and the width command, with the golden width readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the field width after each mark, and the seeded generated fixture family extended to the width reading, and the README width section.
@@ -859,9 +944,13 @@ Seeded in October 2026. Setup has landed, and Rounds 1 to 34 have closed, with a
 - Slice 33 has landed. It carries the paragraph text extension of PG-65, the obligations pins of Rounds 22 through 31 standing restated to assert their sections' standing texts whole, and the extension record of PG-66 over the guarded sections' texts standing executed whole at its computed seats, with no reading and no command added.
 - Slice 34 has landed. It carries the guarded form cure of PG-67, the obligations pins of Rounds 13 through 21 standing restated to assert their sections whole, and the cure record of PG-68 over those sections standing executed in four of its one hundred and two legs and carried in the rest, with no reading and no command added.
 - Slice 35 has landed. It carries the guarded form cure of PG-69, the obligations pins of Rounds 1 through 12 standing born to assert their sections whole, and the cure record of PG-70 over those sections standing carried under the write fault, with no reading and no command added.
-- The Rust port has landed. It carries the behavior the Python package carried, checked against the same goldens, and the Python tree stands removed under PORT-10.
-- Local gate, cargo test, cargo fmt --check, and cargo clippy --all-targets -- -D warnings. CI runs the same commands.
+- Slice 36 has landed. It carries the guarded form cure of PG-71, the amendment pins standing born to assert the amendment sections whole and the pin of Round 17 standing restated over FIX-PG-16, and the cure record of PG-72 over those sections standing carried in part under the write fault, its control leg and the cut of the first sentence of FIX-PG-1 standing executed at their computed seats, with no reading and no command added.
+- Slice 37 has landed. It carries the guarded form cure of PG-73, the port pin standing born to assert the port section whole, and the cure record of PG-74 over that section standing executed whole at its computed seats, with no reading and no command added.
+- Slice 38 has landed. It carries the guarded form cure of PG-75, the stub pin standing born to assert the stub form section whole, and the cure record of PG-76 over that section standing executed whole at its computed seats, with no reading and no command added.
+- Slice 39 has landed. It carries the guarded form cure of PG-77, the setup pin standing born to assert the setup obligations section whole, and the cure record of PG-78 over that section standing executed whole at its computed seats, with no reading and no command added.
 
-## Licence
+</details>
 
-MIT. See LICENSE.
+## License
+
+MIT. See [LICENSE](../LICENSE).
