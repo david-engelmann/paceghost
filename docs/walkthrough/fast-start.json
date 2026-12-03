@@ -1,0 +1,21 @@
+{
+  "task": "draft the weekly summary",
+  "window_seconds": 1800,
+  "runner": "fast start",
+  "recorded_at": "2026-02-03",
+  "total_seconds": 1500,
+  "splits": [
+    {
+      "phase": "plan",
+      "elapsed_seconds": 180
+    },
+    {
+      "phase": "draft",
+      "elapsed_seconds": 840
+    },
+    {
+      "phase": "polish",
+      "elapsed_seconds": 1500
+    }
+  ]
+}

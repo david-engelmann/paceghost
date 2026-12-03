@@ -1,0 +1,4 @@
+ghost for task draft the weekly summary
+runner standing ghost
+recorded_at 2026-02-02
+total_seconds 1320

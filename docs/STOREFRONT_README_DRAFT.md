@@ -27,6 +27,7 @@ reign counts, marks walked 16, spells 5, holders 3, longest spell 7 marks held b
 
 <p align="center">
   <a href="THESIS.md">Thesis</a> ·
+  <a href="WRITEUP.md">Write-up</a> ·
   <a href="README.md">Docs</a> ·
   <a href="GUIDE.md">Guide</a> ·
   <a href="COOKBOOK.md">Cookbook</a> ·
@@ -108,6 +109,8 @@ The full searchable handbook is published at [david-engelmann.github.io/paceghos
 | Document | What it covers |
 | --- | --- |
 | [docs/THESIS.md](THESIS.md) | Why exact rational burn telemetry and standing ghosts tame rolling token windows |
+| [docs/WRITEUP.md](WRITEUP.md) | The problem, why it matters, how ghost and split rules work, and captured real runs |
+| [docs/walkthrough/README.md](walkthrough/README.md) | Four walkthrough recordings (`standing-ghost`, `fast-start`, `dead-heat`, `over-the-window`) and verification loop |
 | [docs/README.md](README.md) | The documentation map and design guarantees |
 | [docs/GUIDE.md](GUIDE.md) | Installation, 60-second walkthrough, input schemas, and the 27-command matrix |
 | [docs/COOKBOOK.md](COOKBOOK.md) | Five-tool Spectacle pipeline and the reusable GitHub Action |
@@ -136,10 +139,10 @@ cargo build --release
 
 The build leaves the binary at target/release/paceghost. To install the command on your PATH, run cargo install --path . in the clone.
 
-Prebuilt release binaries on Linux and macOS (`install.sh`) activate when the `v0.2.0` GitHub Release is tagged, and `cargo binstall` activates once `v0.2.0` is also published to crates.io.
+Prebuilt `v0.2.0` release binaries on Linux and macOS install with `SHA256SUMS` verification via `install.sh`, and `cargo binstall` activates once `v0.2.0` is also published to crates.io.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/david-engelmann/paceghost/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/david-engelmann/paceghost/main/install.sh | sh -s -- --version v0.2.0
 export PATH="$HOME/.local/bin:$PATH"
 ```
 

@@ -1,0 +1,10 @@
+task draft the weekly summary
+runner over the window
+recorded_at 2026-02-05
+window_seconds 1200
+total_seconds 1500
+splits 3
+split plan at 300 seconds
+split draft at 900 seconds
+split polish at 1500 seconds
+window, this run ran 300 seconds past its window

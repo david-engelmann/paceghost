@@ -19,6 +19,8 @@ Paceghost is a command line tool that reads recorded task runs and field days fr
 | Document | What it covers |
 | --- | --- |
 | [THESIS.md](THESIS.md) | Architectural thesis for deterministic multi-agent orchestration and the Spectacle Line |
+| [WRITEUP.md](WRITEUP.md) | The problem, why it matters, how the readings work, and results captured from real runs with the commands that reproduce them |
+| [walkthrough/](walkthrough/README.md) | Four recordings (`standing-ghost`, `fast-start`, `dead-heat`, `over-the-window`) and the loop that checks each output byte for byte |
 | [GUIDE.md](GUIDE.md) | Installation, 60-second walkthrough, categorized command matrix, and multi-agent pipeline recipes |
 | [COOKBOOK.md](COOKBOOK.md) | Five-stage closed-loop Spectacle pipeline (`myriad` -> `grandjury` -> `deadheat` -> `stickler` -> `paceghost`), reusable GitHub Action, and `man` page |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Four-stage processing pipeline, module map, exact arithmetic guarantees, and input fencing |
@@ -35,6 +37,8 @@ Paceghost is a command line tool that reads recorded task runs and field days fr
 | [../action.yml](../action.yml) | Root composite GitHub Action for installing and running checks in CI workflows |
 | [../CONTRACT.md](../CONTRACT.md) | Normative behavioural specification and numbered round obligations |
 | [../CHANGELOG.md](../CHANGELOG.md) | Release history and packaging milestones |
+| [media/paceghost-ghost-light.svg](media/paceghost-ghost-light.svg) | Captured output of `paceghost ghost examples/operator-run.json examples/night-fork-run.json` |
+| [media/paceghost-race-light.svg](media/paceghost-race-light.svg) | Captured output of `paceghost race examples/operator-run.json examples/night-fork-run.json` |
 
 ## Design Guarantees
 
