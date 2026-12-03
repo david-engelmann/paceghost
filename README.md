@@ -2,6 +2,57 @@
 
 Paceghost is a command line tool that reads recorded task runs and field days from local files and prints reports over them.
 
+A recorded run names a task and a runner and carries a usage window, a total time, and timed splits for its phases. A field day is a set of recorded runs inside one window, and a meet is three or more field days read as one record progression. The tool runs nothing and schedules nothing. Every report is computed from recordings that already exist on disk, and the same input files always print the same reports.
+
+[![ci](https://github.com/david-engelmann/paceghost/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/paceghost/actions/workflows/ci.yml)
+
+```text
+$ paceghost reign examples/meet.json
+meet reign, 3 days
+spell, operator, first mark at 300 seconds on the first day, last mark at 400 seconds on the first day, 2 marks
+spell, dawn fork, first mark at 600 seconds on the first day, last mark at 600 seconds on the first day, 1 marks
+spell, operator, first mark at 700 seconds on the first day, last mark at 700 seconds on the first day, 1 marks
+spell, night fork, first mark at 900 seconds on the first day, last mark at 300 seconds on the second day, 5 marks
+spell, dawn fork, first mark at 400 seconds on the second day, last mark at 600 seconds on the third day, 7 marks
+reign counts, marks walked 16, spells 5, holders 3, longest spell 7 marks held by dawn fork
+```
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/paceghost-lockup-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/paceghost-lockup-light.svg">
+    <img alt="paceghost" src="docs/media/paceghost-lockup-light.svg" width="360">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="docs/README.md">Docs</a> ·
+  <a href="docs/GUIDE.md">Guide</a> ·
+  <a href="docs/COOKBOOK.md">Cookbook</a> ·
+  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+  <a href="docs/COMPARISON.md">Comparison</a> ·
+  <a href="docs/PERFORMANCE.md">Performance</a> ·
+  <a href="docs/FAQ.md">FAQ</a> ·
+  <a href="schemas/">Schemas</a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/paceghost-hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/paceghost-hero-light.svg">
+    <img alt="paceghost hero overview" src="docs/media/paceghost-hero-light.svg" width="880">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/spectacle-arc-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/spectacle-arc-light.svg">
+    <img alt="Spectacle Line ecosystem map" src="docs/media/spectacle-arc-light.svg" width="880">
+  </picture>
+</p>
+
+
 ## 30-second run
 
 Clone the repository, build it, and ask for the standing ghost of a task over two recorded runs. The ghost is the recorded run with the lowest total, so the night fork run at 1320 seconds stands over the operator run at 1500.
@@ -53,57 +104,6 @@ Paceghost is one tool in the Spectacle line. Each tool reads recorded files offl
 - [examples/](examples/README.md) lists the committed recordings and the output each command prints for them.
 - [docs/media/](docs/media/paceghost-ghost-light.svg) holds a captured run of the ghost command shown above.
 - [CONTRACT.md](CONTRACT.md) specifies every input form and every report.
-
-A recorded run names a task and a runner and carries a usage window, a total time, and timed splits for its phases. A field day is a set of recorded runs inside one window, and a meet is three or more field days read as one record progression. The tool runs nothing and schedules nothing. Every report is computed from recordings that already exist on disk, and the same input files always print the same reports.
-
-[![ci](https://github.com/david-engelmann/paceghost/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/paceghost/actions/workflows/ci.yml)
-
-```text
-$ paceghost reign examples/meet.json
-meet reign, 3 days
-spell, operator, first mark at 300 seconds on the first day, last mark at 400 seconds on the first day, 2 marks
-spell, dawn fork, first mark at 600 seconds on the first day, last mark at 600 seconds on the first day, 1 marks
-spell, operator, first mark at 700 seconds on the first day, last mark at 700 seconds on the first day, 1 marks
-spell, night fork, first mark at 900 seconds on the first day, last mark at 300 seconds on the second day, 5 marks
-spell, dawn fork, first mark at 400 seconds on the second day, last mark at 600 seconds on the third day, 7 marks
-reign counts, marks walked 16, spells 5, holders 3, longest spell 7 marks held by dawn fork
-```
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/paceghost-lockup-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/media/paceghost-lockup-light.svg">
-    <img alt="paceghost" src="docs/media/paceghost-lockup-light.svg" width="360">
-  </picture>
-</p>
-
-<p align="center">
-  <a href="docs/README.md">Docs</a> ·
-  <a href="docs/GUIDE.md">Guide</a> ·
-  <a href="docs/COOKBOOK.md">Cookbook</a> ·
-  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
-  <a href="docs/COMPARISON.md">Comparison</a> ·
-  <a href="docs/PERFORMANCE.md">Performance</a> ·
-  <a href="docs/FAQ.md">FAQ</a> ·
-  <a href="schemas/">Schemas</a>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/paceghost-hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/media/paceghost-hero-light.svg">
-    <img alt="paceghost hero overview" src="docs/media/paceghost-hero-light.svg" width="880">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/spectacle-arc-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/media/spectacle-arc-light.svg">
-    <img alt="Spectacle Line ecosystem map" src="docs/media/spectacle-arc-light.svg" width="880">
-  </picture>
-</p>
-
 
 ## Install
 
