@@ -79,6 +79,28 @@ total_seconds 1320
   </picture>
 </p>
 
+The same two recordings can be raced split by split. The night fork run finishes each phase earlier and finishes 180 seconds ahead.
+
+```sh
+./target/debug/paceghost race examples/operator-run.json examples/night-fork-run.json
+```
+
+```text
+plan ahead by 60 seconds
+draft ahead by 120 seconds
+polish ahead by 180 seconds
+window, the live run finished inside its window with 480 seconds to spare
+finish ahead by 180 seconds
+```
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/paceghost-race-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/paceghost-race-light.svg">
+    <img alt="paceghost race of two recorded runs, captured from the command above" src="docs/media/paceghost-race-light.svg" width="880">
+  </picture>
+</p>
+
 ## Scope and boundaries
 
 | paceghost does | paceghost does not |
@@ -102,7 +124,7 @@ Paceghost is one tool in the Spectacle line. Each tool reads recorded files offl
 
 - [docs/README.md](docs/README.md) is the documentation map, with the guide, cookbook, architecture, comparison, performance, and FAQ pages.
 - [examples/](examples/README.md) lists the committed recordings and the output each command prints for them.
-- [docs/media/](docs/media/paceghost-ghost-light.svg) holds a captured run of the ghost command shown above.
+- [docs/media/](docs/media/paceghost-ghost-light.svg) holds captured runs of the ghost and race commands shown above.
 - [CONTRACT.md](CONTRACT.md) specifies every input form and every report.
 
 ## Install
