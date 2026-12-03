@@ -208,6 +208,8 @@ fn test_the_range_command_stands_in_the_command_surface() {
 // on this machine, and the hosted gate is its deciding
 // read.
 
+// Scoped to Unix because std::os::unix::fs::FileTypeExt and /dev/full are Unix-only; Linux CI runs the full pin.
+#[cfg(unix)]
 #[test]
 fn test_the_range_command_against_a_closed_output_stream() {
     use std::os::unix::fs::FileTypeExt;

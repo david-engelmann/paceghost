@@ -280,6 +280,8 @@ fn test_the_quartiles_command_prints_what_meet_prints_for_a_malformed_meet() {
 // stands in the built pin 31's third part and is not
 // duplicated here.
 
+// Scoped to Unix because std::os::unix::fs::FileTypeExt and /dev/full are Unix-only; Linux CI runs the full pin.
+#[cfg(unix)]
 #[test]
 fn test_the_quartiles_command_against_a_closed_output_stream() {
     use std::os::unix::fs::FileTypeExt;
