@@ -10,20 +10,24 @@ if [ -n "${PACEGHOST:-}" ]; then
   fi
 else
   target_dir="${CARGO_TARGET_DIR:-./target}"
-  if [ -x "$target_dir/release/paceghost" ]; then
-    bin="$target_dir/release/paceghost"
-  elif [ -x "$target_dir/release/paceghost.exe" ]; then
-    bin="$target_dir/release/paceghost.exe"
+  rel_dir="$target_dir/release"
+  if [ -n "${CARGO_BUILD_TARGET:-}" ]; then
+    rel_dir="$target_dir/$CARGO_BUILD_TARGET/release"
+  fi
+  if [ -x "$rel_dir/paceghost" ]; then
+    bin="$rel_dir/paceghost"
+  elif [ -x "$rel_dir/paceghost.exe" ]; then
+    bin="$rel_dir/paceghost.exe"
   elif command -v paceghost >/dev/null 2>&1; then
     bin="$(command -v paceghost)"
   else
     cargo build --release --locked --bin paceghost || exit 2
-    if [ -x "$target_dir/release/paceghost" ]; then
-      bin="$target_dir/release/paceghost"
-    elif [ -x "$target_dir/release/paceghost.exe" ]; then
-      bin="$target_dir/release/paceghost.exe"
+    if [ -x "$rel_dir/paceghost" ]; then
+      bin="$rel_dir/paceghost"
+    elif [ -x "$rel_dir/paceghost.exe" ]; then
+      bin="$rel_dir/paceghost.exe"
     else
-      echo "no binary built at $target_dir/release/paceghost" >&2
+      echo "no binary built at $rel_dir/paceghost" >&2
       exit 2
     fi
   fi
@@ -63,4 +67,4 @@ check constructed-meet-standings-golden.txt standings examples/constructed-meet-
 check constructed-meet-traces-golden.txt traces examples/constructed-meet-standings.json
 
 echo "$checked checked, $failed failed"
-[ "$checked" -gt 0 ] && [ "$failed" -eq 0 ]
+[ "$checked" -eq 40 ] && [ "$failed" -eq 0 ]

@@ -136,7 +136,7 @@ cargo build --release
 
 The build leaves the binary at target/release/paceghost. To install the command on your PATH, run cargo install --path . in the clone.
 
-Prebuilt release binaries on Linux and macOS (`install.sh` with SHA-256 verification) and `cargo binstall` activate when the `v0.2.0` GitHub Release is tagged.
+Prebuilt release binaries on Linux and macOS (`install.sh`) activate when the `v0.2.0` GitHub Release is tagged, and `cargo binstall` activates once `v0.2.0` is also published to crates.io.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/david-engelmann/paceghost/main/install.sh | sh

@@ -12,7 +12,7 @@
 
 Autonomous coding and research workloads operate inside hard rolling walls, including provider token-per-hour quotas, CI job timeouts, and interactive SLA budgets. Most observability dashboards report cumulative token totals after a run finishes or plot smoothed IEEE-754 floating-point burn averages. Neither answers the operational question a supervisor needs mid-flight. **At our current checkpoint velocity, will this run finish inside both its time window and its token budget, or is it pacing into a wall?**
 
-Paceghost answers that single question offline over plain local telemetry files, holding a strict architectural boundary against its Fleet Operations neighbour `thirdshift`. **`thirdshift` schedules the fleet through a usage window, while `paceghost` never schedules work and strictly keeps score.**
+Paceghost evaluates that question post-run over completed local recordings on disk (live run tailing stands outside its offline scope), holding a strict architectural boundary against its Fleet Operations neighbour `thirdshift`. **`thirdshift` schedules the fleet through a usage window, while `paceghost` never schedules work and strictly keeps score.**
 
 | Epistemic question | Wrong collapse | Spectacle instrument | Core invariant |
 | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Linear burn-rate projection (`projected_usage = usage * window_seconds / elapsed
 Paceghost represents every timestamp, token count, budget cap, and mid-run projection as an exact arbitrary-precision rational `Ratio<BigInt>`.
 
 - **Boundary comparisons (`inside`, `level`, `past`)** run over exact cross-multiplied integers before a single decimal digit is formatted, guaranteeing that a run sitting `1` billionth of a token past its budget is classified identically on x86_64 Linux, Apple Silicon macOS, and Windows.
-- **Honest post-hoc board auditing (`paceghost board`)** compares every intermediate checkpoint projection against both the standing ghost's usage and the run's final actual finish, explicitly reporting when early burn spikes caused a false alarm (`the board missed it`) vs when early projections accurately predicted the final outcome.
+- **Honest post-hoc board auditing (`paceghost board`)** compares every intermediate checkpoint projection against the standing ghost and budget, then compares the last checkpoint projection against the actual final usage on the budget boundary (`the board called it` when both land on the same side of the budget and `the board missed it` when they diverge).
 
 ## Standing Ghosts, Window Ladders, and Stolen-Record Rematches
 
@@ -41,4 +41,4 @@ Rather than comparing runs against arbitrary synthetic baselines, Paceghost anch
 
 ## Chaser-Pack Tail Distributions Across Multi-Day Meets (`27` Commands)
 
-When benchmarking a fleet of candidate agent forks across three to ten consecutive field days (`paceghost meet`), the record holder tells only half the story. Across nineteen meet readings (`meet`, `table`, `reign`, `days`, `forks`, `marks`, `standings`, `traces`, `margins`, `spread`, `middle`, `tails`, `mean`, `median`, `quartiles`, `range`, `midhinge`, `midrange`, and `width`), Paceghost computes exact rational order statistics over the non-leading chaser pack at every checkpoint mark, revealing whether trailing forks are converging tightly behind the leader or diverging into heavy-tailed stragglers.
+When benchmarking a fleet of candidate agent forks across three to ten consecutive field days (`paceghost meet`), the record holder tells only half the story. Across nineteen meet readings, eight progression and summary reports (`meet`, `table`, `reign`, `days`, `forks`, `marks`, `standings`, and `traces`) pair with eleven chaser-pack distribution readings (`margins`, `spread`, `middle`, `tails`, `mean`, `median`, `quartiles`, `range`, `midhinge`, `midrange`, and `width`) that compute exact rational order statistics over the non-leading chaser pack at every checkpoint mark, revealing whether trailing forks are converging tightly behind the leader or diverging into heavy-tailed stragglers.
