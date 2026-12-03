@@ -14,6 +14,14 @@ Paceghost is a command line tool that reads recorded task runs and field days fr
   <img alt="paceghost terminal demo" src="media/money-shot.gif" width="840">
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/paceghost-ghost-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="media/paceghost-ghost-light.svg">
+    <img alt="paceghost ghost of two recorded runs, captured from the 30-second run" src="media/paceghost-ghost-light.svg" width="880">
+  </picture>
+</p>
+
 ## Documentation Map
 
 | Document | What it covers |
@@ -31,6 +39,8 @@ Paceghost is a command line tool that reads recorded task runs and field days fr
 | [../action.yml](../action.yml) | Root composite GitHub Action for installing and running checks in CI workflows |
 | [../CONTRACT.md](../CONTRACT.md) | Normative behavioural specification and numbered round obligations |
 | [../CHANGELOG.md](../CHANGELOG.md) | Release history and packaging milestones |
+| [../examples/README.md](../examples/README.md) | Committed recordings, the output each command prints, and a loop that checks every golden |
+| [media/paceghost-ghost-light.svg](media/paceghost-ghost-light.svg) | Captured output of `./target/debug/paceghost ghost examples/operator-run.json examples/night-fork-run.json`, the 30-second run |
 
 ## Design Guarantees
 

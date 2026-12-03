@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="144" viewBox="0 0 880 144" role="img" aria-label="paceghost ghost of two recorded runs, captured from the documented command">
+<title>paceghost ghost of two recorded runs, captured from the documented command</title>
+<rect width="880" height="144" rx="8" fill="#f7f5f1" stroke="#cfc8bc" stroke-width="1"/>
+<rect width="880" height="8" rx="8" fill="#e6e2da"/>
+<text font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" xml:space="preserve">
+<tspan x="16" y="32" fill="#1a6b32">$ ./target/debug/paceghost ghost examples/operator-run.json examples/night-fork-run.json</tspan>
+<tspan x="16" y="52" fill="#1b1b1b">ghost for task draft the weekly summary</tspan>
+<tspan x="16" y="72" fill="#1b1b1b">runner night fork</tspan>
+<tspan x="16" y="92" fill="#1b1b1b">recorded_at 2026-01-05</tspan>
+<tspan x="16" y="112" fill="#1b1b1b">total_seconds 1320</tspan>
+</text>
+</svg>

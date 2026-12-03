@@ -2,6 +2,58 @@
 
 Paceghost is a command line tool that reads recorded task runs and field days from local files and prints reports over them.
 
+## 30-second run
+
+Clone the repository, build it, and ask for the standing ghost of a task over two recorded runs. The ghost is the recorded run with the lowest total, so the night fork run at 1320 seconds stands over the operator run at 1500.
+
+```sh
+git clone https://github.com/david-engelmann/paceghost.git
+cd paceghost
+cargo build --quiet
+./target/debug/paceghost ghost examples/operator-run.json examples/night-fork-run.json
+```
+
+```text
+ghost for task draft the weekly summary
+runner night fork
+recorded_at 2026-01-05
+total_seconds 1320
+```
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/paceghost-ghost-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/paceghost-ghost-light.svg">
+    <img alt="paceghost ghost of two recorded runs, captured from the command above" src="docs/media/paceghost-ghost-light.svg" width="880">
+  </picture>
+</p>
+
+## Scope and boundaries
+
+| paceghost does | paceghost does not |
+|---|---|
+| Read recorded runs, fields, field days, ladders, rematches, and meets from local files | Run a task, time a live run, or schedule anything |
+| Name the standing ghost for a task, the recorded run with the lowest total | Keep a ghost between invocations or store results anywhere |
+| Race a recorded run against a ghost split by split and at the finish | Write to any file or reach the network |
+| Print meet reports over three or more field days read as one record progression | Read a meet from fewer than three field days |
+| Print the same report every time for the same input files | Print a report from a file that does not match its recorded shape, which is refused with its defects and exit status one |
+
+## Related repos
+
+Paceghost is one tool in the Spectacle line. Each tool reads recorded files offline and answers a different question.
+
+- [stickler](https://github.com/david-engelmann/stickler) reviews code against named rules, checks a diff with a built in checker, and prints readings over recorded verdicts.
+- [deadheat](https://github.com/david-engelmann/deadheat) races two attempts at the same task, one attempt per model, and decides the winner from the recorded results.
+- [myriad](https://github.com/david-engelmann/myriad) reads logs of branching investigations of a question and prints readings over them.
+- [grandjury](https://github.com/david-engelmann/grandjury) aggregates recorded answers to a question and prints readings over them.
+
+## Docs
+
+- [docs/README.md](docs/README.md) is the documentation map, with the guide, cookbook, architecture, comparison, performance, and FAQ pages.
+- [examples/](examples/README.md) lists the committed recordings and the output each command prints for them.
+- [docs/media/](docs/media/paceghost-ghost-light.svg) holds a captured run of the ghost command shown above.
+- [CONTRACT.md](CONTRACT.md) specifies every input form and every report.
+
 A recorded run names a task and a runner and carries a usage window, a total time, and timed splits for its phases. A field day is a set of recorded runs inside one window, and a meet is three or more field days read as one record progression. The tool runs nothing and schedules nothing. Every report is computed from recordings that already exist on disk, and the same input files always print the same reports.
 
 [![ci](https://github.com/david-engelmann/paceghost/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/paceghost/actions/workflows/ci.yml)
@@ -52,49 +104,6 @@ reign counts, marks walked 16, spells 5, holders 3, longest spell 7 marks held b
   </picture>
 </p>
 
-
-## Run it
-
-Clone the repository, build it, and ask for the standing ghost of a task over two recorded runs. The ghost is the recorded run with the lowest total, so the night fork run at 1320 seconds stands over the operator run at 1500.
-
-```sh
-git clone https://github.com/david-engelmann/paceghost.git
-cd paceghost
-cargo build --quiet
-./target/debug/paceghost ghost examples/operator-run.json examples/night-fork-run.json
-```
-
-```text
-ghost for task draft the weekly summary
-runner night fork
-recorded_at 2026-01-05
-total_seconds 1320
-```
-
-## Scope and boundaries
-
-| paceghost does | paceghost does not |
-|---|---|
-| Read recorded runs, fields, field days, ladders, rematches, and meets from local files | Run a task, time a live run, or schedule anything |
-| Name the standing ghost for a task, the recorded run with the lowest total | Keep a ghost between invocations or store results anywhere |
-| Race a recorded run against a ghost split by split and at the finish | Write to any file or reach the network |
-| Print meet reports over three or more field days read as one record progression | Read a meet from fewer than three field days |
-| Print the same report every time for the same input files | Print a report from a file that does not match its recorded shape, which is refused with its defects and exit status one |
-
-## Related repos
-
-Paceghost is one tool in the Spectacle line. Each tool reads recorded files offline and answers a different question.
-
-- [stickler](https://github.com/david-engelmann/stickler) reviews code against named rules, checks a diff with a built in checker, and prints readings over recorded verdicts.
-- [deadheat](https://github.com/david-engelmann/deadheat) races two attempts at the same task, one attempt per model, and decides the winner from the recorded results.
-- [myriad](https://github.com/david-engelmann/myriad) reads logs of branching investigations of a question and prints readings over them.
-- [grandjury](https://github.com/david-engelmann/grandjury) aggregates recorded answers to a question and prints readings over them.
-
-## Docs
-
-- [docs/README.md](docs/README.md) is the documentation map, with the guide, cookbook, architecture, comparison, performance, and FAQ pages.
-- [examples/](examples/README.md) lists the committed recordings and the output each command prints for them.
-- [CONTRACT.md](CONTRACT.md) specifies every input form and every report.
 
 ## Install
 
