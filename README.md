@@ -123,6 +123,7 @@ Paceghost is one tool in the Spectacle line. Each tool reads recorded files offl
 ## Docs
 
 - [docs/README.md](docs/README.md) is the documentation map, with the guide, cookbook, architecture, comparison, performance, and FAQ pages.
+- [docs/WRITEUP.md](docs/WRITEUP.md) tells the story of the tool, from the problem to results captured from real runs.
 - [examples/](examples/README.md) lists the committed recordings and the output each command prints for them.
 - [docs/media/](docs/media/paceghost-ghost-light.svg) holds captured runs of the ghost and race commands shown above.
 - [CONTRACT.md](CONTRACT.md) specifies every input form and every report.

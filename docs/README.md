@@ -34,6 +34,8 @@ Paceghost is a command line tool that reads recorded task runs and field days fr
 
 | Document | What it covers |
 | --- | --- |
+| [WRITEUP.md](WRITEUP.md) | The problem, why it matters, how the readings work, and results captured from real runs with the commands that reproduce them |
+| [walkthrough/](walkthrough/README.md) | Four recordings and the output of five commands over them, with a loop that checks each output byte for byte |
 | [GUIDE.md](GUIDE.md) | Installation, 60-second walkthrough, categorized command matrix, and multi-agent pipeline recipes |
 | [COOKBOOK.md](COOKBOOK.md) | Five-stage closed-loop Spectacle pipeline (`myriad` -> `grandjury` -> `deadheat` -> `stickler` -> `paceghost`), reusable GitHub Action, and `man` page |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Four-stage processing pipeline, module map, exact arithmetic guarantees, and input fencing |

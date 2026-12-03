@@ -1,0 +1,5 @@
+plan level at 240 seconds
+draft level at 780 seconds
+polish level at 1320 seconds
+window, the live run finished inside its window with 480 seconds to spare
+finish level at 1320 seconds

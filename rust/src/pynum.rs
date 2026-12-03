@@ -28,10 +28,12 @@ impl PartialEq for Num {
 }
 
 impl Num {
+    /// An exact integer number from a machine integer.
     pub fn from_i64(value: i64) -> Num {
         Num::Int(BigInt::from(value))
     }
 
+    /// A float number from a double, kept as the double it is.
     pub fn from_f64(value: f64) -> Num {
         Num::Float(value)
     }
