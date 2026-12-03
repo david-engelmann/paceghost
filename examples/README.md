@@ -55,3 +55,22 @@ Every file here is a synthetic recording written for this repo. Each `-golden.tx
 | `meet-width-golden.txt` | `paceghost width examples/meet.json` |
 
 `meet.json` holds three field days. The constructed meets are small meets built to exercise particular readings.
+
+## Check the goldens
+
+From the root of a clone after `cargo build`, this loop reruns every command in the tables above and compares its output with the golden beside it. It needs bash.
+
+```sh
+export PATH="$PWD/target/debug:$PATH"
+checked=0; differ=0
+while IFS='|' read -r _ golden cmd _; do
+  golden=$(echo "$golden" | tr -d ' `'); cmd=$(echo "$cmd" | sed 's/^ *`//; s/` *$//')
+  checked=$((checked + 1))
+  $cmd 2>&1 | diff -q - "examples/$golden" > /dev/null || { echo "differs: $golden"; differ=$((differ + 1)); }
+done < <(grep '^| `.*-golden.txt` |' examples/README.md)
+echo "checked $checked goldens, $differ differ"
+```
+
+```text
+checked 40 goldens, 0 differ
+```
