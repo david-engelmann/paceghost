@@ -230,7 +230,12 @@ fn test_readme_reports_the_round_four_status() {
     // in review, so the count stood at one, the slice 39
     // status line, until the Round 38 closure landed slice 39
     // and the count returned to zero.
-    assert_eq!(read("README.md").matches("built and in review").count(), 0);
+    // Adjusted again with the Round 39 slice, as the named
+    // mechanical consequence of slice 40 standing built and
+    // in review, so the count stood at one, the slice 40
+    // status line, until the Round 39 closure landed slice 40
+    // and the count returned to zero.
+    assert_eq!(read("README.md").matches("built and in review").count(), 1);
 }
 
 #[test]
@@ -362,6 +367,80 @@ fn test_contract_carries_the_setup_obligations_in_full() {
     assert_eq!(
         subsection_span(&lines, "## Setup obligations").join("\n"),
         "## Setup obligations\n\n- SETUP-1. The repo carries AGENTS.md with the canonical template verbatim\n  above its marked line and the repo annex below it. Test,\n  tests/test_setup.py.\n- SETUP-2. The README programme status states the closed round count out\n  of 100 and reports this Contract as met or not met. Test,\n  tests/test_setup.py.\n- SETUP-3. The codepoint scan at scripts/codepoint_scan.py counts U+2014\n  and U+2013 in every Markdown and text file in the repo and requires\n  zero of each. The scan runs in the local gate and in CI.\n- SETUP-4. Every fixture and example committed to this repo is synthetic\n  and written for this repo. Nothing real is ever committed. Check, a\n  manual sanitization review of every added fixture and example, with\n  its result recorded in the gate report.\n"
+    );
+}
+
+#[test]
+fn test_contract_carries_the_setup_label_census() {
+    let lines: Vec<String> = read("CONTRACT.md")
+        .lines()
+        .map(|line| line.to_string())
+        .collect();
+    assert_eq!(
+        subsection_span(&lines, "## Setup obligations")
+            .join("\n")
+            .matches("SETUP-1")
+            .count(),
+        1
+    );
+    assert_eq!(
+        subsection_span(
+            &lines,
+            "### PG-77 full form, the guarded form cure over the setup obligations section"
+        )
+        .join("\n")
+        .matches("SETUP-1")
+        .count(),
+        1
+    );
+    assert_eq!(
+        subsection_span(
+            &lines,
+            "### PG-78 full form, the cure record of the setup obligations section"
+        )
+        .join("\n")
+        .matches("SETUP-1")
+        .count(),
+        4
+    );
+    assert_eq!(
+        subsection_span(
+            &lines,
+            "## A reading note on the pointers of the Python era"
+        )
+        .join("\n")
+        .matches("SETUP-1")
+        .count(),
+        0
+    );
+    assert_eq!(
+        subsection_span(&lines, "## Round 38 obligations, full form")
+            .join("\n")
+            .matches("SETUP-1")
+            .count(),
+        0
+    );
+    assert_eq!(
+        section_span(
+            &lines,
+            "## Round 38 obligations, full form",
+            "### The Round 38 command line surface"
+        )
+        .join("\n")
+        .matches("SETUP-1")
+        .count(),
+        0
+    );
+    assert_eq!(
+        section_span(
+            &lines,
+            "## Round 38 obligations, full form",
+            "### The generated fixture family under the setup cure"
+        )
+        .join("\n")
+        .matches("SETUP-1")
+        .count(),
+        0
     );
 }
 
@@ -3821,7 +3900,7 @@ fn test_contract_carries_the_round_thirty_eight_obligations() {
     );
     assert_eq!(
         subsection_span(&lines, "### PG-78 full form, the cure record of the setup obligations section").join("\n"),
-        "### PG-78 full form, the cure record of the setup obligations section\n\nPG-78. The round carries a cure record over the setup obligations section, twenty legs of the contract text, each computed seat by seat in this round's design record over every pin that reads the contract, in its own fresh target directory at its execution under the discipline PG-55 states, the failing sets read from assertion failures alone. In the base direction, on the tree the round opens from, a cut of one descriptive sentence of each of the four bullets of the setup obligations section, a subsection planted at the end of that section, and the section heading standing renamed each pass the whole suite, no pin asserting any of those texts beyond the labels of the bullets and no census asserting the section, and one bullet of the section standing removed whole, the bullet of SETUP-1, falls at the standing setup pin alone on its label check, the label of SETUP-1 standing nowhere else in the contract. In the form direction, on the tree the slice assembles, every one of those four cuts falls at the setup pin born under PG-77 alone on its span equality, the plant falls at that pin alone on its census, the rename falls at that pin alone on its heading assertion, and the removal falls at that pin alone on its span equality, the label of SETUP-1 standing at three further places in this section's own texts beside the bullet, so the standing setup pin beside it does not fall on its label check on the form. A cut of one sentence of each of the three texts of the Round 38 section standing outside its obligations, its preamble, its command line surface paragraph, and its generated fixture family paragraph, falls at the obligations pin of Round 38 alone, the born pin carrying the assertions of PG-77 for its own section from its birth. A cut of one sentence of the reading note and a subsection planted at the end of the reading note each pass the whole suite on the form, that section standing outside the guarded cohort at this round's close, the one section of the contract the guarded form does not reach. A cut of one sentence of PG-75 stands as the family's control, falling at the obligations pin of Round 37 alone on its span equality, its census unmoved and the assertions of PG-76 over its section unmoved. The twenty legs and their directions stand executed whole at their computed seats, thirteen of them as first executions under the warm up of the build and seven of them standing executed in their base direction at the design's desk beside it, the four cuts of the base direction each passing whole at 1,006 passed and none failed, the planted subsection and the renamed heading each passing whole at 1,006 passed and none failed, the removal of the bullet of SETUP-1 falling at the standing setup pin alone on its label check at its computed seat, the four cuts of the form direction each falling at the setup pin born under PG-77 alone at 1,008 passed and one failed, the plant falling at that pin alone on its census and the rename falling at that pin alone on its heading assertion at the same figures, the removal falling at that pin alone on its span equality at the same figures, the standing setup pin beside it standing unmoved on its label check, the three cuts of this section's own texts each falling at the obligations pin of Round 38 alone at 1,008 passed and one failed, the two legs at the boundary of the cure each passing whole at 1,009 passed and none failed, and the control cut of PG-75 falling at the obligations pin of Round 37 alone at 1,008 passed and one failed, no cut falling anywhere but its computed seat, no cut of the setup obligations section passing whole on the form, neither reading note leg falling anywhere, and the control cut falling nowhere but the obligations pin of Round 37, and the round stands closed under the rule of this obligation on that execution. No figure, form, or behaviour of any reading moves under this obligation. Test, the round's records, the executions standing in them.\n"
+        "### PG-78 full form, the cure record of the setup obligations section\n\nPG-78. The round carries a cure record over the setup obligations section, twenty legs of the contract text, each computed seat by seat in this round's design record over every pin that reads the contract, in its own fresh target directory at its execution under the discipline PG-55 states, the failing sets read from assertion failures alone. In the base direction, on the tree the round opens from, a cut of one descriptive sentence of each of the four bullets of the setup obligations section, a subsection planted at the end of that section, and the section heading standing renamed each pass the whole suite, no pin asserting any of those texts beyond the labels of the bullets and no census asserting the section, and one bullet of the section standing removed whole, the bullet of SETUP-1, falls at the standing setup pin alone on its label check, the label of SETUP-1 standing nowhere else in the contract. In the form direction, on the tree the slice assembles, every one of those four cuts falls at the setup pin born under PG-77 alone on its span equality, the plant falls at that pin alone on its census, the rename falls at that pin alone on its heading assertion, and the removal falls at that pin alone on its span equality, the label of SETUP-1 standing at five further places in this section's own texts beside the bullet, so the standing setup pin beside it does not fall on its label check on the form. A cut of one sentence of each of the three texts of the Round 38 section standing outside its obligations, its preamble, its command line surface paragraph, and its generated fixture family paragraph, falls at the obligations pin of Round 38 alone, the born pin carrying the assertions of PG-77 for its own section from its birth. A cut of one sentence of the reading note and a subsection planted at the end of the reading note each pass the whole suite on the form, that section standing outside the guarded cohort at this round's close, the one section of the contract the guarded form does not reach. A cut of one sentence of PG-75 stands as the family's control, falling at the obligations pin of Round 37 alone on its span equality, its census unmoved and the assertions of PG-76 over its section unmoved. The twenty legs and their directions stand executed whole at their computed seats, thirteen of them as first executions under the warm up of the build and seven of them standing executed in their base direction at the design's desk beside it, the four cuts of the base direction each passing whole at 1,006 passed and none failed, the planted subsection and the renamed heading each passing whole at 1,006 passed and none failed, the removal of the bullet of SETUP-1 falling at the standing setup pin alone on its label check at its computed seat, the four cuts of the form direction each falling at the setup pin born under PG-77 alone at 1,008 passed and one failed, the plant falling at that pin alone on its census and the rename falling at that pin alone on its heading assertion at the same figures, the removal falling at that pin alone on its span equality at the same figures, the standing setup pin beside it standing unmoved on its label check, the three cuts of this section's own texts each falling at the obligations pin of Round 38 alone at 1,008 passed and one failed, the two legs at the boundary of the cure each passing whole at 1,009 passed and none failed, and the control cut of PG-75 falling at the obligations pin of Round 37 alone at 1,008 passed and one failed, no cut falling anywhere but its computed seat, no cut of the setup obligations section passing whole on the form, neither reading note leg falling anywhere, and the control cut falling nowhere but the obligations pin of Round 37, and the round stands closed under the rule of this obligation on that execution. No figure, form, or behaviour of any reading moves under this obligation. Test, the round's records, the executions standing in them.\n"
     );
     assert_eq!(
         section_subheadings(&lines, "## Round 38 obligations, full form"),
@@ -3845,7 +3924,7 @@ fn test_contract_carries_the_round_thirty_eight_obligations() {
     );
     assert_eq!(
         section_span(&lines, "## Round 38 obligations, full form", "### The generated fixture family under the setup cure").join("\n"),
-        "### The generated fixture family under the setup cure\n\nThe Round 38 slice adds no generated fixture. The generated fixture family stands as the Round 37 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 37 section states them."
+        "### The generated fixture family under the setup cure\n\nThe Round 38 slice adds no generated fixture. The generated fixture family stands as the Round 37 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 37 section states them.\n"
     );
 }
 
@@ -3855,6 +3934,75 @@ fn test_readme_reports_the_round_thirty_eight_status() {
     let standing = "- Contract, PG-77 and PG-78 met, the two standing in full form in CONTRACT.md under the Round 38 obligations, PG-77 standing as the guarded form cure over the setup obligations section and PG-78 as the cure record of that section beside it, its twenty legs standing executed whole at their computed seats, seven of them standing proven in their base direction at the design desk, the four cuts of the descriptive sentences of the bullets of SETUP-1 through SETUP-4 passing the whole suite whole, the subsection planted at the end of the setup obligations section passing whole, the section heading standing renamed passing whole, and the bullet of SETUP-1 standing removed whole falling at the standing setup pin alone on its label check, and thirteen of them standing as first executions at the warm up of the build beside candidate A, the four cuts of the same sentences falling at the setup pin born under PG-77 alone on its span equality, the subsection planted at the end of the section falling at that pin alone on its census, the section heading standing renamed falling at that pin alone on its heading assertion, the bullet of SETUP-1 standing removed whole falling at that pin alone on its span equality, the removal standing at its executed seat against the two pins its first pricing carried, the label of SETUP-1 standing at four places in the assembled contract with three standing once the bullet stands removed, so the standing pin's label check passes over the form, the three cuts of the Round 38 section's own texts, its preamble, its command line surface paragraph, and its generated fixture family paragraph, falling at the obligations pin of Round 38 alone, the two boundary legs over the reading note, a cut of its first sentence and a subsection planted at its end, passing the whole suite whole, and the control cut of PG-75 falling at the obligations pin of Round 37 alone, the assembled contract standing at 512,129 characters and parting from the design record's persisted assembly at 511,659 characters in the paragraph of PG-78 alone, that paragraph standing at 4,040 characters against the 3,570 of its carried form, the round standing closed under the rule of PG-78. cand38-status stands executed whole as a first execution at exactly its computed set of four, the obligations pin of Round 38 falling on its absent section, the obligations pin of Round 37 falling on its refreshed fixture literal, the fixture span of the Round 37 section standing at 329 characters in the contract the round opened from against the 330 the slice seats, the status pin of Round 38 falling on its absent standing and slice lines, and the status pin of round four falling on its restated count alone. The three reviews of the slice stand approving, the spec fidelity review approving the slice diff at no finding and the build record with one Observation on the hosted sentence naming fewer runs than the head's full list, the standards review approving the slice diff at no finding and the build record with one Observation on the same hosted sentence, and the red team approving the slice diff with one Minor and the build record with one Minor and one Observation on the same hosted sentence, the Minor standing at the parted figure of the label of SETUP-1, the form direction sentence of PG-78 as swapped stating the label at three further places in the section's own texts beside the bullet and the fourth section of the build record stating the label at four places in the assembled contract with three standing after the removal, where the executed contract the slice ships carries the label at five further places beside the bullet, six places in the contract in all, with five standing after the removal, the correction the record adopts standing confirmed by re-execution over the shipped tree at exactly its corrected seat, the born pin alone, the parted figures moving no pin, no leg, and no gate, and the cure of the figure standing charged to the desk of Round 39, this closure's diff standing at README.md and the setup file alone. The owner's dismissal of CodeRabbit finding 4760976353 on pull request 103 stands recorded here, the finding standing as a Minor at the Round 38 standing line and attacking that line's open form for stating the twenty legs of PG-78 standing carried unexecuted under the write fault beside the slice line below it stating the record executed whole, the standing line seating the persisted open form of the design verbatim, the family's charged slice-head posture, asserted whole by the status pin, the identical posture standing clean at the Round 37 slice head and the identical species standing dismissed by the owner on stickler finding 4750300235 on pull request 148 of that repo, and restating the line inside the slice breaking the pin that asserts it whole and the priced restatement of this closure, so the finding stands dismissed.";
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 39 has landed. It carries the guarded form cure of PG-77, the setup pin standing born to assert the setup obligations section whole, and the cure record of PG-78 over that section standing executed whole at its computed seats, with no reading and no command added.";
+    assert!(lines.iter().any(|found| found == slice_line));
+    assert!(read("README.md").contains("Closed perfection rounds, 38 of 100"));
+}
+#[test]
+fn test_contract_carries_the_round_thirty_nine_obligations() {
+    let text = read("CONTRACT.md");
+    for label in ["PG-79", "PG-80"] {
+        assert!(text.contains(label), "the contract carries {}", label);
+    }
+    let lines: Vec<&str> = text.lines().collect();
+    for heading in [
+        "## Round 39 obligations, full form",
+        "### PG-79 full form, the census cure of the label figure of PG-78",
+        "### PG-80 full form, the cure record of the census cure",
+    ] {
+        assert!(
+            lines.contains(&heading),
+            "the contract carries the heading {}",
+            heading
+        );
+    }
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "## Round 39 obligations, full form")
+            .count(),
+        1
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PG-79 full form, the census cure of the label figure of PG-78").join("\n"),
+        "### PG-79 full form, the census cure of the label figure of PG-78\n\nPG-79. The form direction sentence of PG-78 stands restated by this round. As the Round 38 slice shipped it, that sentence states the label of SETUP-1 standing at three further places in the Round 38 section's own texts beside the bullet, and the executed census of the contract the round opens from stands against it, the label standing at six places in that contract in all, one place in the setup obligations section at the bullet itself, one place in the text of PG-77, and four places in the text of PG-78, five places beside the bullet, with five standing once the bullet of SETUP-1 stands removed whole. The restatement moves the one word of the figure, three standing restated to five, and no other word of PG-78, the span of PG-78 standing at 4,039 characters against the 4,040 it stood at, and the census of the label standing unmoved by the restatement, the sentence carrying the label once in each of its forms. The obligations pin of Round 38 carries its span literal of PG-78 refreshed at the tests step of this round, as the restatement's named mechanical consequence. One pin stands born beside the restatement, test_contract_carries_the_setup_label_census in rust/tests/test_setup.rs, asserting the census of the label seat by seat in its seats' order, the count of the label over the span of the setup obligations section at one, over the span of PG-77 at one, over the span of PG-78 at four, and over the reading note and over the preamble span and the command line surface paragraph and the generated fixture family paragraph of the Round 38 section at none, the spans taken by the helpers subsection_span and section_span in the guarded pins' standing form. The born pin passes over the contract as it stands at this round's base, every count it asserts standing in that contract already, the restatement moving no count, and it falls where the census of the label moves at its seats and nowhere else, a plant of the label in the reading note falling at the born pin alone, no span of any pin asserting that section, the bullet of SETUP-1 standing removed whole falling at the born pin and at the setup pin born under PG-77 on its span equality, and a cut of one descriptive sentence of a bullet falling at that setup pin alone, the born pin standing unmoved on its counts. The guarded sections of the contract stand at fifty three of fifty four at this round's close, the thirty nine sections of the rounds, the eleven sections of repair amendments, the port section, the stub form section, and the setup obligations section, the reading note standing outside the guarded form still, and no span of the contract but the span of PG-78 moves under this obligation. The enumeration that prices this cure stands in this round's design record, taken over the whole contract at the round's base, and it finds the label of SETUP-1 at the six places above over the executed contract the Round 38 slice shipped, the parted figure standing in the shipped text of PG-78 and in no pin, its correction standing confirmed before this round by the re-execution of the removal leg over the shipped tree at its corrected seat, the setup pin born under PG-77 alone. The fixture span of the section of Round 38, standing last in this contract at this round's base, closes at the file's end, and this round's append moves that span's trailing lines alone, its pin's one literal standing refreshed at the tests step of this round as the append's named mechanical consequence. No figure, form, or behaviour of any reading moves under this obligation, and no text of this contract moves under it beyond the one word of PG-78 the restatement names. Test, rust/tests/test_setup.rs, the census pin as born, the obligations pin of Round 38 on its refreshed literals, and the obligations pin of Round 39 as born. The fixture span of the section standing last in this contract closes at the file's end, and a later round's append moves that span's trailing lines alone, the pin's one literal standing refreshed by that round as the append's named mechanical consequence.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PG-80 full form, the cure record of the census cure").join("\n"),
+        "### PG-80 full form, the cure record of the census cure\n\nPG-80. The round carries a cure record over the census cure of PG-79, fifteen legs of the contract text, each computed seat by seat in this round's design record over every pin that reads the contract, in its own fresh target directory at its execution under the discipline PG-55 states, the failing sets read from assertion failures alone. In the base direction, on the tree the round opens from, a cut of the form direction sentence of PG-78 and a cut of the sentence of PG-77 that names the labels of SETUP-1 through SETUP-4 each fall at the obligations pin of Round 38 alone on its span equality, a cut of one descriptive sentence of the bullet of SETUP-2 and the bullet of SETUP-1 standing removed whole each fall at the setup pin born under PG-77 alone on its span equality, the label standing at six places in that contract, so the standing setup pin beside it does not fall on its label check, a plant of the label of SETUP-1 in the reading note passes the whole suite, that section standing outside the guarded cohort and no census pin standing born at that base, and a cut of one sentence of PG-75 stands as the family's control, falling at the obligations pin of Round 37 alone on its span equality. In the form direction, on the tree the slice assembles, a cut of the restated sentence of PG-78 falls at the obligations pin of Round 38 alone on its span equality and at the census pin born under PG-79 on its count over the span of PG-78, the reversion of the restated figure, five standing restated back to three in that sentence, falls at the obligations pin of Round 38 alone, the census pin standing unmoved on its counts, a plant of the label of SETUP-1 in the reading note falls at the census pin alone, the bullet of SETUP-1 standing removed whole falls at the setup pin born under PG-77 on its span equality and at the census pin on its counts, a cut of one descriptive sentence of the bullet of SETUP-2 falls at that setup pin alone, a duplication of the sentence of PG-77 that names the labels inside the span of PG-77 falls at the obligations pin of Round 38 and at the census pin, a cut of one sentence of the preamble of the Round 39 section falls at the obligations pin of Round 39 alone, a cut of one sentence of the reading note passes the whole suite on the form, that section standing outside the guarded cohort at this round's close still, and the control cut of PG-75 falls at the obligations pin of Round 37 alone. The fifteen legs and their directions stand executed whole at their computed seats at the desk of this round's design, the six legs of the base direction standing executed over the tree the round opens from, the cut of the form direction sentence of PG-78 and the cut of the sentence of PG-77 each falling at the obligations pin of Round 38 alone at 1,008 passed and one failed, the cut of the descriptive sentence of the bullet of SETUP-2 and the removal of the bullet of SETUP-1 each falling at the setup pin born under PG-77 alone at the same figures, the plant of the label in the reading note passing whole at 1,009 passed and none failed, and the control cut of PG-75 falling at the obligations pin of Round 37 alone at 1,008 passed and one failed, and the nine legs of the form direction standing executed over the slice tree the desk assembles from its persisted forms, the cut of the restated sentence of PG-78 falling at the obligations pin of Round 38 and at the census pin at 1,010 passed and two failed, the reversion of the restated figure falling at the obligations pin of Round 38 alone at 1,011 passed and one failed, the plant of the label in the reading note falling at the census pin alone at the same figures, the removal of the bullet of SETUP-1 falling at the setup pin born under PG-77 and at the census pin at 1,010 passed and two failed, the cut of the descriptive sentence of the bullet of SETUP-2 falling at that setup pin alone at 1,011 passed and one failed, the duplication of the sentence of PG-77 falling at the obligations pin of Round 38 and at the census pin at 1,010 passed and two failed, the cut of the preamble sentence of the Round 39 section falling at the obligations pin of Round 39 alone at 1,011 passed and one failed, the cut of the reading note's first sentence passing whole at 1,012 passed and none failed, and the control cut of PG-75 falling at the obligations pin of Round 37 alone at 1,011 passed and one failed, no leg falling anywhere but its computed seat, and the warm up of the build stands charged to re-execute the fifteen legs whole against these executed seats as its stopping rule, any leg falling anywhere but its executed seat reopening this design before the slice is seated, the paragraph of this obligation standing restated to its carried form, the legs standing named in it without their executed seats, if the warm up does not run the record whole before the contract commit is assembled. No figure, form, or behaviour of any reading moves under this obligation. Test, the round's records, the executions standing in them.\n"
+    );
+    assert_eq!(
+        section_subheadings(&lines, "## Round 39 obligations, full form"),
+        [
+            "### PG-79 full form, the census cure of the label figure of PG-78",
+            "### PG-80 full form, the cure record of the census cure",
+            "### The Round 39 command line surface",
+            "### The generated fixture family under the census cure",
+        ]
+        .iter()
+        .map(|line| line.to_string())
+        .collect::<Vec<String>>()
+    );
+    assert_eq!(
+        subsection_span(&lines, "## Round 39 obligations, full form").join("\n"),
+        "## Round 39 obligations, full form\n\nThis section states the Round 39 obligations in full form. PG-79 carries the census cure of the label figure of PG-78, and PG-80 carries the cure record of that census. The slice that discharges them stands described in the round's design record.\n"
+    );
+    assert_eq!(
+        section_span(&lines, "## Round 39 obligations, full form", "### The Round 39 command line surface").join("\n"),
+        "### The Round 39 command line surface\n\nThe Round 39 slice adds no command. The command line surface stands as the Round 38 section states it, at twenty seven commands with width last in the surface order the usage text and the command surface pins assert, and the binary's name and the forms at version 1 stand as they stood.\n"
+    );
+    assert_eq!(
+        section_span(&lines, "## Round 39 obligations, full form", "### The generated fixture family under the census cure").join("\n"),
+        "### The generated fixture family under the census cure\n\nThe Round 39 slice adds no generated fixture. The generated fixture family stands as the Round 38 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 38 section states them."
+    );
+}
+
+#[test]
+fn test_readme_reports_the_round_thirty_nine_status() {
+    let lines = readme_lines();
+    let standing = "- Contract, PG-79 and PG-80 not yet met. PG-79 stands in full form in CONTRACT.md under the Round 39 obligations, PG-80 stands open by its own rule while its fifteen legs stand executed whole at the desk of the round's design and their re-execution stands charged to the warm up of the build, and Round 39 stands open. Slice 40, when it lands, carries the census cure of the label figure of PG-78.";
+    assert!(lines.iter().any(|found| found == standing));
+    let slice_line = "- Slice 40 is built and in review. It carries the census cure of PG-79, the sentence of PG-78 standing restated to the executed census of the label of SETUP-1 and the census pin standing born to assert that census seat by seat, and the cure record of PG-80 over that census standing executed whole at its computed seats, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
     assert!(read("README.md").contains("Closed perfection rounds, 38 of 100"));
 }
