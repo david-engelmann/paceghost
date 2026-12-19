@@ -404,10 +404,13 @@ fn test_contract_carries_the_setup_label_census() {
         4
     );
     assert_eq!(
-        subsection_span(&lines, "## A reading note on the pointers of the Python era")
-            .join("\n")
-            .matches("SETUP-1")
-            .count(),
+        subsection_span(
+            &lines,
+            "## A reading note on the pointers of the Python era"
+        )
+        .join("\n")
+        .matches("SETUP-1")
+        .count(),
         0
     );
     assert_eq!(
