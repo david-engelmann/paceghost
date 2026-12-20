@@ -4017,6 +4017,12 @@ fn test_contract_carries_the_round_thirty_nine_obligations() {
         section_span(&lines, "## Round 39 obligations, full form", "### The Round 39 command line surface").join("\n"),
         "### The Round 39 command line surface\n\nThe Round 39 slice adds no command. The command line surface stands as the Round 38 section states it, at twenty seven commands with width last in the surface order the usage text and the command surface pins assert, and the binary's name and the forms at version 1 stand as they stood.\n"
     );
+    // The fixture span of the Round 39 section stood last in
+    // the contract and closed at the file's end, and the
+    // Round 40 section stands appended after it under PG-81,
+    // so this pin's one literal stands refreshed at the tests
+    // step as the append's named mechanical consequence, its
+    // trailing line the one line the append moved.
     assert_eq!(
         section_span(&lines, "## Round 39 obligations, full form", "### The generated fixture family under the census cure").join("\n"),
         "### The generated fixture family under the census cure\n\nThe Round 39 slice adds no generated fixture. The generated fixture family stands as the Round 38 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 38 section states them.\n"
