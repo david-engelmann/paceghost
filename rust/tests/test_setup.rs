@@ -445,6 +445,27 @@ fn test_contract_carries_the_setup_label_census() {
 }
 
 #[test]
+fn test_contract_carries_the_preamble_in_full() {
+    let text = read("CONTRACT.md");
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "# paceghost Contract")
+            .count(),
+        1
+    );
+    assert_eq!(
+        section_subheadings(&lines, "# paceghost Contract"),
+        Vec::<String>::new()
+    );
+    assert_eq!(
+        subsection_span(&lines, "# paceghost Contract").join("\n"),
+        "# paceghost Contract\n\nThis Contract is the executable spec for paceghost. Every obligation is checked by a named test or by a named check. The Contract is reported as met or not met in the README programme status.\n"
+    );
+}
+
+#[test]
 fn test_contract_carries_the_round_one_obligations() {
     let text = read("CONTRACT.md");
     for label in ["PG-1", "PG-2", "PG-3", "PG-4"] {
@@ -3993,7 +4014,7 @@ fn test_contract_carries_the_round_thirty_nine_obligations() {
     );
     assert_eq!(
         section_span(&lines, "## Round 39 obligations, full form", "### The generated fixture family under the census cure").join("\n"),
-        "### The generated fixture family under the census cure\n\nThe Round 39 slice adds no generated fixture. The generated fixture family stands as the Round 38 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 38 section states them."
+        "### The generated fixture family under the census cure\n\nThe Round 39 slice adds no generated fixture. The generated fixture family stands as the Round 38 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 38 section states them.\n"
     );
 }
 
