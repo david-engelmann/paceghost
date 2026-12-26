@@ -471,6 +471,26 @@ fn test_contract_carries_the_preamble_in_full() {
 }
 
 #[test]
+fn test_contract_carries_the_section_census_in_full() {
+    let text = read("CONTRACT.md");
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.starts_with("## "))
+            .count(),
+        56
+    );
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.starts_with("### "))
+            .count(),
+        192
+    );
+}
+
+#[test]
 fn test_contract_carries_the_round_one_obligations() {
     let text = read("CONTRACT.md");
     for label in ["PG-1", "PG-2", "PG-3", "PG-4"] {
@@ -4094,7 +4114,7 @@ fn test_contract_carries_the_round_forty_obligations() {
     );
     assert_eq!(
         section_span(&lines, "## Round 40 obligations, full form", "### The generated fixture family under the preamble cure").join("\n"),
-        "### The generated fixture family under the preamble cure\n\nThe Round 40 slice adds no generated fixture. The generated fixture family stands as the Round 39 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 39 section states them."
+        "### The generated fixture family under the preamble cure\n\nThe Round 40 slice adds no generated fixture. The generated fixture family stands as the Round 39 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 39 section states them.\n"
     );
 }
 
