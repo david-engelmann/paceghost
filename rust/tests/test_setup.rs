@@ -480,17 +480,11 @@ fn test_contract_carries_the_section_census_in_full() {
     let text = read("CONTRACT.md");
     let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
     assert_eq!(
-        lines
-            .iter()
-            .filter(|line| line.starts_with("## "))
-            .count(),
+        lines.iter().filter(|line| line.starts_with("## ")).count(),
         56
     );
     assert_eq!(
-        lines
-            .iter()
-            .filter(|line| line.starts_with("### "))
-            .count(),
+        lines.iter().filter(|line| line.starts_with("### ")).count(),
         192
     );
 }
