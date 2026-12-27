@@ -240,7 +240,12 @@ fn test_readme_reports_the_round_four_status() {
     // in review, so the count stood at one, the slice 41
     // status line, until the Round 40 closure landed slice 41
     // and the count returned to zero.
-    assert_eq!(read("README.md").matches("built and in review").count(), 0);
+    // Adjusted again with the Round 41 slice, as the named
+    // mechanical consequence of slice 42 standing built and
+    // in review, so the count stood at one, the slice 42
+    // status line, until the Round 41 closure landed slice 42
+    // and the count returned to zero.
+    assert_eq!(read("README.md").matches("built and in review").count(), 1);
 }
 
 #[test]
@@ -467,6 +472,20 @@ fn test_contract_carries_the_preamble_in_full() {
     assert_eq!(
         subsection_span(&lines, "# paceghost Contract").join("\n"),
         "# paceghost Contract\n\nThis Contract is the executable spec for paceghost. Every obligation is checked by a named test or by a named check. The Contract is reported as met or not met in the README programme status.\n"
+    );
+}
+
+#[test]
+fn test_contract_carries_the_section_census_in_full() {
+    let text = read("CONTRACT.md");
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines.iter().filter(|line| line.starts_with("## ")).count(),
+        56
+    );
+    assert_eq!(
+        lines.iter().filter(|line| line.starts_with("### ")).count(),
+        192
     );
 }
 
@@ -4094,7 +4113,7 @@ fn test_contract_carries_the_round_forty_obligations() {
     );
     assert_eq!(
         section_span(&lines, "## Round 40 obligations, full form", "### The generated fixture family under the preamble cure").join("\n"),
-        "### The generated fixture family under the preamble cure\n\nThe Round 40 slice adds no generated fixture. The generated fixture family stands as the Round 39 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 39 section states them."
+        "### The generated fixture family under the preamble cure\n\nThe Round 40 slice adds no generated fixture. The generated fixture family stands as the Round 39 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 39 section states them.\n"
     );
 }
 
@@ -4118,4 +4137,73 @@ fn test_readme_carries_the_ledger_summary_line() {
             .count(),
         1
     );
+}
+#[test]
+fn test_contract_carries_the_round_forty_one_obligations() {
+    let text = read("CONTRACT.md");
+    for label in ["PG-83", "PG-84"] {
+        assert!(text.contains(label), "the contract carries {}", label);
+    }
+    let lines: Vec<&str> = text.lines().collect();
+    for heading in [
+        "## Round 41 obligations, full form",
+        "### PG-83 full form, the guarded form cure over the census of the sections of the contract",
+        "### PG-84 full form, the cure record of the section census cure",
+    ] {
+        assert!(
+            lines.contains(&heading),
+            "the contract carries the heading {}",
+            heading
+        );
+    }
+    let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
+    assert_eq!(
+        lines
+            .iter()
+            .filter(|line| line.as_str() == "## Round 41 obligations, full form")
+            .count(),
+        1
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PG-83 full form, the guarded form cure over the census of the sections of the contract").join("\n"),
+        "### PG-83 full form, the guarded form cure over the census of the sections of the contract\n\nPG-83. The census of the sections of this contract whole stands asserted by no pin at this round's base. The contract carries fifty five sections and one hundred and eighty eight subheadings at this round's base, every section standing asserted whole by the spans and the census of its own pin within its own range and the preamble standing asserted whole by the pin born under PG-81, and no pin counting the sections of the contract whole or its subheadings whole, as PG-81 states in the open and as the record of PG-82 states beside it, so that a section planted at a seam of the contract, where the last span of the section before it closes on its trailing blank line and the heading of the plant becomes the terminator of that span with its lines unmoved, passes the whole suite, and a subsection planted inside the reading note passes the whole suite beside it, that section standing outside the guarded cohort at every strength. One pin stands born, test_contract_carries_the_section_census_in_full in rust/tests/test_setup.rs, no pin standing for the census of the contract whole at any strength at this round's base, so that the born pin asserts the census of the contract whole in the whole file counting form the first assertion of the preamble pin already carries over the title line of the contract. The born pin carries the count of the section headings of the contract over the whole file at fifty six and the count of its subheadings over the whole file at one hundred and ninety two, the counts standing over the contract as this round assembles it, its own section standing inside both counts, and a section planted at any seam of the contract or inside the reading note fails on the first count and a subsection planted inside the reading note or at the end of any section fails on the second count beside the seat it already falls at. The born pin carries no seat of the whole file helpers of the setup file, no helper of that file taking the contract whole for its subject, and its two counts rest on the line measure of the file alone, the sharing of the helpers standing priced in the open in the rounds before this one for the pins that carry them and standing unextended to this pin, whose counts no helper defect moves. The fixture span of the section of Round 40, standing last in this contract at this round's base, closes at the file's end, and this round's append moves that span's trailing lines alone, its pin's one literal standing refreshed at the tests step of this round as the append's named mechanical consequence. The obligations pin of Round 41 stands born carrying the same assertions for its own section beside its whole text assertions over PG-83 and PG-84 and the census assertion of this section, in the form PG-61 set for the born pin of Round 30 as PG-65 extends it, the guarded sections standing at fifty five of fifty five at this round's close beside the preamble, and the census of the contract whole standing guarded beside them, no text of this contract standing outside the guarded form at this round's close but the reading note, which stands outside it still on the ground its declines state, and no count of the contract whole standing unasserted at any seat at this round's close. A section planted after the blank line that closes the preamble fails at the census pin on its section count, a section planted at a seam inside the contract, at the seam before the setup obligations section, or inside the reading note fails at the same pin on the same count, a subsection planted inside the reading note fails at the same pin on its subheading count, a section planted at the end of the file fails at the census pin on its section count and at the obligations pin of the round whose section stands last in the contract on its fixture span beside it, a subsection planted at the end of a section falls at the obligations pin of that section on its census and at the census pin on its subheading count beside it, and no seat outside the census moves any assertion of this obligation, a cut of one sentence of the reading note passing every pin whole as it stands at this round's base. The enumeration that prices this cure stands in this round's design record, taken over the whole contract at the round's base, and it finds the sections of the contract at fifty five and its subheadings at one hundred and eighty eight, every section standing asserted whole by its pin's spans and the preamble standing asserted whole beside them, the reading note alone standing outside the guarded form at every strength, and the census of the sections and of the subheadings standing asserted by no pin, as the design record prices it. This round's design record carries the computed directions of the cure against the whole suite in both directions, the cure's legs standing executed whole at the design desk in both directions under the stopping rule PG-84 states. No figure, form, or behaviour of any reading moves under this obligation, and no text of this contract moves under it, the born pin passing over the contract as it stands and failing only where the census of its sections or of its subheadings stands moved. Test, rust/tests/test_setup.rs, the census pin as born, the obligations pin of Round 40 on its one refreshed literal, and the obligations pin of Round 41 as born. The fixture span of the section standing last in this contract closes at the file's end, and a later round's append moves that span's trailing lines alone, the pin's one literal standing refreshed by that round as the append's named mechanical consequence.\n"
+    );
+    assert_eq!(
+        subsection_span(&lines, "### PG-84 full form, the cure record of the section census cure").join("\n"),
+        "### PG-84 full form, the cure record of the section census cure\n\nPG-84. The round carries a cure record over the section census cure of PG-83, eighteen legs of the contract text, each computed seat by seat in this round's design record over every pin that reads the contract, in its own fresh target directory at its execution under the discipline PG-55 states, the failing sets read from assertion failures alone. In the base direction, on the tree the round opens from, a section planted after the blank line that closes the preamble, a section planted at the seam before the section of Round 21, a section planted inside the reading note, a subsection planted inside the reading note, a section planted at the seam before the setup obligations section, and a cut of the first sentence of the reading note each pass the whole suite, no pin asserting the census of the contract whole at that base, a section planted at the end of the file falls at the obligations pin of Round 40 alone on its fixture span, a subsection planted at the end of the section of Round 17 falls at the obligations pin of Round 17 alone on its census, and a cut of one sentence of PG-75 stands as the family's control, falling at the obligations pin of Round 37 alone on its span equality. In the form direction, on the tree the slice assembles, the section planted after the blank line that closes the preamble falls at the census pin born under PG-83 alone on its section count, the section planted at the seam before the section of Round 21 falls at that pin alone on its section count, the section planted inside the reading note falls at that pin alone on its section count, the subsection planted inside the reading note falls at that pin alone on its subheading count, the section planted at the seam before the setup obligations section falls at that pin alone on its section count, a cut of the first sentence of the reading note passes the whole suite on the form, that section standing outside the guarded cohort at this round's close still, the section planted at the end of the file falls at the census pin on its section count and at the obligations pin of Round 41 on its fixture span beside it, the subsection planted at the end of the section of Round 17 falls at the obligations pin of Round 17 on its census and at the census pin on its subheading count beside it, and the control cut of PG-75 falls at the obligations pin of Round 37 alone. The eighteen legs and their directions stand executed whole at their computed seats at the desk of this round's design, the nine legs of the base direction standing executed over the tree the round opens from, the section planted after the blank line that closes the preamble, the section planted at the seam before the section of Round 21, the section planted inside the reading note, the subsection planted inside the reading note, the section planted at the seam before the setup obligations section, and the cut of the first sentence of the reading note each passing whole at 1,016 passed and none failed, the section planted at the end of the file falling at the obligations pin of Round 40 alone on its fixture span at 1,015 passed and one failed, the subsection planted at the end of the section of Round 17 falling at the obligations pin of Round 17 alone on its census at the same figures, and the control cut of PG-75 falling at the obligations pin of Round 37 alone at the same figures, and the nine legs of the form direction standing executed over the slice tree the desk assembles from its persisted forms, the section planted after the blank line that closes the preamble falling at the census pin born under PG-83 alone on its section count at 1,018 passed and one failed, the section planted at the seam before the section of Round 21 falling at that pin alone on its section count at the same figures, the section planted inside the reading note falling at that pin alone on its section count at the same figures, the subsection planted inside the reading note falling at that pin alone on its subheading count at the same figures, the section planted at the seam before the setup obligations section falling at that pin alone on its section count at the same figures, a cut of the first sentence of the reading note passing whole at 1,019 passed and none failed, the section planted at the end of the file falling at the census pin on its section count and at the obligations pin of Round 41 on its fixture span beside it at 1,017 passed and two failed, the subsection planted at the end of the section of Round 17 falling at the obligations pin of Round 17 on its census and at the census pin on its subheading count beside it at the same figures, and the control cut of PG-75 falling at the obligations pin of Round 37 alone at 1,018 passed and one failed, no leg falling anywhere but its computed seat, and the warm up of the build stands charged to re-execute the eighteen legs whole against these executed seats as its stopping rule, any leg falling anywhere but its executed seat reopening this design before the slice is seated, the paragraph of this obligation standing restated to its carried form, the legs standing named in it without their executed seats, if the warm up does not run the record whole before the contract commit is assembled. No figure, form, or behaviour of any reading moves under this obligation. Test, the round's records, the executions standing in them.\n"
+    );
+    assert_eq!(
+        section_subheadings(&lines, "## Round 41 obligations, full form"),
+        [
+            "### PG-83 full form, the guarded form cure over the census of the sections of the contract",
+            "### PG-84 full form, the cure record of the section census cure",
+            "### The Round 41 command line surface",
+            "### The generated fixture family under the section census cure"
+        ]
+        .iter()
+        .map(|line| line.to_string())
+        .collect::<Vec<String>>()
+    );
+    assert_eq!(
+        subsection_span(&lines, "## Round 41 obligations, full form").join("\n"),
+        "## Round 41 obligations, full form\n\nThis section states the Round 41 obligations in full form. PG-83 carries the guarded form cure over the census of the sections of the contract, and PG-84 carries the cure record of that cure. The slice that discharges them stands described in the round's design record.\n"
+    );
+    assert_eq!(
+        section_span(&lines, "## Round 41 obligations, full form", "### The Round 41 command line surface").join("\n"),
+        "### The Round 41 command line surface\n\nThe Round 41 slice adds no command. The command line surface stands as the Round 40 section states it, at twenty seven commands with width last in the surface order the usage text and the command surface pins assert, and the binary's name and the forms at version 1 stand as they stood.\n"
+    );
+    assert_eq!(
+        section_span(&lines, "## Round 41 obligations, full form", "### The generated fixture family under the section census cure").join("\n"),
+        "### The generated fixture family under the section census cure\n\nThe Round 41 slice adds no generated fixture. The generated fixture family stands as the Round 40 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 40 section states them."
+    );
+}
+
+#[test]
+fn test_readme_reports_the_round_forty_one_status() {
+    let lines = readme_lines();
+    let standing = "- Contract, PG-83 and PG-84 not yet met. PG-83 stands in full form in CONTRACT.md under the Round 41 obligations, PG-84 stands open by its own rule while its eighteen legs stand executed whole at the desk of the round's design and their re-execution stands charged to the warm up of the build, and Round 41 stands open. Slice 42, when it lands, carries the guarded form cure of the census of the sections of the contract.";
+    assert!(lines.iter().any(|found| found == standing));
+    let slice_line = "- Slice 42 is built and in review. It carries the section census cure of PG-83, the census of the sections of the contract whole and of its subheadings whole standing asserted by the pin born under it, and the cure record of PG-84 over that cure standing executed whole at its computed seats, with no reading and no command added.";
+    assert!(lines.iter().any(|found| found == slice_line));
+    assert!(read("README.md").contains("Closed perfection rounds, 40 of 100"));
 }
