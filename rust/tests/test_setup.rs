@@ -32,7 +32,7 @@ fn test_agents_carries_the_canonical_marker() {
 
 #[test]
 fn test_readme_states_the_closed_round_count() {
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -250,7 +250,7 @@ fn test_readme_reports_the_round_four_status() {
     // in review, so the count stood at one, the slice 43
     // status line, until the Round 42 closure landed slice 43
     // and the count returned to zero.
-    assert_eq!(read("README.md").matches("built and in review").count(), 1);
+    assert_eq!(read("README.md").matches("built and in review").count(), 0);
 }
 
 #[test]
@@ -260,7 +260,7 @@ fn test_readme_reports_the_round_five_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 6 has landed. It carries the rematch loader that names every malformed field in a rematch file, the rematch report that reads two field days as one record progression and closes by naming where the record changed hands between the days, and the rematch command, with two synthetic example rematches and their golden reports under examples.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -270,7 +270,7 @@ fn test_readme_reports_the_round_six_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 7 has landed. It carries the meet loader that names every malformed field in a meet file, the meet report that reads three or more field days as one record progression and names the closing holder of each day and the day the standing record was set, and the meet command, with a synthetic example meet and its golden report under examples.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -280,7 +280,7 @@ fn test_readme_reports_the_round_seven_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 8 has landed. It carries the meet table that reads a meet competitor by competitor over the one record progression of the meet report, naming the lowest standing projection of each competitor and the day and mark at which it was set, the count of marks each competitor held the record after, and their standing projection at the close, and the table command, with the golden meet table of the standing example meet under examples.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -290,7 +290,7 @@ fn test_readme_reports_the_round_eight_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 9 has landed. It carries the reign reading that reads a meet spell by spell over the one record progression of the meet report, naming each maximal run of consecutive marks one competitor held the record after with the marks it spans and its length, and the count of marks and spells and the longest spell at the close, and the reign command, with the golden reign reading of the standing example meet under examples.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -300,7 +300,7 @@ fn test_readme_reports_the_round_nine_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 10 has landed. It carries the days reading that reads a meet day by day over the one record progression of the meet report, naming the marks and handovers of each day and the record that stood at its close, and the days command, with the golden days reading of the standing example meet under examples, and the README brought to the fleet README standard, its lede, install, quickstart, and usage sections standing with captured output.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -310,7 +310,7 @@ fn test_readme_reports_the_round_ten_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 11 has landed. It carries the forks reading that reads a meet competitor by competitor over the one record progression of the meet report, naming every standing each competitor set and the record spells it held and the figures of its close, and the forks command, with the golden forks reading of the standing example meet under examples, and the label fencing closure of the meet readings under FIX-PG-11, and the README opening paragraph repaired of its lede restatement.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -320,7 +320,7 @@ fn test_readme_reports_the_round_eleven_status() {
     assert!(lines.iter().any(|found| found == stated));
     let slice_line = "- Slice 12 has landed. It carries the marks reading that reads a meet mark by mark over the one record progression of the meet report, naming the place of each mark in the whole meet and the competitor who held the record after it and the standing the mark took against the state that stood before it, and the marks command, with the golden marks readings of the standing example meet and of a constructed meet under examples, and the label fencing closure of the field day family and the run readings under FIX-PG-12.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -330,7 +330,7 @@ fn test_readme_reports_the_round_twelve_status() {
     assert!(lines.iter().any(|found| found == stated));
     let slice_line = "- Slice 13 has landed. It carries the standings reading that reads a meet at the close of each day over the one record progression of the meet report, naming every competitor's standing at every day's close and closing each section with the closing line of the meet report for that day, and the standings command, with the golden standings readings of the standing example meet and of a constructed meet under examples, and the file carried fencing closure of the loaders and the summary under FIX-PG-14, and the input forms named at version 1 with the guarded closed stream pin under FIX-PG-13, and the seeded generated fixture family pinned by the closing relations the contract states.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -340,7 +340,7 @@ fn test_readme_reports_the_round_thirteen_status() {
     assert!(lines.iter().any(|found| found == stated));
     let slice_line = "- Slice 14 has landed. It carries the traces reading that reads a meet competitor by competitor at the close of each day over the one record progression of the meet report, naming every competitor's standing at the close of each day in one section of its own and the closes at which it held a standing, and the traces command, with the golden traces readings of the standing example meet and of a constructed meet under examples, and the summary guard order pins completed under FIX-PG-15, and the seeded generated fixture family extended to the traces reading.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -1888,7 +1888,7 @@ fn test_readme_reports_the_round_fourteen_status() {
     assert!(lines.iter().any(|found| found == stated));
     let slice_line = "- Slice 15 has landed. It carries the margins reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, the nearest standing held after it by a competitor other than its holder, and the margin by which the record stands ahead of that nearest standing, and the margins command, with the golden margins readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the nearest standing after each mark, and the seeded generated fixture family extended to the margins reading.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 // Restated under PG-67, the block below asserts its section whole in the guarded form beside the assertions it already carried.
@@ -1947,7 +1947,7 @@ fn test_readme_reports_the_round_fifteen_status() {
     assert!(lines.iter().any(|found| found == stated));
     let slice_line = "- Slice 16 has landed. It carries the spread reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, the count of competitors holding a standing after it, the farthest standing held after it by a competitor other than its holder, and the spread by which that farthest standing stands behind the record, and the spread command, with the golden spread readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the farthest standing and the field after each mark, and the seeded generated fixture family extended to the spread reading.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 // Restated under PG-67, the block below asserts its section whole in the guarded form beside the assertions it already carried.
@@ -2006,7 +2006,7 @@ fn test_readme_reports_the_round_sixteen_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 17 has landed. It carries the middle reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, the middle standing held after it by a competitor other than its holder, and the middle margin by which the record stands ahead of that middle standing, and the middle command, with the golden middle readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the middle standing after each mark, and the seeded generated fixture family extended to the middle reading.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 // Restated under PG-67, the block below asserts its section whole in the guarded form beside the assertions it already carried.
@@ -2065,7 +2065,7 @@ fn test_readme_reports_the_round_seventeen_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 18 has landed. It carries the tails reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, the lower tail standing and the upper tail standing held after it by the field behind its holder, and the lower tail margin and the upper tail margin by which the record stands ahead of each tail standing, and the tails command, with the golden tails readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the lower tail standing and the upper tail standing after each mark, and the seeded generated fixture family extended to the tails reading.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 // Restated under PG-67, the block below asserts its section whole in the guarded form beside the assertions it already carried.
@@ -2129,7 +2129,7 @@ fn test_readme_reports_the_round_eighteen_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 19 has landed. It carries the mean reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, the mean standing held after it by the field behind its holder, and the mean margin by which the record stands ahead of the mean standing, and the mean command, with the golden mean readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the mean standing after each mark, and the seeded generated fixture family extended to the mean reading.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 // Restated under PG-67, the block below asserts its section whole in the guarded form beside the assertions it already carried.
@@ -2188,7 +2188,7 @@ fn test_readme_reports_the_round_nineteen_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 20 has landed. It carries the median reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, the median standing held after it by the field behind its holder, and the median margin by which the record stands ahead of the median standing, and the median command, with the golden median readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the median standing after each mark, and the seeded generated fixture family extended to the median reading.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 // Restated under PG-67, the block below asserts its section whole in the guarded form beside the assertions it already carried.
@@ -2385,7 +2385,7 @@ fn test_readme_reports_the_round_twenty_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 21 has landed. It carries the quartiles reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, the lower quartile standing and the upper quartile standing held after it by the field behind its holder, and the lower quartile margin and the upper quartile margin by which the record stands ahead of each, and the quartiles command, with the golden quartiles readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the lower quartile standing and the upper quartile standing after each mark, and the seeded generated fixture family extended to the quartiles reading, and the record prefix repair across the five standing generated pins, and the README Usage sections for the marks, standings, traces, and margins readings and the standing form guard over the Usage block.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -2524,7 +2524,7 @@ fn test_readme_reports_the_round_twenty_one_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 22 has landed. It carries the range reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, and the interquartile range held after it by the field behind its holder, the upper quartile standing less the lower quartile standing of that field, and the range command, with the golden range readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the interquartile range after each mark, and the seeded generated fixture family extended to the range reading, and the README range section, and the README badge set.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -2691,7 +2691,7 @@ fn test_readme_reports_the_round_twenty_two_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 23 has landed. It carries the execution record of the one unexecuted mutation of the Round 21 family and of the census of the opening tree in both shapes, and the probe recompositions of PG-46 over the three probes of the Round 19 record that stood unexecuted as recorded, with no new reading and no new command.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -2816,7 +2816,7 @@ fn test_readme_reports_the_round_twenty_three_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 24 has landed. It carries the midhinge reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, the midhinge standing held after it by the field behind its holder, the mean of the lower quartile standing and the upper quartile standing of that field, and the midhinge margin by which the record stands ahead of that standing, and the midhinge command, with the golden midhinge readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the midhinge standing after each mark, and the seeded generated fixture family extended to the midhinge reading, and the README midhinge section.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -2933,7 +2933,7 @@ fn test_readme_reports_the_round_twenty_four_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 25 has landed. It carries the midrange reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, the midrange standing held after it by the field behind its holder, the mean of the nearest standing and the farthest standing of that field, and the midrange margin by which the record stands ahead of that standing, and the midrange command, with the golden midrange readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the midrange standing after each mark, and the seeded generated fixture family extended to the midrange reading, and the README midrange section.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -3045,7 +3045,7 @@ fn test_readme_reports_the_round_twenty_five_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 26 has landed. It carries the width reading that reads a meet mark by mark over the one record progression of the meet report, naming the holder after each mark, the record figure after it, and the field width held after it by the field behind its holder, the farthest standing less the nearest standing of that field, and the width command, with the golden width readings of the standing example meet and of a constructed meet under examples, and the multi day walk extended in its own pass to record the field width after each mark, and the seeded generated fixture family extended to the width reading, and the README width section.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -3151,7 +3151,7 @@ fn test_readme_reports_the_round_twenty_six_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 27 has landed. It carries the separating meet of PG-53, a hand built meet whose third mark holds the five figure field that separates the width reading's two partners, the range standing at the field width at every mark of the meet and the difference of the tails standing below it at the third, and the coincidence pin of PG-54 over the generated fixture family, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 // Restated under PG-65, the block below asserts the standing texts of its section whole beside the assertions it already carried.
@@ -3229,7 +3229,7 @@ fn test_readme_reports_the_round_twenty_seven_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 28 has landed. It carries the execution record of PG-55, the four mutations of the Round 25 family standing executed against the width file's pins with the header's stated splits for the separating meet pin and the separation relation pin confirmed whole and no parting standing, and the hunt record of PG-56 over the width reading's neighbourhood, five fresh edits falling and none passing whole, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 // Restated under PG-65, the block below asserts the standing texts of its section whole beside the assertions it already carried.
@@ -3288,7 +3288,7 @@ fn test_readme_reports_the_round_twenty_eight_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 29 has landed. It carries the whole obligation assertion cure of PG-57, the contract pins of Rounds 22 through 26 standing restated to assert the whole text of their two obligations each, and the hunt record of PG-58 over the field selections standing part executed and part carried under the write fault, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 // Restated under PG-65, the block below asserts the standing texts of its section whole beside the assertions it already carried.
@@ -3347,7 +3347,7 @@ fn test_readme_reports_the_round_twenty_nine_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 30 has landed. It carries the whole obligation assertion cure of PG-59, the contract pin of Round 27 standing restated to assert the whole text of its two obligations, and the cut record of PG-60 over the Round 27 cohort standing carried unexecuted under the write fault, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 // Restated under PG-65, the block below asserts the standing texts of its section whole beside the assertions it already carried.
@@ -3418,7 +3418,7 @@ fn test_readme_reports_the_round_thirty_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 31 has landed. It carries the section census cure over the obligations pins of Rounds 22 through 29, each pin asserting the standing census of its round's section beside every assertion it already carried, and the plant record of the guarded sections standing carried under the write fault, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 // Restated under PG-65, the block below asserts the standing texts of its section whole beside the assertions it already carried.
@@ -3495,7 +3495,7 @@ fn test_readme_reports_the_round_thirty_one_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 32 has landed. It carries the earned met forms of PG-63, the standing lines of Rounds 29 and 30 standing restated to the standings their executions earned, and the completion record of PG-64 over the plant family of PG-62 standing executed whole at its corrected construction, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -3565,7 +3565,7 @@ fn test_readme_reports_the_round_thirty_two_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 33 has landed. It carries the paragraph text extension of PG-65, the obligations pins of Rounds 22 through 31 standing restated to assert their sections' standing texts whole, and the extension record of PG-66 over the guarded sections' texts standing executed whole at its computed seats, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -3635,7 +3635,7 @@ fn test_readme_reports_the_round_thirty_three_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 34 has landed. It carries the guarded form cure of PG-67, the obligations pins of Rounds 13 through 21 standing restated to assert their sections whole, and the cure record of PG-68 over those sections standing executed in four of its one hundred and two legs and carried in the rest, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -3705,7 +3705,7 @@ fn test_readme_reports_the_round_thirty_four_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 35 has landed. It carries the guarded form cure of PG-69, the obligations pins of Rounds 1 through 12 standing born to assert their sections whole, and the cure record of PG-70 over those sections standing carried under the write fault, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -3775,7 +3775,7 @@ fn test_readme_reports_the_round_thirty_five_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 36 has landed. It carries the guarded form cure of PG-71, the amendment pins standing born to assert the amendment sections whole and the pin of Round 17 standing restated over FIX-PG-16, and the cure record of PG-72 over those sections standing carried in part under the write fault, its control leg and the cut of the first sentence of FIX-PG-1 standing executed at their computed seats, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -3845,7 +3845,7 @@ fn test_readme_reports_the_round_thirty_six_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 37 has landed. It carries the guarded form cure of PG-73, the port pin standing born to assert the port section whole, and the cure record of PG-74 over that section standing executed whole at its computed seats, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -3915,7 +3915,7 @@ fn test_readme_reports_the_round_thirty_seven_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 38 has landed. It carries the guarded form cure of PG-75, the stub pin standing born to assert the stub form section whole, and the cure record of PG-76 over that section standing executed whole at its computed seats, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -3985,7 +3985,7 @@ fn test_readme_reports_the_round_thirty_eight_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 39 has landed. It carries the guarded form cure of PG-77, the setup pin standing born to assert the setup obligations section whole, and the cure record of PG-78 over that section standing executed whole at its computed seats, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 #[test]
 fn test_contract_carries_the_round_thirty_nine_obligations() {
@@ -4060,7 +4060,7 @@ fn test_readme_reports_the_round_thirty_nine_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 40 has landed. It carries the census cure of PG-79, the sentence of PG-78 standing restated to the executed census of the label of SETUP-1 and the census pin standing born to assert that census seat by seat, and the cure record of PG-80 over that census standing executed whole at its computed seats, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 #[test]
 fn test_contract_carries_the_round_forty_obligations() {
@@ -4129,7 +4129,7 @@ fn test_readme_reports_the_round_forty_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 41 has landed. It carries the preamble cure of PG-81, the title and the introductory paragraph of the contract standing asserted whole by the pin born under it, and the cure record of PG-82 over that cure standing executed whole at its computed seats, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -4138,7 +4138,7 @@ fn test_readme_carries_the_ledger_summary_line() {
         readme_lines()
             .iter()
             .filter(|line| line.as_str()
-                == "<summary>Verification and round closure ledger (Rounds 1 to 41)</summary>")
+                == "<summary>Verification and round closure ledger (Rounds 1 to 42)</summary>")
             .count(),
         1
     );
@@ -4210,7 +4210,7 @@ fn test_readme_reports_the_round_forty_one_status() {
     assert!(lines.iter().any(|found| found == standing));
     let slice_line = "- Slice 42 has landed. It carries the section census cure of PG-83, the census of the sections of the contract whole and of its subheadings whole standing asserted by the pin born under it, and the cure record of PG-84 over that cure standing executed whole at its computed seats, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
 
 #[test]
@@ -4276,9 +4276,9 @@ fn test_contract_carries_the_round_forty_two_obligations() {
 #[test]
 fn test_readme_reports_the_round_forty_two_status() {
     let lines = readme_lines();
-    let standing = "- Contract, PG-85 and PG-86 not yet met. PG-85 stands in full form in CONTRACT.md under the Round 42 obligations, PG-86 stands open by its own rule while its seventeen legs stand executed whole at the desk of the round's design and their re-execution stands charged to the warm up of the build, and Round 42 stands open. Slice 43, when it lands, carries the guarded sections figure cure over PG-83.";
+    let standing = "- Contract, PG-85 and PG-86 met. They stand in full form in CONTRACT.md under the Round 42 obligations, and Round 42 closed on the merged slice 43 after three reviews and the owner's approval. PG-85 stands as the statement of the three carried cures of this cure round and PG-86 stands beside it as their record. The first cure restates the guarded sections figure of PG-83 at its two seats together, the phrase fifty five of fifty five standing restated to fifty five of fifty six in the text of PG-83 in the contract and in the span literal of the obligations pin of Round 41 in the setup file in the same step, the span of PG-83 moving from 5,677 characters to 5,676, the census pin born under PG-83 standing restated at the tests step at its two counts alone, the sections at fifty seven and the subheadings at one hundred and ninety six, as the named mechanical consequence of the round's append, and the fixture literal of the obligations pin of Round 40 standing refreshed at the same step from 339 characters to 340 as the same consequence, no other word of PG-83 moving. The second cure qualifies the instance of Round 41 of the dismissal clause at both of its seats inside the one restated met line of Round 41, that line standing at 11,392 characters against its shipped 11,113, the qualification naming the one comment of six lines standing in the obligations pin of Round 39 over the assertion of its refreshed fixture literal at lines 4039 to 4044 of the setup file, that comment standing inserted by the cure of Round 40 as that cure's own record of the refresh at the pin's own seat and standing as no justification at a span literal seat, and the dismissal the clause stands inside standing untouched on its own verified grounds. The third cure repoints the closing sentence of that line at both of its seats, the word below standing restated to above, the closed round count standing above the line at line 871 of the README and the line below it standing as the landed line of Slice 24 carrying no count, and the sentence standing at no place in the shipped met line of Round 40, which closes on its discrimination sentence, its lineage standing in the persisted met forms of the design desks of Rounds 40 and 41, of which only the composed line of the Round 41 closure carries it into the shipped texts. PG-86 stands executed whole at its seventeen legs in two directions beside the base control, the design desk standing at twenty one executions in all with the two candidates and the two controls beside the seventeen legs, and the warm up of the build standing re-executed whole at eighteen rows all at MATCH under the stopping rule PG-86 states, the slice standing constructed in three trailered steps, contract, tests, and status, its head contract standing at 554,796 characters and byte equal to the persisted assembled form of the design, the removal of the appended section and the restoration of the phrase reproducing the shipped contract byte for byte, and the census standing at 1,021 with the setup file at 115 pins, the two pins of Round 42 standing born at the status step and no pin standing born or retired at the tests step. cand42-status stands executed as a first execution at exactly its six pins over the setup text of the slice head seated over the tree of the round's base, at 1,015 passed and six failed over 1,021, the census pin falling on its section count at fifty six against fifty seven, the obligations pin of Round 42 falling on its label, the contract standing at the base without the label of PG-85, the obligations pin of Round 41 falling on its span assertion over PG-83, the base span carrying the shipped phrase, the status pin of Round 41 falling on its standing assertion, the base README carrying the shipped met line of Round 41 in its place, the status pin of Round 42 falling on its standing assertion, the standing line standing absent from the base README, and the status pin of round four falling on its count at zero against one, the base README standing at zero of the segment phrase against the pin's one. The three reviews of the slice stand approving the slice diff at no finding on every axis, the spec fidelity review approving the build record with one Observation on its thin accounting of the hosted wave, the standards review approving the build record with one Observation on the same thin accounting, and the red team approving the build record with one Observation on the same thin accounting, its gate standing re-executed whole at its hand at 1,021 passed and none failed and its discrimination standing reproduced at its hand in two legs at their desk sets. The one finding of CodeRabbit on the slice, standing in the body of its one COMMENTED review 6524183291 on pull request 121 with no review comment standing apart, stands not sustained on all three axes, the justification for every alteration of the slice standing written in the contract obligations and the round records in the family's form, and the guideline it cites standing as the bot's own default with no configuration file from this repository applied. The hosted accounting of the slice head stands read whole at this closure at its finished state, six workflow runs standing on the head, the ci run on the push event and five runs on the pull request event, every one completed success, and twenty check runs, gate and gate-stable each standing twice over at completed success, deploy-pages standing skipped, and every other run standing at completed success, the twentieth check standing as the Trunk Merge Queue check the landing itself added beside the nineteen the three reviews read before the merge. The hosted accounting of the Round 41 closure head stands beside it, six workflow runs standing on the head f9b62c7c, the ci run on the push event completed at success and on the pull request wave the docs run, the ci run, and the clean-install run completed at success and the cross-platform run completed at failure, and twenty check runs, gate and gate-stable each standing twice over at completed success, build-and-smoke on macos standing cancelled, deploy-pages standing skipped, and every other run standing at completed success, the twentieth check standing as the Trunk Merge Queue check the landing itself added beside the nineteen the closure reviews of Round 41 read before its merge, and the failure conclusion of the cross-platform run standing as the arithmetic of its one cancelled leg alone, the macos job standing cancelled with an empty runner at zero steps and no failed step standing under the run. The instance of Round 40 of the dismissal clause stands priced and declined at the desk of the design, its sentence carrying the exception in its own continuation where the instance of Round 41 stands bare, and its qualification form stands banked seat by seat in that record for a later round. The filename item of the claim of the Round 41 closure stands carried at records weight, the closure record of that round naming its claim at 2026-12-27T0455Z where the filed claim stands at 2026-12-27T0451Z at 760 bytes with its substance exact and no figure resting on the parting. The declines of the round stand repriced whole, PG-68 at ninety eight legs, PG-70 at one hundred and twenty eight legs, and PG-72 at sixty six legs standing declined as larger than the round and closing no unguarded seat, their sections standing guarded whole under the enumeration, the reading note standing declined on its standing ground verified fresh, the launch surface standing declined on its trigger check, the command table standing at twenty seven with width last, the check flag at its one standing seat, and no consumer calling, and the census of the SETUP labels standing declined, each label's seats standing inside spans asserted whole since PG-77 with the census of PG-79 complete over SETUP-1. The ledger summary line of the README stands restated at this closure from Rounds 1 to 41 to Rounds 1 to 42 under the owner's uniform ruling, the literal of its binding pin test_readme_carries_the_ledger_summary_line standing restated in the same step, its discrimination standing executed in both directions at the hand of this closure in the family's three leg form, the closure candidate standing with the line at its base figure falling at the ledger pin alone at 1,020 passed and one failed over 1,021, and the restated line standing planted at a second place in the README and standing removed whole from it each falling at the ledger pin alone on its count at the same figures. The closed round count stands in the line above.";
     assert!(lines.iter().any(|found| found == standing));
-    let slice_line = "- Slice 43 is built and in review. It carries the guarded sections figure cure of PG-85 over PG-83, the phrase of PG-83 and the two statements of the met line of Round 41 standing restated at both of their seats together, and the cure record of PG-86 over that cure standing executed whole at its computed seats, with no reading and no command added.";
+    let slice_line = "- Slice 43 has landed. It carries the guarded sections figure cure of PG-85 over PG-83, the phrase of PG-83 and the two statements of the met line of Round 41 standing restated at both of their seats together, and the cure record of PG-86 over that cure standing executed whole at its computed seats, with no reading and no command added.";
     assert!(lines.iter().any(|found| found == slice_line));
-    assert!(read("README.md").contains("Closed perfection rounds, 41 of 100"));
+    assert!(read("README.md").contains("Closed perfection rounds, 42 of 100"));
 }
