@@ -486,11 +486,11 @@ fn test_contract_carries_the_section_census_in_full() {
     let lines: Vec<String> = text.lines().map(|line| line.to_string()).collect();
     assert_eq!(
         lines.iter().filter(|line| line.starts_with("## ")).count(),
-        57
+        58
     );
     assert_eq!(
         lines.iter().filter(|line| line.starts_with("### ")).count(),
-        196
+        200
     );
 }
 
@@ -4269,7 +4269,7 @@ fn test_contract_carries_the_round_forty_two_obligations() {
     );
     assert_eq!(
         section_span(&lines, "## Round 42 obligations, full form", "### The generated fixture family under the guarded sections figure cure").join("\n"),
-        "### The generated fixture family under the guarded sections figure cure\n\nThe Round 42 slice adds no generated fixture. The generated fixture family stands as the Round 41 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 41 section states them."
+        "### The generated fixture family under the guarded sections figure cure\n\nThe Round 42 slice adds no generated fixture. The generated fixture family stands as the Round 41 section states it, the seeded meet family and its readings' extensions standing as they stood, and the fixture counts of every reading stand as the Round 41 section states them.\n"
     );
 }
 
